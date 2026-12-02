@@ -1,9 +1,9 @@
 ! Title: Block unwanted connections (DNS)
 ! Description: Блокировка нежелательных запросов: аналитика, реклама и т.д. и лишнего мусора на уровне DNS.
-! Version: 5.1.4
+! Version: 5.1.6
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
 ! Expires: 72 hours (updated almost every day)
-! TimeUpdated: 2026-10-16T11:48:40+00:00
+! TimeUpdated: 2026-12-02T16:48:40+00:00
 ! 
 !
 !
@@ -11,7 +11,7 @@
 ! Title: Block unwanted connections (DNS)
 ! Description: Блокировка нежелательных запросов: аналитика, реклама и т.д. и лишнего мусора на уровне DNS.
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
-! Last Modified: 16.10.2026 13:48 UTC
+! Last Modified: 02.12.2026 16:48 UTC
 !
 !
 ! English Description: Blocking unwanted requests: analytics, advertising, etc. at the DNS level.
@@ -143,7 +143,7 @@
 ||adv.yandex.*^$important
 ||yandexdatafactory.com^$important
 ||yastatic.yandex.net^
-! yabs.yandex.*^
+||yabs.yandex.*^
 ||yandexcloud-api.t2.ru^$important
 ||ysa-static.passport.yandex.*^
 ||zdevx.yandex.*^$important
@@ -173,7 +173,10 @@
 ||aflt.travel.yandex.ru^
 ||geoadv-partner.yandex.ru^
 ||amc.yandex.*^$important
-||*.egress.yandex.net^
+||egress.yandex.net^
+||ingest.monium.yandex^
+||ms.yandex.*^$important
+||beacon.alice.yandex.ru^
 !
 !
 ! ===
@@ -2558,9 +2561,43 @@
 ||*-st-expc.vivo.com^
 ||shrillyclose.com^
 ||vito.sber.ru^
-||visor.sbrf.ru^
 ||fp-*.portal101.cn^
 ||csp.otvet.mail.ru^
+! 2.12
+||cow.magicalblouse.com^
+||connect.topicit.net^
+||d1tnfjp3ovg7ca.cloudfront.net^
+||c2.delfi.lt^
+||rt.getsale.io^
+||ia.box^
+||dsp-ui.uz^
+||apmplus.*.volces.com^$important
+||gator.volces.com^$important
+||static.trustdecision.com^
+||clk2s.com^
+||stun.nextcloud.com^
+||reef.vk-cdn.net^
+||d.line-scdn.net^
+||pixel.rubiconproject.com^$important
+||pixel.facebook.com^$important
+||ads.vqserve.com^$important
+||visor.sbrf.ru^
+://ant.sbrf.ru^
+||stat.kod.ru^$important
+||forsweareven.com^
+||error-report.com^
+||api.btmessage.com^
+||cdn.btmessage.com^
+||variations.brave.com^$dnsrewrite=0.0.0.0
+||l.softportal.com^$important
+||softprivat.com^
+||adsdk.vivo.com.cn^
+||analytics.tripster.ru^$important
+||sentry.*.tripster.tech^$important
+||rum.u-team.by^
+||plausible.saberpedia.no^
+||app.pageview.app^
+||sentry.mws.ru^$important
 !
 !
 !
@@ -3095,6 +3132,8 @@
 @@||lava.top^
 @@||telehelp.top^$important
 @@||akenai.click^
+! 2.12
+@@||time1.google.com^
 !
 !
 !
