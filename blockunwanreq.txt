@@ -1,7 +1,7 @@
 ! Title: Block unwanted connections
 ! Description: Блокировка нежелательных запросов: аналитика, реклама, скрипты и т.д., удаление/блокировка ненужного мусора, элементов и прочего.
 ! Version: 5.9.6
-! TimeUpdated: 2026-12-03T16:48:00+00:00
+! TimeUpdated: 2026-12-03T16:56:00+00:00
 ! Expires: 72 hours (updated almost every day)
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
 !
@@ -273,7 +273,7 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ! static.tnt-online.ru/accept_cookie.js^$script,domain=tnt-online.ru,important (новое правило, строка 138 и 139)
 ||tnt-online.ru/images/*/icons/sprite.svg$image,domain=tnt-online.ru,important
 ||rutube.ru/static/img/png/adsdkbanner.png^$xhr,important
-/pixel.*^$image,xhr,script,domain=~statad.ru|~tribalfusion.com|~pixel.sitescout.com|~viglink.com|~pixel.wp.com|~pixel.ipinfo.io|~tglink.io,redirect=1x1-transparent.gif,important
+/pixel.*^$image,xhr,script,domain=~statad.ru|~tribalfusion.com|~pixel.sitescout.com|~viglink.com|~pixel.wp.com|~pixel.ipinfo.io|~tglink.io|~pixel.facebook.com|~redditstatic.com|~pixel.rubiconproject.com,redirect=1x1-transparent.gif,important
 ||api.*.ru/v*/distribution$xhr,domain=vc.ru|dtf.ru,important
 ||api.*.ru/v*/recommendations$xhr,domain=vc.ru|dtf.ru,important
 ||booster.osnova.io/*/relevant/many$xhr,domain=vc.ru|dtf.ru,important
@@ -4703,6 +4703,7 @@ $cookie=g_state
 ||discord.com/api/v*/metrics/
 ||discord.com/api/v*/beaker
 /shopifycloud/*/pay/vite-pay/assets/AnalyticsProvider-$script
+||pixel.rubiconproject.com^
 !
 !
 !
