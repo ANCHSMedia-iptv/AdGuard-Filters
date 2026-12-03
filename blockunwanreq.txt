@@ -1,7 +1,7 @@
 ! Title: Block unwanted connections
 ! Description: Блокировка нежелательных запросов: аналитика, реклама, скрипты и т.д., удаление/блокировка ненужного мусора, элементов и прочего.
-! Version: 5.9.5
-! TimeUpdated: 2026-12-02T16:48:00+00:00
+! Version: 5.9.6
+! TimeUpdated: 2026-12-03T16:48:00+00:00
 ! Expires: 72 hours (updated almost every day)
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
 !
@@ -3998,7 +3998,6 @@ $cookie=shm_nocache
 ||epidermispushupvariable.com^$important
 /prebid-ads.js
 ||juicyads.rocks^
-||rule34.xxx/images/*$image,domain=rule34.xxx
 ||tyumen-time.ru/local/templates/main/images/Max_banner_site.png^$image,domain=tyumen-time.ru
 ||static.wixstatic.com/media/114e8c_e530e42fdfc242a7ba113fc1bf65608c*/v*/*/*/$image,domain=handyfraind.wixsite.com
 ||static.wixstatic.com/media/114e8c_79b9fbde71864e47ad7b906e1fcb3ff1*/v*/*/*/$image,domain=handyfraind.wixsite.com
@@ -4646,14 +4645,13 @@ $cookie=g_state
 ||services.fandom.com/*/location
 ||rule34.xxx/images/*.gif^$image
 ||rule34.xxx/ads/$script,redirect=noopjs
-||rule34.xxx/*/topban00.jpg
 ||forsweareven.com^
 ||error-report.com^
 ||api.btmessage.com^
 ||cdn.btmessage.com^
 ||stat.kod.ru^$important
 ||cspv*.core.microsoft/report/*/MSA-UX-All$important
-||myexternalip.com^$third-party
+||myexternalip.com^$third-party,domain=~ipcheck.ing
 ||news.google.com/swg/$third-party
 ||sberbank.ru/TSbd/
 ||wifigid.ru/wp-content/uploads/2024/07/wififid-telegram.png^$image,domain=wifigid.ru
@@ -4700,7 +4698,7 @@ $cookie=g_state
 ||rum.u-team.by^
 ||plausible.saberpedia.no^
 /sentry-tunnel
-||app.pageview.app^
+||app.pageview.app^$important
 ||sentry.mws.ru^$important
 ||discord.com/api/v*/metrics/
 ||discord.com/api/v*/beaker
@@ -7640,7 +7638,7 @@ city-pages.info##div.main_div:nth-child(4) > div:first-child > a:nth-child(3)
 itzine.ru##div.site-wrapper.atbs-enable-dark-mode-option.ceris-dedicated-single-header.ceris-tofind-single-separator.header-10.ceris-mobile-header-sticky.ceris-dark-mode:nth-child(3) > div.site-content.atbs-single-style-1.ceris-sticky-social-share-bar-off:nth-child(5) > div.single-entry-wrap > div.atbs-ceris-block.atbs-ceris-block-352127.atbs-ceris-block--fullwidth.single-entry.element-scroll-percent.post-content-100-percent.single-end-infinity > div.container > div.row > div.atbs-ceris-main-col:first-child > article.post-352127.post.type-post.status-publish.format-standard.has-post-thumbnail.hentry.category-telecom.tag-internet.tag-kamchatka.tag-minczifry.tag-otklyuchenie-interneta.tag-podvodnyj-kabel.tag-rostelekom.tag-svyaz.post--single:first-child > div.single-content > div.single-body.entry-content.typography-copy:last-child > div.single-body--content > div.single-content__wrap:nth-child(2) > aside.itz-gsource:nth-child(13)
 delfi.lt###offer_003130f58d43aa720a84-0
 appcraft.pro##div.fixed.bottom-0.left-0.right-0.z-50.p-3.md\:right-auto.md\:p-6.transition-\[translate\,opacity\].duration-500.ease-out.motion-reduce\:transition-none.\[html\[data-contact-form-open\]_\&\]\:invisible.\[html\[data-contact-form-open\]_\&\]\:opacity-0.translate-y-0.opacity-100:nth-child(11)
-ru.scribd.com###global_header > div.ScribdTopBar-module_wrapper__ufb3k > div.GridContainer-module_wrapper_7Rx6L-.GridContainer-module_extended_fiqt9l:last-child > div.GridRow-module_wrapper_Uub42x.GridRow-module_extended_Bvagp4 > div.GridColumn-module_wrapper_soqyu-.GridColumn-module_extended_xl4_12_UeyicL.GridColumn-module_extended_xl3_12_TsrxQ-.GridColumn-module_extended_xl2_12_ceos-a.GridColumn-module_extended_xl_12_7vx87Y.GridColumn-module_extended_l_12_gCRsqg.GridColumn-module_extended_m_8_bDZzOd.GridColumn-module_extended_s_4_ZU5JoR.GridColumn-module_extended_xs_4_NH6tlg.GridColumn-module_extended_xxs_4_dHKOII.ScribdTopBar-module_topBar__5lJhi > div.ScribdTopBar-module_section__2oWHi:last-child > a.ButtonCore-module_wrapper_MkTb9s.ButtonShared-module_common_k3DYge.AccentButton-module_wrapper_W6vQ8z.ScribdTopBar-module_cta__AnzYq.SubscribeCTAButton-module_wrapper__lDIgE.SubscribeCTAButton-module_ru-RU__VdWDU.AccentButton-module_default_4Uc-A6.ButtonShared-module_large_DzeAnG:last-child
+ru.scribd.com,scribd.com###global_header > div.ScribdTopBar-module_wrapper__ufb3k > div.GridContainer-module_wrapper_7Rx6L-.GridContainer-module_extended_fiqt9l:last-child > div.GridRow-module_wrapper_Uub42x.GridRow-module_extended_Bvagp4 > div.GridColumn-module_wrapper_soqyu-.GridColumn-module_extended_xl4_12_UeyicL.GridColumn-module_extended_xl3_12_TsrxQ-.GridColumn-module_extended_xl2_12_ceos-a.GridColumn-module_extended_xl_12_7vx87Y.GridColumn-module_extended_l_12_gCRsqg.GridColumn-module_extended_m_8_bDZzOd.GridColumn-module_extended_s_4_ZU5JoR.GridColumn-module_extended_xs_4_NH6tlg.GridColumn-module_extended_xxs_4_dHKOII.ScribdTopBar-module_topBar__5lJhi > div.ScribdTopBar-module_section__2oWHi:last-child > a.ButtonCore-module_wrapper_MkTb9s.ButtonShared-module_common_k3DYge.AccentButton-module_wrapper_W6vQ8z.ScribdTopBar-module_cta__AnzYq.SubscribeCTAButton-module_wrapper__lDIgE.SubscribeCTAButton-module_ru-RU__VdWDU.AccentButton-module_default_4Uc-A6.ButtonShared-module_large_DzeAnG:last-child
 grt.md##div.fixed.inset-x-0.bottom-0.z-\[100\].transform.transition-transform.duration-300.ease-in-out.motion-reduce\:transition-none.translate-y-0:nth-child(2)
 history.ru###__nuxt > div.transition-all.duration-500:last-child > div.mt-16.flex.min-h-screen.flex-1.flex-col.lg\:mt-0 > main.w-full.\32 \.5xl\:mx-auto.\32 \.5xl\:max-w-\[1920px\]:nth-child(2) > div.mt-16.lg\:mt-20.container.grid.grid-cols-12.gap-\[20px\].py-\[40px\].xl\:pb-\[200px\] > div.col-span-2.hidden.max-w-\[290px\].xl\:block:first-child > div.custom-scrollbar.sticky.top-24.flex.max-h-\[calc\(100vh-120px\)\].flex-col.overflow-y-auto.rounded-\[12px\].bg-white-100.px-\[12px\].py-\[28px\].shadow-drop-0.xl\:px-\[24px\] > div.mt-5.flex.flex-col.font-roboto.font-medium:last-child > a.flex.overflow-hidden.rounded-xl.shadow-drop-0
 cmi.chinamobile.com###app > section > div.header:first-child > div.fixed-header:last-child > div.page-view > div.z-nav-menu:last-child > div.cookies-alxa.flex.ac.jsb:first-child
@@ -7657,6 +7655,8 @@ warp-generator.vercel.app##div.fixed.bottom-4.left-4.z-50.hidden.transform.trans
 warp-generator.vercel.app##main.flex.min-h-screen.flex-col.items-center.justify-center.p-4.w-full.transition-all.duration-700.sm\:pb-\[34rem\]:nth-child(11) > div.flex.flex-col.items-center.justify-center.gap-6.w-\[300px\] > div.w-full.space-y-2:last-child > a.inline-flex.items-center.justify-center.gap-2.whitespace-nowrap.rounded-md.text-sm.font-medium.ring-offset-background.transition-colors.focus-visible\:outline-none.focus-visible\:ring-2.focus-visible\:ring-ring.focus-visible\:ring-offset-2.disabled\:pointer-events-none.disabled\:opacity-50.\[\&_svg\]\:pointer-events-none.\[\&_svg\]\:size-4.\[\&_svg\]\:shrink-0.bg-secondary.text-secondary-foreground.hover\:bg-secondary\/80.py-2.group.h-10.w-full.px-4:last-child
 project-athens.com##.chat-note, .is-nudging
 klipy.com##div.relative.bg-primary-purple:nth-child(9) > section.container.pt-\[70px\].md\:pt-2.relative.z-30:first-child > div.lg\:mb-10.mb-8:first-child
+wccftech.com##.google-follow
+roskompozor.ru##.ad-placement
 !
 !
 ! - Scripts -
@@ -8513,8 +8513,8 @@ $document,removeparam=ysclid
 ||ya.ru/search/_sttc/*/*/*/*|$ping,xhr
 ||yandex.ru/search/_sttc/*/*/*/*|$ping,xhr
 ||ya.ru/portal/front/reports/
-||ya.ru/static-mon/
-||yandex.ru/static-mon/
+||ya.ru/static-mon/$important
+||yandex.ru/static-mon/$important
 ||beacon.alice.yandex.ru^
 /tmgrdfrend.$script,domain=ya.ru|yandex.*,redirect=noopjs
 ||yastatic.net/s3/web-alice/public/mytracker-*.html
@@ -8637,6 +8637,8 @@ yandex.ru##.RequestMeta, .RequestMeta_legal
 ya.ru##.RequestMeta-Level, .RequestMeta-Level_type_nuc
 [$path=/project/browser]ya.ru,yandex.ru###desktop_bro_download
 [$path=/project/browser]ya.ru,yandex.ru###lc-desktop_bro_open_windows-wrapper > div.lc-multi-background__section-container:last-child
+[$path=/pogoda|hava/]yandex.ru###dialog-scroll-content > div.AppSettingsClientModal_content__AFYNq > ul.AppSettingsClientModal_content__list__K_0Ih.AppSettingsClientModal_content__list_rounded__B4H7H:last-child > li.AppSettingsClientModal_content__item__W2NI3:last-child > a
+[$path=/pogoda|hava/]yandex.ru##div.AppLayoutCommon_overlay__h5IHD:nth-child(14) > div.AppLayoutTypeMain_contentWrapper__mZQ3q:nth-child(2) > aside.AppLayoutTypeMain_left__fUvzq.AppLayout_aside-base__SC9ps:last-child > div:last-child
 !
 !
 ! =
@@ -10137,7 +10139,6 @@ securelist.ru#@#p:empty:not([class],[id])
 [$path=/pogoda|hava/]yandex.ru#@#li[class^="AppForecastMoney_wrap_"]
 [$path=/pogoda|hava/]yandex.ru#@#li[class^="AppForecastMoney_wrap_"]
 [$path=/pogoda|hava/]yandex.ru#@##dialogs
-[$path=/pogoda|hava/]yandex.ru###dialog-scroll-content > div.AppSettingsClientModal_content__AFYNq > ul.AppSettingsClientModal_content__list__K_0Ih.AppSettingsClientModal_content__list_rounded__B4H7H:last-child > li.AppSettingsClientModal_content__item__W2NI3:last-child > a
 @@$cookie=abt_data,domain=ozone.ru|ozon.ru|ozon.*,important
 @@||clients*.google.com/generate_204
 @@||an.yandex.ru^$app=com.badmanners.murglar,important
@@ -10156,6 +10157,7 @@ instagram.com#@#._aagv[style^="padding-bottom:"] + [class]
 ozon.ru#@$#body { overflow: visible!important; }
 @@||discord.com/assets/sentry.$script,domain=discord.com,important
 @@||breezewiki.com^$document,removeparam=from,domain=breezewiki.com,important
+@@||rule34.xxx/counter/$image,domain=rule34.xxx,important
 !
 !
 ! -
