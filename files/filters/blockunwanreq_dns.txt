@@ -1,9 +1,9 @@
 ! Title: Block unwanted connections (DNS)
 ! Description: Блокировка нежелательных запросов: аналитика, реклама и т.д. и лишнего мусора на уровне DNS.
-! Version: 5.1.6
+! Version: 5.1.8
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
 ! Expires: 72 hours (updated almost every day)
-! TimeUpdated: 2026-12-02T16:48:40+00:00
+! TimeUpdated: 2026-12-04T17:13:40+00:00
 ! 
 !
 !
@@ -11,7 +11,7 @@
 ! Title: Block unwanted connections (DNS)
 ! Description: Блокировка нежелательных запросов: аналитика, реклама и т.д. и лишнего мусора на уровне DNS.
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
-! Last Modified: 02.12.2026 16:48 UTC
+! Last Modified: 04.12.2026 13:56 UTC
 !
 !
 ! English Description: Blocking unwanted requests: analytics, advertising, etc. at the DNS level.
@@ -177,6 +177,7 @@
 ||ingest.monium.yandex^
 ||ms.yandex.*^$important
 ||beacon.alice.yandex.ru^
+||market-baobab.yandex.ru^
 !
 !
 ! ===
@@ -1484,7 +1485,6 @@
 ||tkqlhce.com^
 ||awin1.com^
 ||shareasale.com^
-||skimresources.com^
 ||admitad.com^
 ||shrsl.com^
 ||linksynergy.com^
@@ -1940,7 +1940,6 @@
 ||partnerstack.com^$important
 ||refersion.com^
 ||pepperjamnetwork.com^
-||skimresources.com^
 ||redirectingat.com^
 ||st.dynamicyield.com^
 ||track.hubspot.com^
@@ -2598,6 +2597,13 @@
 ||plausible.saberpedia.no^
 ||app.pageview.app^
 ||sentry.mws.ru^$important
+||realtimely.io^
+||counter.v3trov.pro^
+||pixel.rubiconproject.com^
+||pixel.facebook.com^
+||manager.router.ru^
+!
+!
 !
 !
 !
@@ -2680,14 +2686,13 @@
 ||tapulsads.ru^$important,dnsrewrite=ad-block.dns.adguard.com
 ||gonet-ads.com^$dnsrewrite=ad-block.dns.adguard.com,important
 ||tttturbonet.com^$important
-||*pavo*^$important
+! - *pavo*^$important
 ||fancybox.in^$dnsrewrite=ad-block.dns.adguard.com
 ||adlooxtracking.ru^$important
 ||rixengine.com^$dnsrewrite=ad-block.dns.adguard.com
 ||weborama-tech.ru^$important
 ||svr-algorix.com^$dnsrewrite=ad-block.dns.adguard.com
 ||kayzen.io^$dnsrewrite=ad-block.dns.adguard.com
-! disk.akamaized.net^$app=com.dubox.drive
 ||disk.akamaized.net^
 ||adinfinitum.in^$dnsrewrite=ad-block.dns.adguard.com,important
 ||gamerplay*.space^$dnsrewrite=ad-block.dns.adguard.com
@@ -2737,7 +2742,7 @@
 ! -- ==Браузерные запросы ==
 ! -- == Browser requests ==
 !
-||news.google.com^
+! - news.google.com^
 ||enjoyxstudy.com^$dnsrewrite=0.0.0.0
 !
 ! =Kiwi Browser=
