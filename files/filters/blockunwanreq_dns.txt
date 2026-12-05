@@ -1,9 +1,9 @@
 ! Title: Block unwanted connections (DNS)
 ! Description: Блокировка нежелательных запросов: аналитика, реклама и т.д. и лишнего мусора на уровне DNS.
-! Version: 5.1.8
+! Version: 5.1.9
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
 ! Expires: 72 hours (updated almost every day)
-! TimeUpdated: 2026-12-04T17:13:40+00:00
+! TimeUpdated: 2026-12-05T17:30:40+00:00
 ! 
 !
 !
@@ -11,7 +11,7 @@
 ! Title: Block unwanted connections (DNS)
 ! Description: Блокировка нежелательных запросов: аналитика, реклама и т.д. и лишнего мусора на уровне DNS.
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
-! Last Modified: 04.12.2026 13:56 UTC
+! Last Modified: 05.12.2026 7:30 UTC
 !
 !
 ! English Description: Blocking unwanted requests: analytics, advertising, etc. at the DNS level.
@@ -2602,6 +2602,13 @@
 ||pixel.rubiconproject.com^
 ||pixel.facebook.com^
 ||manager.router.ru^
+||logs.kaya.delfi.ee^
+||counter.tengrinews.kz^
+||smi24.kz^
+||agl007.site^
+||monna2.top^
+||mp-events.mi.action-media.ru^
+||moevideo.biz^
 !
 !
 !
@@ -2851,22 +2858,15 @@
 @@||vkusnoitochka.ru^
 @@||orderapp.burgerkingrus.ru^
 @@||ksn-crypto-whocalls-geo.kaspersky-labs.com^
-! @@||github.com^
 @@||githubusercontent.com^$important
 @@||*-rt-*.cdn.ngenix.net^
-@@||config.theexplorers.com^
-@@||theexplorersmediastorage.blob.core.windows.net^
-@@||api.theexplorers.com^
 @@||*---*-*-*.gvt1.com^
-@@||theexplorersmedia.streaming.mediaservices.windows.net^
 @@||dnl-*.geo.kaspersky.com^
 @@||i.ytimg.com^
 @@||i*.ytimg.com^
 @@||ext-cloudcdn-*-*.cdn.yandex.net^
 @@||graphql.kinopoisk.ru^
-@@||woobl.ru^
 @@||challenges.cloudflare.com^
-@@||*sentry.gitlab.net^
 @@||iosvpn.top^
 @@||tvrus.t62a.com^
 @@||redirector.gvt1.com^
@@ -2978,9 +2978,7 @@
 @@||stream.backustv.ru^
 @@||live.prd.dlive.tv^
 @@||hlss.goodgame.ru^
-! @@||
 @@||hls.goodgame.ru^
-! @@||
 @@||cdnhls.goodgame.ru^
 @@||video-cdn.goodgame.ru^
 @@||live-hls-tvplusonline.cdnvideo.ru^
@@ -3003,13 +3001,14 @@
 @@||ocsp*.globalsign.com^
 @@||crl.globalsign.com^
 @@||ocsp.pki.goog^
+! Local Network (LAN)
 @@||wpad.IGD_Rostelecom^
 @@||wpad.igd_rostelecom^
+!
 @@||auth.okko.sport^
 @@||auth.okko.tv^
 @@||node-*.nodr.app^
 @@||swarm-luke.teleport.media^
-! @@||
 @@||drm.playfamily.ru^
 @@||ctx.playfamily.ru^
 @@||appsalesgo2.appspot.com^$important
@@ -3029,9 +3028,6 @@
 @@||statusd.digitalcertvalidation.com^
 @@||yt3.ggpht.com^
 @@||yt4.ggpht.com^
-@@||vod.stb.tvime.ru^
-@@||vod*.stb.tvime.ru^
-@@||vs*.cdn.tvime.ru^
 @@||clck.ru^
 @@||openapi-alpha.ivideon.com^
 @@||openapi-alpha-*.ivideon.com^
@@ -3090,7 +3086,7 @@
 @@||lg-dme.fdcservers.net^
 @@||speedtest.omega-connect.net^
 @@||crl.rootca*.amazontrust.com^
-@|||crl.rootca.amazontrust.com^
+@@||crl.rootca.amazontrust.com^
 @@||crl.r2m01.amazontrust.com^
 @@||ocsp.*.amazontrust.com^
 @@||crl.*.amazontrust.com^

@@ -1,7 +1,7 @@
 ! Title: Block unwanted connections
 ! Description: Блокировка нежелательных запросов: аналитика, реклама, скрипты и т.д., удаление/блокировка ненужного мусора, элементов и прочего.
-! Version: 5.9.7
-! TimeUpdated: 2026-12-04T17:13:00+00:00
+! Version: 5.9.8
+! TimeUpdated: 2026-12-05T17:30:00+00:00
 ! Expires: 72 hours (updated almost every day)
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
 !
@@ -247,7 +247,7 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||vesti.ru/i/bg.png$image,xhr,domain=vesti.ru,important
 ||api-voyage.jetcrm.ru/public/form/subscribe-form.js^$script
 ! life.ru/_next/static/chunks/2793.3fd7e7f2a78da9d92688.js^$script,domain=life.ru,important # 3.04.25: скрипта наверное нет уже.
-/p.*^$image,xhr,domain=~lyngsat.com|~cityadstrack.com|~p.onlineradiobox.com|~counter.yadro.ru|~typekit.net|~p.data.cctv.com,redirect=1x1-transparent.gif,important
+/p.*^$image,xhr,domain=~lyngsat.com|~cityadstrack.com|~p.onlineradiobox.com|~counter.yadro.ru|~typekit.net|~p.data.cctv.com|~p.epgx.net,redirect=1x1-transparent.gif,important
 ||static.1tv.ru/player/*/banner.gif$image,domain=1tv.ru,important,redirect=1x1-transparent.gif
 ||api.1tv.ru/v*/promo_places/alert_for_player^$xhr,domain=1tv.ru,redirect=empty,important
 ||ad-tech.ru^
@@ -260,7 +260,6 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||tvc.ru/api/promo/$xhr,domain=tvc.ru,important
 ||otr-online.ru/cookie-accept^$xhr,domain=otr-online.ru,redirect=empty,important
 ||otr-online.ru/public/scripts/5714.js^$script,domain=otr-online.ru,important
-! ctc.ru/turms/mediascope/counter/audience$xhr,domain=ctc.ru,important
 ||static-api.mediavitrina.ru/v*/epg/*/ad-injections.json^$xhr,script,important,redirect=empty
 /mediascope/counter/$important,xhr,script
 ||tv3.ru/_nuxt/adfox-$script,domain=tv3.ru,important
@@ -281,14 +280,10 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ! addtoany.com^
 ! gazprom-neft.*/*.gif^$image,domain=gazprom-neft.ru|gazprom-neft.com,redirect=1x1-transparent.gif,important (04.03.26: Temp disabled)
 ||zoon.ru/images/border.gif^$image,domain=zoon.ru
-! (новое правило, строка 138 и 139)
-! (новое правило, строка 138 и 139)
 ||userapi.com/js/api/openapi.js$script,third-party,important
 ||analytics.vsem-edu-oblako.ru^$important
 ||dsp.groupminteraction.ru^$important
-! sa.hoodmaps.com/latest.js^$script,domain=hoodmaps.com (новое правило, строка 285)
 ||sa.hoodmaps.com^$important,domain=hoodmaps.com
-! citilink.ru/graphql/^$xhr,domain=citilink.ru (новое правило, строка 382)
 ||fga.citilink.ru/collect^$xhr,domain=citilink.ru,redirect=empty,important
 ||dns-shop.ru/banner/get-header-banner/^$xhr,domain=dns-shop.ru
 ||alfastrah.ru/js/detectPrivateMode.$script,domain=alfastrah.ru,important,redirect=noopjs
@@ -2802,7 +2797,7 @@ about:blank^$domain=greynoise.io
 ||analytics.archive.org^
 ||athena.archive.org^
 ||wwwb-events.archive.org^
-||hit.gemius.pl^
+||hit.gemius.pl^$important
 ||cloudflareinsights.com^$important
 ||metrics.cloudflarebolt.com^
 ||rainberrytv.com^$app=msedgewebview2.exe
@@ -2878,7 +2873,7 @@ about:blank^$domain=greynoise.io
 ||check-host.net/images/avahosting*.svg
 ||audioeye.com^
 ||twin.mentat.su^
-$csp=upgrade-insecure-requests,domain=ocsp.digicert.com|c.lencr.org|crl.usertrust.com|ocsp.globalsign.com|crl.globalsign.com|ocsp*.globalsign.com|secure.globalsign.com|ocsp.comodoca.com|ocsp.intel.com|pki.intel.com|ocsp.pki.goog|c.pki.goog|o.pki.goog|ocsp.*.amazontrust.com|certificates.intel.com|crl*.digicert.com|statusd.digitalcertvalidation.com|api.letsencrypt.org|crl.sectigo.com|crl.verisign.com|crl.trust-provider.com|crl.microsoft.com|ts-crl.ws.symantec.com|ocsp.ws.symantec.com|ts-aia.ws.symantec.com|crl.thawte.com|crl*.ame.gbl|crl.quovadisglobal.com|crl.rootca*.amazontrust.com|crl.rootca.amazontrust.com|crl.gosuslugi.ru|crl*.digicert.com|crl.digicert.com|crl.comodoca.com|symcb.com|msftncsi.com|crl.*.amazontrust.com|ocsp.apple.com|crl.apple.com|tls*.iitrust.ru|tls1.iitrust.ru|host*.goskey.ru|host1.goskey.ru|nuc-cdp.voskhod.ru|nuc-*.voskhod.ru|crt.harica.gr
+$csp=upgrade-insecure-requests,domain=ocsp.digicert.com|c.lencr.org|crl.usertrust.com|ocsp.globalsign.com|crl.globalsign.com|ocsp*.globalsign.com|secure.globalsign.com|ocsp.comodoca.com|ocsp.intel.com|pki.intel.com|ocsp.pki.goog|c.pki.goog|o.pki.goog|ocsp.*.amazontrust.com|certificates.intel.com|crl*.digicert.com|statusd.digitalcertvalidation.com|api.letsencrypt.org|crl.sectigo.com|crl.verisign.com|crl.trust-provider.com|crl.microsoft.com|ts-crl.ws.symantec.com|ocsp.ws.symantec.com|ts-aia.ws.symantec.com|crl.thawte.com|crl*.ame.gbl|crl.quovadisglobal.com|crl.rootca*.amazontrust.com|crl.rootca.amazontrust.com|crl.gosuslugi.ru|crl*.digicert.com|crl.digicert.com|crl.comodoca.com|symcb.com|msftncsi.com|crl.*.amazontrust.com|ocsp.apple.com|crl.apple.com|ssl-reg.iitrust.ru|crl.gosuslugi.ru|tls*.iitrust.ru|tls1.iitrust.ru|host*.goskey.ru|host1.goskey.ru|nuc-cdp.voskhod.ru|nuc-*.voskhod.ru|crt.harica.gr
 ||umengcloud.com^$important
 ||sec.intl.miui.com^$important
 ||inf.miui.com^$important
@@ -2970,7 +2965,7 @@ $ping,third-party,domain=~apptracer.ru
 ||thepoizon.ru/api/v*/*/abtest/result/report/$xhr,domain=thepoizon.ru,redirect=noopjson
 otel-trace/otel.$script,redirect=noopjs
 ||thepoizon.ru/api/v*/*/gw/intl/marketing/activity/popup/$xhr,domain=thepoizon.ru,redirect=noopjson
-||id.vk.*/button_one_tap_auth$third-party,important,domain=~vk.com|~vk.ru|~vk.me|~mail.ru
+||id.vk.*/button_one_tap_auth$third-party,important,domain=~vk.com|~vk.ru|~vk.me|~mail.ru|~vkvideo.ru|~ok.ru|~vkplay.ru
 ||dmpkit.lemanapro.ru^$important
 ||stat1.clickfraud.dev^$important
 ||stat*.clickfraud.dev^$important
@@ -4709,8 +4704,47 @@ $cookie=g_state
 ||internet-lab.ru/sites/internet-lab.ru/files/2026-03/max_btn_$image,domain=internet-lab.ru
 ||internet-lab.ru/sites/internet-lab.ru/files/2026-09/INT_LAB3.PNG^$image,domain=internet-lab.ru
 /scripts/log_to_webstat.php
-/view/javascript/utm_tracker.js
+/view/javascript/utm_tracker.js$script
 ||manager.router.ru^
+||logs.kaya.delfi.ee^$important
+||files.bbci.co.uk/ws-partner-analytics/
+||tengrinews.kz/build/assets/tn-banners-$css,domain=tengrinews.kz
+||tengrinews.kz/build/assets/analytics-init-$script,domain=tengrinews.kz
+||tengrinews.kz/build/assets/init-tn-analytics-$script,domain=tengrinews.kz
+||threads.com/embed.js^$script,third-party,important,domain=~threads.com
+||tengrinews.kz/js/main_.js^$script,domain=tengrinews.kz
+/js/ga4-order-analytics.js$script
+/js/gtag/$script
+||smartbtn.ru/api/visitors/
+||smartbtn.me^$third-party
+||app-time.ru/uploads/rv/apple_black2.jpg^$image,domain=app-time.ru
+||imgdb.io/i/Auj0Hp0.png^$image,domain=warply*.vercel.app|warply3.vercel.app
+||upload.wikimedia.org/wikipedia/commons/thumb/8/82/Telegram_logo.svg/$image,domain=warply*.vercel.app|warply3.vercel.app,important
+/__dg/ads/$script
+/assets/js/vendor/jquery.cookie-
+! 5.12.26: [https://github.com/AdguardTeam/AdguardFilters/issues/248934]
+||appstorrent.ru/uploads/posts/2026-11/1795285646544596959.jpg^$image,domain=appstorrent.ru
+!
+! 5.12.26: [https://github.com/AdguardTeam/AdguardFilters/issues/248684]
+||zarplata-online.ru/api-front/advertising$domain=zarplata-online.ru
+||api.action-media.ru/auth/check-backend/api/v*/auth_check
+!
+||api.action-media.ru/metrics/
+||cdn.action-mcfr.ru/widgets/$script,third-party
+||artservice.glavbukh.ru/service/$script,third-party
+||api.action-media.ru/chats/
+||pi.action-media.ru/mi/tracking-service/
+||mp-events.mi.action-media.ru^
+||iptvx.one/imgz/_sharavoz.png^$image,domain=iptvx.one|epg.iptvx.one
+||iptvx.one/imgz/tvtem.png^$image,domain=iptvx.one|epg.iptvx.one
+.gif|$domain=epgx.net
+||epgx.net/img/tivizi.png^$image,domain=epgx.net
+||epgx.net/img/cbilling.png^$image,domain=epgx.net
+||epgx.net/img/tvteam.png^$image,domain=epgx.net
+||epgx.net/img/crdtv.png^$image,domain=epgx.net
+||epgx.net/img/sharatv.png^$image,domain=epgx.net
+||epgx.net/img/sharavoz.png^$image,domain=epgx.net
+||epgx.net/img/glnz.png^$image,domain=epgx.net
 !
 !
 !
@@ -4797,8 +4831,6 @@ $cookie=g_state
 !
 ! == Analytics and other "garbage" from the Megamarket website (megamarket .ru) (ex. Sbermegamerket). ==
 ! == Аналитика и прочий «мусор» с сайта Мегамаркета (megamarket .ru) (ex. Сбермегамаркет). ==
-! Blocking ads, analytics and other “garbage”.
-! Блокировка рекламы, аналитики и прочего «мусора».
 !
 ||megamarket.ru/api/*/v*/analyticsDataService/$xhr,domain=megamarket.ru,important
 ! megamarket.ru/api/mobile/v*/promoContentService/promoContent/get^$xhr,domain=megamarket.ru,important,redirect=empty
@@ -4820,24 +4852,21 @@ $cookie=g_state
 !
 ! == Analytics and other "garbage" from the Ozon Bank website (finance. ozon. ru). ==
 ! == Аналитика и прочий «мусор» с сайта Ozon Банка (finance. ozon. ru). ==
-! Blocking ads, analytics and other “garbage”.
-! Блокировка рекламы, аналитики и прочего «мусора».
-!
 ! 
 /api/v*/creditProducts$xhr,domain=finance.ozon.ru
 /apps/promo/$xhr,domain=finance.ozon.ru,redirect=empty
 /api/v*/premiumPartners/$xhr,domain=finance.ozon.ru
-||cdn*.ozone.ru/s3/*/release/*/_app/immutable/assets/new-ozon-app-qr.*.svg^$image,domain=finance.ozon.ru
+||ozone.ru/s3/*/release/*/_app/immutable/assets/new-ozon-app-qr.*.svg^$image,domain=finance.ozon.ru
 /api/v*/performance^$xhr,ping,domain=finance.ozon.ru
 /*/promoter$xhr,domain=finance.ozon.ru,redirect=empty
-||st.ozone.ru/s3/*/performance-meter/*/index.$script,domain=finance.ozon.ru,redirect=noopjs
-||st.ozone.ru/s3/*/error-meter/*/index.$script,domain=finance.ozon.ru,redirect=noopjs
+||ozone.ru/s3/*/performance-meter/*/index.$script,domain=finance.ozon.ru,redirect=noopjs
+||ozone.ru/s3/*/error-meter/*/index.$script,domain=finance.ozon.ru,redirect=noopjs
 ||finance.ozon.ru/e^$ping,xhr,domain=finance.ozon.ru
-||cdn*.ozone.ru/s3/*/release/*/_app/immutable/assets/kionAccent.*.webp^$image,domain=finance.ozon.ru
-||cdn*.ozone.ru/s3/*/release/apps/mgm/_app/immutable/chunks/sendTrackingEvent.$script,domain=finance.ozon.ru,redirect=noopjs
+||ozone.ru/s3/*/release/*/_app/immutable/assets/kionAccent.*.webp^$image,domain=finance.ozon.ru
+||ozone.ru/s3/*/release/apps/mgm/_app/immutable/chunks/sendTrackingEvent.$script,domain=finance.ozon.ru,redirect=noopjs
 ||io-bank.ozone.ru/logs-gateway/$xhr,domain=finance.ozon.ru
 ||finance.ozon.ru/apps/mgm/api/banners/getBanners^$xhr,domain=finance.ozon.ru,redirect=empty
-||cdn*.ozone.ru/s3/*/release/*/_app/immutable/assets/Crown.*.webp^$image,domain=finance.ozon.ru
+||ozone.ru/s3/*/release/*/_app/immutable/assets/Crown.*.webp^$image,domain=finance.ozon.ru
 ! 2.12
 ||io-bank.ozone.ru/metrixa/
 ||finance.ozon.ru/sentry$xhr,domain=finance.ozon.ru
@@ -4852,13 +4881,10 @@ $cookie=g_state
 !
 ! == Analytics and other "garbage" from the Pinterest website (*. pinterest .com). ==
 ! == Аналитика и прочий «мусор» с сайта Пинтерест (*. pinterest .com). ==
-! Blocking ads, analytics and other “garbage”.
-! Блокировка рекламы, аналитики и прочего «мусора».
 !
 ||pinterest.com/*/trace/trace/$important
 ||pinterest.com/*/storage_report/$important
 ||pinterest.com/*/logClientError/$important
-! pinterest.com/_/graphql/^$xhr,important (новое правило, строка 381)
 ||pinterest.com/*/csp_report/$important
 ||pinterest.com/*/report/$important
 ||trk.pinterest.com^$important
@@ -4883,44 +4909,35 @@ $cookie=g_state
 ! Российская версия (Russian version): wildberries .ru
 ! Глобальная версия (Global version): global .wildberries .ru
 !
-! Blocking ads, analytics and other “garbage”.
-! Блокировка рекламы, аналитики и прочего «мусора».
 ! -
 ! Home page ad blocking rules are present, as well as analytics.
 ! Присутствуют правила блокировки рекламы на главной странице, а также аналитики.
 !
-||points.wb.ru/points-users-api/api/v*/*/promotion/available^$xhr,domain=wildberries.ru
+||points.wb.ru/points-users-api/api/v*/*/promotion/$xhr,domain=wildberries.ru
 /performanceAnalytics$script,domain=wildberries.ru|global.wildberries.ru,redirect=noopjs
-/webapi/stats/$xhr,domain=wildberries.ru|global.wildberries.ru,important,redirect=empty
-/webapi/logging/$xhr,domain=wildberries.ru|global.wildberries.ru,important,redirect=empty
+/webapi/stats/$xhr,domain=wildberries.ru|global.wildberries.ru,important
+/webapi/logging/$xhr,domain=wildberries.ru|global.wildberries.ru,important
 /vol*/crm-bnrs/adsf/*.webp^$image,domain=wildberries.ru
 /vol*/data/promotion-creatives.json.hash^$xhr,domain=wildberries.ru,redirect=nooptext
 ! /vol*/data/promotion-creatives.json^$script,domain=wildberries.ru
 /vol*/crm-bnrs/bners*/*.webp^$image,domain=wildberries.ru
 /vol*/data/banners-main-*-*.json^$script,xhr,domain=wildberries.ru|global.wildberries.ru
-/vol*/site/*/*/*/*recommendationsList$script,xhr,domain=wildberries.ru
-/vol*/site/t/*/cookies.*.json^$xhr,domain=wildberries.ru,important,redirect=empty
+/vol*/*/*/*/*recommendationsList$script,xhr,domain=wildberries.ru
+/vol*/*/cookies.*.json^$xhr,domain=wildberries.ru,important
 ||a.wb.ru^$important
 ||wbx-logs.wildberries.ru^$important
 ||*sentry.wb.ru^$important
 ||*-sentry.wb.ru^
-! banners-website.wildberries.ru/public/v*/banners*^$xhr,domain=wildberries.ru|global.wildberries.ru,redirect=nooptext
-/i/v*/apps/qr*.svg^$image,domain=wildberries.ru|global.wildberries.ru
-/vol*/site/t/jst/onlineChatPopup.*.json^$xhr,domain=wildberries.ru|global.wildberries.ru,redirect=noopjson
-/vol*/site/j/spa/modules/onlineChat/onlineChatPopup.$script,domain=wildberries.ru|global.wildberries.ru,redirect=noopjs
-/vol*/site/s/*/style/modules/popups/chatPopup.$css,domain=wildberries.ru|global.wildberries.ru,redirect=noopcss
-! /vol*/site/app/sentryInit.$script,domain=wildberries.ru|global.wildberries.ru,redirect=noopjs
+/vol*/site/*/onlineChatPopup.*.json^$xhr,domain=wildberries.ru|global.wildberries.ru,redirect=noopjson
+/vol*/site/*/onlineChat/onlineChatPopup.$script,domain=wildberries.ru|global.wildberries.ru,redirect=noopjs
+/vol*/site/*/popups/chatPopup.$css,domain=wildberries.ru|global.wildberries.ru,redirect=noopcss
 /vol*/data/stores-data.json^$xhr,domain=wildberries.ru,redirect=noopjson
-||wilberries.ru$removeparam=ab_testing
+||wilberries.ru$document,removeparam=ab_testing
 /vol*/site/app/*wildberries/sentry.$script,domain=wildberries.ru|global.wildberries.ru,redirect=noopjs
-! /vol*/site/app/btnAdvertising-$script,domain=wildberries.ru,redirect=noopjs (03.07.26: Ломает сайт.)
-! /vol*/site/app/btnAdvertising.$css,domain=wildberries.ru,redirect=noopcss (03.07.26: Ломает сайт.)
 ||journal-bt.wildberries.ru^$important
-/vol*/site/app/chatView-model.$script,css,domain=wildberries.ru|global.wildberries.ru,redirect=noopjs
-/vol*/site/app/chatView-model.$css,domain=wildberries.ru|global.wildberries.ru,redirect=noopcss
+/vol*/site/*/chatView-model.$script,css,domain=wildberries.ru|global.wildberries.ru,redirect=noopjs
+/vol*/site/*/chatView-model.$css,domain=wildberries.ru|global.wildberries.ru,redirect=noopcss
 ||chat-prod.wildberries.ru/api/wbtravel-wb-chat/$xhr,domain=wildberries.ru|global.wildberries.ru
-/vol*/dynamic_onboarding/WABANGA_OVERLAY_*.png^$image,domain=wildberries.ru
-/vol*/dynamic_onboarding/WABANGA_*.png^$image,domain=wildberries.ru
 ||banners-website.wildberries.ru^
 ||banners-bt.wildberries.ru^
 ||user-banner.wb.ru^
@@ -4928,6 +4945,7 @@ $cookie=g_state
 ||carousel.wildberries.ru^
 ||ads-media.wildberries.ru^
 ||antibot.wildberries.ru/api/v*/frontend-analytics$important
+||wildberries.ru/*/antibot/api/v*/frontend-analytics$important
 ||nel.wb.ru^
 ||acollector.wb.ru^$important
 ||antibot.wildberries.ru/api/v*/report$important
@@ -4937,9 +4955,9 @@ $cookie=g_state
 ||xapi.wildberries.ru^
 ||finance.wb.ru^$important
 ! 2.12
-/vol*/site/app/*/MetricDataFactory.$script,domain=wildberries.ru,redirect=noopjs
-!
-!
+/vol*/site/*/MetricDataFactory.$script,domain=wildberries.ru,redirect=noopjs
+||wildberries.ru/*/antibot/statics/behavior-tracker_$script,domain=wildberries.ru,redirect=noopjs
+/vol*/site/*/FullscreenBannerOnboardingViewModel.$script,domain=wildberries.ru,redirect=noopjs
 !
 !
 ! Блокировка загрузки рекламы лотереи (+ лого рекламы) на странице Личного Кабинета (Российская версия).
@@ -4955,9 +4973,9 @@ $cookie=g_state
 ! -
 !
 !
-@@/vol*/site/j/spa/customTags/banners.$domain=wildberries.ru
+@@/vol*/*/customTags/banners.$domain=wildberries.ru
 @@/data/banners-main-*-*.json^$domain=wildberries.ru
-@@/vol*/site/j/spa/customTags/spa.recommendations$script,domain=wildberries.ru
+@@/vol*/*/customTags/spa.recommendations$script,domain=wildberries.ru
 @@||user-grade.wildberries.ru/api/v*/grade?curr=$xhr,domain=wildberries.ru
 @@||antibot.wildberries.ru/statics/challenge_$script
 @@||antibot.wildberries.ru/api/v*/find-frontend-settings$xhr
@@ -4972,10 +4990,27 @@ $cookie=g_state
 wildberries.ru##div[class^="lk-advertisement"]
 !
 ! Раздел «Авиабилеты» сверху поиска (Российская версия).
-wildberries.ru###diamondsMenu > div.simple-menu__diamonds-wrap:last-child > ul.simple-menu__diamonds > li.diamondsItem--NZt57.j-avia:nth-child(4)
+wildberries.ru###diamondsMenu > div.simple-menu__diamonds-wrap > ul.simple-menu__diamonds > li > a[href*="/travel/avia?"]
 !
 ! Раздел «Wibes» сверху поиска (Российская версия).
-wildberries.ru###diamondsMenu > div.simple-menu__diamonds-wrap:last-child > ul.simple-menu__diamonds > li.diamondsItem--NZt57.j-wibes:nth-child(2)
+wildberries.ru###diamondsMenu > div.simple-menu__diamonds-wrap > ul.simple-menu__diamonds > li > a[href*="wibes.ru/clips?"]
+!
+! Раздел «Работа в RWB» (ранее «Работа в Wildberries») сверху поиска (Российская версия).
+wildberries.ru###diamondsMenu > div.simple-menu__diamonds-wrap > ul.simple-menu__diamonds > li[data-menu-id="work"]
+!
+! Раздел «Отели» сверху поиска (Российская версия).
+wildberries.ru###travelHotelsSwitcher
+wildberries.ru###diamondsMenu > div.simple-menu__diamonds-wrap > ul.simple-menu__diamonds > li > a[href*="/travel/hotel?"]
+!
+! Реклама туров сверху поиска (Российская версия).
+wildberries.ru###travelSwitcher
+wildberries.ru###diamondsMenu > div.simple-menu__diamonds-wrap > ul.simple-menu__diamonds > li > a[href*="/travel/tours?"]
+!
+! Раздел «Новостройки» сверху поиска (Российская версия).
+wildberries.ru###diamondsMenu > div.simple-menu__diamonds-wrap:last-child > ul.simple-menu__diamonds > li > a[href*="/realty?"]
+!
+! Раздел «Бренды» сверху поиска (Российская версия).
+wildberries.ru###diamondsMenu > div.simple-menu__diamonds-wrap:last-child > ul.simple-menu__diamonds > li > a[href*="/wbrands"]
 !
 ! Раздел «WB Travel» в ЛК (Российская версия).
 wildberries.ru###body-layout > div.lk-menu:first-child > div.lk-menu__container.j-lk-menu-top > div.lk-menu-main.hide-mobile:nth-child(2) > ul.lk-menu-main__content > li.lk-menu-main__item:nth-child(4)
@@ -4983,34 +5018,16 @@ wildberries.ru###body-layout > div.lk-menu:first-child > div.lk-menu__container.
 ! Плашка подписки Клуб в ЛК (Российская версия). + всё что связанно с Клубом :)
 wildberries.ru##a[href^="/subscription"]
 !
-! Раздел «Отели» сверху поиска (Российская версия).
-wildberries.ru###travelHotelsSwitcher
-wildberries.ru###diamondsMenu > div.simple-menu__diamonds-wrap:last-child > ul.simple-menu__diamonds > li.diamondsItem--NZt57.j-hotels:nth-child(3)
+! Раздел «Лотерийные билеты» в ЛК (Российская версия).
+! wildberries.ru#?#div > li:has(div.lk-menu-sub__wrapper > ul.lk-menu-sub__list.lk-menu-sub__list--reports.active> a:contains(/mechtalliontickets/)) 
+wildberries.ru###body-layout > div.lk-menu:first-child > div.lk-menu__container.j-lk-menu-top > div.lk-menu-sub:nth-child(3) > div.lk-menu-sub__wrapper > ul.lk-menu-sub__list.lk-menu-sub__list--reports.active:nth-child(2) > li:last-child
 !
-! Раздел «Работа в RWB» (ранее «Работа в Wildberries») (Российская версия).
-wildberries.ru###diamondsMenu > div.simple-menu__diamonds-wrap:last-child > ul.simple-menu__diamonds > li.diamondsItem--NZt57.j-work:nth-child(8)
 !
 ! Раздел «Авиабилеты» в меню каталога (Российская версия).
 wildberries.ru##li[data-menu-id="1236"]
 !
 ! Раздел «Wibes» в меню каталога (Российская версия).
 wildberries.ru##li[data-menu-id="1237"]
-!
-! Раздел «Лотерийные билеты» в ЛК (Российская версия).
-! wildberries.ru#?#div > li:has(div.lk-menu-sub__wrapper > ul.lk-menu-sub__list.lk-menu-sub__list--reports.active> a:contains(/mechtalliontickets/)) 
-wildberries.ru###body-layout > div.lk-menu:first-child > div.lk-menu__container.j-lk-menu-top > div.lk-menu-sub:nth-child(3) > div.lk-menu-sub__wrapper > ul.lk-menu-sub__list.lk-menu-sub__list--reports.active:nth-child(2) > li:last-child
-!
-! Реклама туров сверху поиска (Российская версия).
-wildberries.ru###travelSwitcher
-wildberries.ru###diamondsMenu > div.simple-menu__diamonds-wrap:last-child > ul.simple-menu__diamonds > li.diamondsItem--bKv2p.j-funSun:nth-child(4)
-!
-! Раздел «Новостройки» сверху поиска (Российская версия).
-wildberries.ru###diamondsMenu > div.simple-menu__diamonds-wrap:last-child > ul.simple-menu__diamonds > li.diamondsItem--NZt57.j-realty:nth-child(8)
-!
-! Раздел «Бренды» сверху поиска (Российская версия).
-wildberries.ru###diamondsMenu > div.simple-menu__diamonds-wrap:last-child > ul.simple-menu__diamonds > li.diamondsItem--NZt57.j-brands:nth-child(7)
-!
-!
 !
 ! Раздел «Лотерея» в меню каталога (Российская версия).
 wildberries.ru##li[data-menu-id="1238"]
@@ -5042,8 +5059,11 @@ wildberries.ru##li[data-menu-id="1011427"]
 ! Раздел «Мужчины выбирают» в меню каталога (Российская версия).
 wildberries.ru##li[data-menu-id="1248"]
 !
-! Раздел «Находки из Китая» в меню каталога (Российская версия).
-wildberries.ru##li[data-menu-id="1250"]
+! Раздел «Мультяшки» в меню каталога (Российская версия).
+wildberries.ru##li[data-menu-id="1259"]
+!
+! Раздел Авто в меню каталога (Российская версия).
+wildberries.ru##li[data-menu-id="1257"]
 !
 !
 !
@@ -5056,16 +5076,14 @@ wildberries.ru##li[data-menu-id="1250"]
 !
 ! == Blocking unnecessary “garbage” from the Ozon website (ozon .ru, .by). ==
 ! == Блокировка ненужного «мусора» с сайта Озон (ozon .ru, .by). ==
-! Blocking ads, analytics and other “garbage”.
-! Блокировка рекламы, аналитики и прочего «мусора».
+!
 ! Rules for blocking scripts, styles (CSS) and ad images are present, as well as personalized recommendations.
 ! Присутствуют правила блокировки скриптов, стилей (CSS) и рекламных изображений, а также персонализированных рекомендаций.
-!
 !
 /assets/*/detached/*/entry.marketing.js^$script,domain=ozon.ru|ozon.by,redirect=noopjs
 /s3/ozon-tag-manager/$script,important,domain=ozon.ru|ozon.by,redirect=noopjs
 /assets/*/marketing-desktop-adv-banner-$script,domain=ozon.ru|ozon.by,redirect=noopjs
-||st.ozone.ru/assets/*/common_molecules_adv-info_index_vue.$css,script,domain=ozon.ru
+||ozone.ru/assets/*/common_molecules_adv-info_index_vue.$css,script,domain=ozon.ru
 ||ozonusercontent.com/s3/sellerassets/*/*.jpeg^$image,domain=ozon.ru|ozon.by
 /s3/client-metrics/$script,domain=ozon.ru|ozon.by
 /s3/cms/*/ozon_job-*.png^$image,domain=ozon.ru
@@ -5086,14 +5104,12 @@ wildberries.ru##li[data-menu-id="1250"]
 !
 ! -The rule applies to Ozon and Ozon Bank's website. -
 ! - Правило применимо к сайту Озона и Озон Банка. -
-! xapi.ozon.*/dlte^$ping,xhr,redirect=empty
 ||xapi.ozon.ru^$important
 ! -
 !
 ! Белорусская версия (ozon .by)
-!
 ||xapi.ozon.by^
-||st.ozone.ru/assets/*/detached/uw/uw-desktop-object-banner-list.js^$script,domain=ozon.by,redirect=noopjs
+||ozone.ru/assets/*/detached/uw/uw-desktop-object-banner-list.js^$script,domain=ozon.by,redirect=noopjs
 !
 !
 ! = Cosmetic rules =
@@ -5107,7 +5123,6 @@ ozon.ru###layoutPage > div.b6:first-child > div.d0m_9 > div > div.container.c:nt
 ! =
 ! Зато от блокировки некоторых скриптов сломался подвал сайта (footer) на главной странице XD (к примеру, в разделе Корзина подвал сайта работает).
 ! But from blocking some scripts broke the site basement (footer) on the main page XD (for example, in the Shopping Cart section the site basement works).
-! 
 ! -
 !
 !
@@ -5158,7 +5173,6 @@ ozon.ru###layoutPage > div.b6:first-child > div.uw_ap2:last-child > div > div.co
 ! Придётся придумывать что то другое..
 !
 !
-!
 ! Раздел «Подарочные сертификаты OZON» в каталоге (Российская версия).
 ozon.ru##a[id="37234"]
 !
@@ -5180,29 +5194,18 @@ ozon.ru##a[id="6000"]
 !
 !
 !
-!
-!
-!
 ! ===
 !
 !
 !
 ! == Blocking unnecessary “garbage” from the Irecommend website (irecommend .ru). ==
 ! == Блокировка ненужного «мусора» с сайта Irecommend (irecommend .ru). ==
-! Blocking analytics and other “garbage”.
-! Блокировка аналитики и прочего «мусора».
 !
-||*-irec.r-*.com/collect^$xhr,domain=irecommend.ru,important,redirect=empty
-||irecommend.ru/ss_t/collect^$xhr,domain=irecommend.ru,important,redirect=empty
-||irecommend.ru^*superstat/
+||*-irec.r-*.com/collect^$xhr,domain=irecommend.ru,important
+||irecommend.ru/ss_t/collect^$xhr,domain=irecommend.ru,important
 ! irecommend.ru^*stickblocks.
-!
-! Рекламный скрипт.
 ||irecommend.ru/injector/reklamko.js^$script,domain=irecommend.ru,important,redirect=noopjs
-!
-! Скрипт аналитики Яндекс Метрики.
 ||irecommend.ru/injector/metrika-config.js^$script,domain=irecommend.ru,important,redirect=metrica-yandex-watch
-!
 ||irecommend.ru/injector/gpu.js^$script,domain=irecommend.ru,important,redirect=noopjs
 ||irecommend.ru^$cookie=ab_var
 ||irecommend.ru^$cookie=v
@@ -5217,7 +5220,6 @@ ozon.ru##a[id="6000"]
 ! == Otzovik website (otzovik .com) ==
 !
 ! Рекламные картинки на главной странице.
-! Но одна есть прям на главной странице - реклама Альфа банка, которая находится прямо в блоке Промоакции..
 ||*otzovik.com/services/20*/*/*.*^$image,domain=otzovik.com
 !
 ||yabs.yandex.ru^$third-party,domain=otzovik.com,important
@@ -5236,7 +5238,6 @@ otzovik.com##div[class^="produkt"][class$="sortable"]
 !
 !
 ! == AliExpress website (aliexpress .ru) ==
-!
 !
 ||st.aestatic.net/mixer/ssr/*/aer-assets/tracker.$script,domain=aliexpress.ru,redirect=noopjs
 ||st.aestatic.net/mixer/ssr/*/aer-assets/reasons.$script,domain=aliexpress.ru,redirect=noopjs
@@ -5344,7 +5345,7 @@ aliexpress.ru##a[href*="utm_content=banner"] img
 !
 !
 !
-! == Сайт магазина Детский мир (detmir .ru) ==
+! == Сайт Детский мир (detmir[.]ru) ==
 !
 ||api.detmir.ru/v*/ui/default-suggestions*^$xhr,domain=detmir.ru
 ||go.detmir.st/img/1731586870/6301b1732f0709bc7dbef85e5bf55185.svg^$image,domain=detmir.ru
@@ -5364,8 +5365,7 @@ detmir.ru##div[data-testid="advContainer"]
 ! ===
 !
 !
-!
-! == Сайт провайдера Дом.ру (dom .ru) ==
+! == Сайт Дом.ру (dom[.]ru) ==
 !
 .ru/static/js/calltouch.js^$script,domain=dom.ru|*.dom.ru,important
 .ru/static/js/googleTagManager.js^$script,domain=dom.ru|*.dom.ru,redirect=googletagservices-gpt,important
@@ -5376,7 +5376,6 @@ detmir.ru##div[data-testid="advContainer"]
 ! - Косметические правила -
 ! Рекламный блок на главной странице сайта
 dom.ru,*.dom.ru##div[class^="sc-6e31cbc2-0 kKbgFL"]
-!
 !
 ! -
 !
@@ -5427,7 +5426,7 @@ dom.ru,*.dom.ru##div[class^="sc-6e31cbc2-0 kKbgFL"]
 !
 !
 ! =
-! - imo[.]im messanger -
+! - imo[.]im Messanger (Imo)-
 ://ad.vk.com^$app=com.imo.android.imoimhd|com.imo.android.imoim
 ://dzen.ru^$app=com.imo.android.imoimhd|com.imo.android.imoim
 ://yandex.ru/p$app=com.imo.android.imoimhd|com.imo.android.imoim
@@ -5475,73 +5474,33 @@ mag.103.by##.cookiesNotificationBy
 gemotest.ru##div.content-inner:nth-child(6) > main.content-section.content-wrapper_info-article:nth-child(5) > div.container__flex:first-child > aside.sidebar.mobile--hidden:last-child > div.sidebar-inner.sticky--widget:last-child > a.sidebar__widget.telegram-widget:first-child
 russianfood.com###layout > div.layout > div.wrapper > noindex:last-child > div.ab_detect:nth-child(2)
 ##a[href*="//www.1c-bitrix.ru/composite/"]
-!
-! Баннер насчёт cookie файлов (сайт ресторанов Rostic's (ex. KFC))
 rostics.ru##div._3l3oK3nIbnZ
 ! Рекламные баннеры-слайдеры (сайт ресторанов Rostic's (ex. KFC))
 rostics.ru##div._16TFR6yWKNl
 !
 gazeta.ru##div.b_telegram_subscriber
-!
-! Пустое место под рекламу (новостной сайт Комсомольская правда, Молдовское подразделение)
 md.kp.media##div.sc-1a8tb7h-0
-!
-!
 championat.com##div.header-bottom__adv
-! bxbox.bxb.delivery###content > div.sidebar:first-child > div.itc-slider:last-child
 bxbox.bxb.delivery##.itc-slider
 global.cdek.ru##a.shopping-banner:nth-child(5)
 tumentoday.ru##main:nth-child(2) > div.content > div.container.news-lazy-load-container > div.news-details-container:first-child > div.news-detail > div.social-links:nth-child(6)
 sputnik-georgia.ru###endless > div.endless__item > div.container.m-content:last-child > div.layout > div.article:first-child > div.article__body:nth-child(3) > div.article__block:last-child > div.article__text > strong > em > a
-!
-! Предупреждение об использовании cookie (сайт развлек. парка Атмосфера)
 *.atmosferapark.ru##.user-cookie
-!
-! Предупреждение об использовании cookie (сайт развлек. центра Максилэнд 72)
 maxiland72.ru###rec782509983 > div.t657.t657_rectangle:first-child
-!
-!
-!
-!
-! Предупреждение об использовании cookie и Яндекс.Метрики (интернет-магазин Амодей (Amodei.ru))
 amodei.ru##div[class^="concept-banner  lato   cb-bottom cb-fixed  cb-long  light  cb-close-on animated light-gray slideInUp"]
 !
 ! Блок с рекомендуемыми поисковыми запросами внизу на странице объявления (сервис объявлений Авито (avito .ru))
 avito.ru##div[class^="styles-module-root-XfPi7 styles-module-margin-top_none-_c4I_ styles-module-margin-bottom_32-kQ_OA styles-module-root_direction_vertical-zyzdU styles-module-root_fullWidth-ariEk"]
 !
-! Рекламный баннер сверху сайта (сайт ювелирных товаров Соколов (sokolov .ru))
 sokolov.ru##div[class^="AuthBanner_banner__rKnfp"]
-!
-! Рекламный баннер сверху сайта (сайт оператора связа билайн (beeline .ru))
 beeline.ru##div[class^="BJOeQ"]
-!
-! Блок о подписке на email рассылку в подвале сайта (сайт оператора связи билайн (beeline .ru))
 beeline.ru##div[class^="dRwBs"]
-!
-! Сообщение об использовании блокировщика рекламы (сайт логистической компании (грузоперевозчика) Деловые Линии (dellin .ru))
 dellin.ru##div[class^="Notifications__PopupRoot-sc-ry41v1-0 dDPidn"]
-!
-! Реклама подписки онлайн-кинотеатра Кион в подвале сайта МТС (раздел про МТС ТВ (сайт оператора связи и провайдера МТС (mtsru .ru)))
 mtsru.ru##div[id^="b20950"]
-! Реклама телеграм канала в подвале сайта МТС (раздел про МТС ТВ (сайт оператора связи и провайдера МТС (mtsru .ru)))
 mtsru.ru##div[id^="i7050"]
-!
-! Реклама телеграм канала (новостной сайт iguides .ru)
 iguides.ru##.i-box-cta_tg
-!
-! Блок с популярными запросами внизу у подвала страницы результатов поискового запроса + внизу на странице объявления (сайт объявлений Авито (avito .ru))
-! avito.ru##div[class^="styles-module-root-fTGxT styles-module-margin-top_none-P0ihW styles-module-margin-bottom_none-ZFm_8"] (23.11.2024: ломает поисковые фильтры, отключён)
-!
-! Поп-ап насчёт розыгрыши призов за просмотр сериалов (на момент понедельник, 18.11.2024) в правом нижнем углу на главной странице сайта телеканала Домашний (Россия) (domashniy .ru).
-domashniy.ru##div[class^="wcBWDEpAog3Py-ShnqRIvw=="]
-!
-!
 chefmarket.ru##div[class^="small-social__subscribe"]
-xn----7sbaj2agca3agfevjs7cwg.xn--p1ai##div[class^="cookie__info"]
-! санаторий-хвойный .рф
-!
-!
-! Подписка на email рассылку (сайт evro-sport .ru)
+xn----7sbaj2agca3agfevjs7cwg.xn--p1ai,санаторий-хвойный.рф##div[class^="cookie__info"]
 evro-sport.ru##div[class^="subscribe"]
 !
 ! -
@@ -5559,25 +5518,12 @@ sports-tech.ru##div[class^="subscribe_wrap info contacts_block_footer"]
 sportmoda.ru##div[class^="subscribe_button"]
 intex.ru##div[class^="menu__field_news"]
 ortix.ru##aside.ortix-info.ortix-subscribe__container:nth-child(5)
-!
-! Рекламный баннер сверху сайта (сайт интернет-магазина Технопарк)
 technopark.ru##div[class^="header-topper app-header__topper"]
-!
-!
 jet.bank.uz###post-body-el > div.post-bot.tw-max-w-\[44rem\].tw-mx-auto:nth-child(4) > div.tw-mb-3.tw-flex.tw-flex-col.xl\:tw-flex-row.lg\:tw-flex-row.tw-justify-start.lg\:tw-justify-between.xl\:tw-justify-between.tw-items-start.lg\:tw-items-center.xl\:tw-items-center:nth-child(2) > div.tw-mb-5.xl\:tw-mb-0.lg\:tw-mb-0:first-child
 vsluh.ru##div.content:nth-child(9) > div.container:nth-child(3) > div.content-detail__wrapper > div.content-detail__right:last-child > div.recomend:nth-child(7)
-!
-!
-! Предупреждение об использовании cookie
 prudlesnoy.ru##div[class^="t657 t657_rectangle"]
-!
-! Блок о подписке на email рассылку в подвале сайта
 sibinformburo.ru##div[class^="col-lg-4 col-md-4 col-sm-6"]
-!
-! Предупреждение об использовании cookie (сайт логистической (транспортной) компании ДПД (DPD) (dpd .ru))
 dpd.ru##div[class^="root_UnCiX"]
-!
-!
 newprospect.ru##div[class^="notification"]
 newprospect.ru##div[class^="telegram"]
 rg.ru##div[class="Subscribe_root__oarin Footer_subscribe__awe1E"]
@@ -5597,7 +5543,7 @@ tmonitoring.com##div[class^="metriks"]
 minecraftexpert.ru##div[class^="download-button klaun-button"]
 minecraftexpert.ru##div[class^="download-button tg-button"]
 ##div[class*="footer-counts"]
-! ~hlebs.ru##div[class*="counts"] (01.24: ломаются элементы сайтов, отключён)
+! ~hlebs.ru##div[class*="counts"] (01.24: ломаются элементы сайтов)
 ##div[class^="counts"]
 ~bedrocklauncher.github.io##a[href$="/klauncher"]
 minecraftpatch.ru##div[style^="margin-top:20px;text-align: center;display: flex;flex-direction: column;justify-content: center;width: 100%;border-bottom: 1px solid #777;"]
@@ -5612,7 +5558,7 @@ minecraftch.ru##div[class^="vkgroup"]
 ##a[href$="//mcservers.top/"]
 xenolith.ru##div[class^="f_banners"]
 vlauncher.ru##div[class^="counters-box"]
-! ~demix.ru,~sportmaster.ru,~habr.com,~iphones.ru,~vprok.ru##div[class*="counter"] (23.01.25: ломаются сайты, сомнения, отключён)
+! ~demix.ru,~sportmaster.ru,~habr.com,~iphones.ru,~vprok.ru##div[class*="counter"] (23.01.25: ломаются сайты)
 ##a[href*="//statcounter.com/"]
 minecraftkwiki.online##div[class^="widget rounded overflow-hidden filter-field shadow mb-3 bg-gray mt-xs-0 mb-3 widget_cabinet_comment_widget"]
 minecraftpatch.ru##section:nth-child(2) > div.wrapper:last-child > div.post_box:last-child > div.post_text:last-child > div.description:last-child > div:first-child > p:nth-child(2)
@@ -5628,9 +5574,7 @@ topcraft.club##div[class^="row zverinco"]
 topcraft.club##div[class^="visible-lg left-big-zebra"]
 minecraftheat.ru##div[class^="block-section social-block"]
 minecraftheat.ru##.obfuscated-link, .launcher-link
-! ##div[class*="counters"] (23.01.25: ломаются сайты, сомнения, отключён)
 ##a[href*="//plus.google.com/"]
-! ##.counters
 minecraftmain.ru###custom_html-5 > div.textwidget.custom-html-widget:last-child > div.widget.gp-social-buttons-widget.gp-clearfix > ul.gp-social-icons > li:last-child > a.social-google-news.ext-link
 alfabank.by##div[class^="sendpulse"]
 russianfood.com##div[align^="center"]
@@ -5663,7 +5607,6 @@ sovcombank.ru##div[class^="fixed bottom-0 left-0 right-0 z-20 w-full border-none
 unistream.ru##div[class^="cc-window cc-banner cc-type-info cc-theme-classic cc-bottom cc-color-override-1028359685"]
 kp.ru##div[class^="sc-11vvdi3-20 cIvLXI"]
 ip.osnova.news##a[href*="/vpn/ip.html"]
-! ip.osnova.news##a[href*="/vpn/hosting.html"]
 ##a[href*="//ping-admin.ru"]
 mikhail-yudin.ru##footer.footer:nth-child(6) > div.footer__line:nth-child(2)
 easylauncher.org##div[class="widget"]
@@ -5791,7 +5734,7 @@ habr.com##.disable-adblock-placeholder
 xn--80aafadvc9bifbaeqg0p.xn--p1ai##a[href^="://sferum.ru/"]
 xn--80aafadvc9bifbaeqg0p.xn--p1ai##a.floating-sferum-main:nth-child(4)
 !
-! 02.04.25: Взято отсюда [https://github.com/AdguardTeam/AdguardFilters/issues/202005#issuecomment-2768820548]
+! 02.04.25: [https://github.com/AdguardTeam/AdguardFilters/issues/202005#issuecomment-2768820548]
 bing.com##.mmaAdCard
 !
 !
@@ -5821,14 +5764,8 @@ vkvideo.ru###content > div.VideoLayout > div.VideoLayout__aside:first-child > di
 globalfreetv.com##footer.bg-gray-800.text-white.py-8:nth-child(5) > div.container.mx-auto.px-4 > div.grid.grid-cols-1.md\:grid-cols-5.gap-8:first-child > div:last child
 !
 a7-agent.ru##main:nth-child(2) > div.overlay:nth-child(7)
-!
-! Открыть в приложении
 kino.tricolor.ru##section.main:nth-child(5) > div.app_button:first-child
-!
-! Установить на ПК
 limehd.tv##li[aria-label="Установить на ПК"]
-!
-! Реклама в Peers TV
 peers.tv##div.header-wrap.clearfix:nth-child(4) > header.row > nav.col-md-16 > ul.list-inline.main-menu:nth-child(2) > li.b2b-link:last-child
 !
 telepedia.fandom.com#telepedia.fandom.com##div.notifications-placeholder
@@ -6180,7 +6117,6 @@ md.kp.media##button[data-share]
 md.kp.media##div[class^="sc-1j1ncyf-0 cAwYkm"]
 md.kp.media##div[class^="sc-1j1ncyf-0 eIqMxu"]
 md.kp.media###app > div.sc-13iz5ku-0.gLVCYP:nth-child(3) > div.sc-1dpva40-0.dfKjHz:last-child > div:first-child > div.sc-1izj9yl-0.bRmmbj:last-child > div.sc-1izj9yl-2.kcKDrv > div:last-child > div.sc-1wayp1z-12.euEKOW:nth-child(2) > div.sc-1ktpw9t-0.hSknpe.sc-14f2vgk-3.fiVHQf.sc-1wayp1z-11.bvfyEk:last-child > div.sc-1ktpw9t-1.gATzXn > div.sc-14f2vgk-0.fqbslE > div.sc-14f2vgk-1.WDCqj:first-child > div.sc-1wayp1z-0.sc-1wayp1z-5.gwmrBl.chEeRL:first-child > p.sc-1wayp1z-16.dqbiXu:nth-child(16)
-! ochakovo.ru##noindex:nth-child(13) > div.age.active:first-child
 invitro.ru###ednamb-container > div.ednamb-left-buttons.ednamb-hide:last-child > div.ednamb-left-buttons-head:first-child
 invitro.ru##div.edna-banner.edna-banner_viber:nth-child(9) > div.edna-banner__wrapper:last-child
 invitro.ru###tagList > div.skeleton.ds_container:nth-child(2) > div.skeleton-block__tags
@@ -6669,7 +6605,7 @@ printables.com###header-orange-bar
 lapsha.media##a[href^="max.ru/lapshamedia"]
 ruwiki.ru###footer-add-cookies
 fedresurs.ru##.wrapper
-! 04.03.26: Взято отсюда: [https://github.com/AdguardTeam/AdguardFilters/issues/225947]
+! 04.03.26: [https://github.com/AdguardTeam/AdguardFilters/issues/225947]
 uteka.ru##.app-mini-banner
 !
 mid.ru##button[class^="up-btn js-up-btn"]
@@ -6736,7 +6672,6 @@ mywebpc.ru###text-2
 lumpics.ru###scrollElement > div:first-child
 lumpics.ru##.block728
 malwaretips.com###block-81
-! otvet.mail.ru##._Snackbar__body_1yi7q_1, ._Snackbar_layoutHorizontal_1yi7q_76, ._Snackbar_modeDark_1yi7q_13, ._Snackbar__snackbar_1fic3_14
 otvet.mail.ru###app > div._layout_gf777_1:nth-child(2) > div._Row_1txw6_1._Row_alignNormal_1txw6_38._Row_itemsTop_1txw6_41._Row_stretched_1txw6_13._Row_autoHeight_1txw6_8._body_gf777_1._body_desktop_gf777_1:last-child > section._column_gf777_22._column_right_gf777_29:last-child
 otvet.mail.ru###app > div._layout_gf777_1:nth-child(2) > div._Row_1txw6_1._Row_alignNormal_1txw6_38._Row_itemsTop_1txw6_41._Row_stretched_1txw6_13._Row_autoHeight_1txw6_8._body_gf777_1._body_desktop_gf777_1:last-child > main._main_gf777_1:nth-child(2) > div._Column_1vqon_1._Column_alignLeft_1vqon_12 > div._CardGrid_1s5z8_1.vkuiInternalCardGrid.vkuiInternalCardGrid_sizeL._PostsGrid_3ltyk_1:nth-child(3) > div._Card_yamy2_1._Card_modeShadowTint_yamy2_22.undefined._Card_rounded_yamy2_6._Wrapper_1cv9v_1._VkVideoSwiper_wzeqi_1:nth-child(3)
 thewindowsclub.com###text-422067561
@@ -6788,7 +6723,7 @@ pikabu.ru##div.sidebar-block.sidebar-block_border.sidebar-block_mail.email-block
 pikabu.ru##div[id*="adfox"]
 pikabu.ru##.page-story__before-comments
 pikabu.ru##div.sidebar.sidebar_right:first-child > aside.sidebar__inner > section.sidebar-block.sidebar-block_border.sidebar-block_no-padding:nth-child(5)
-! 11.04.26: Взято отсюда: [https://github.com/AdguardTeam/AdguardFilters/issues/227998] (my issue lol)
+! 11.04.26: [https://github.com/AdguardTeam/AdguardFilters/issues/227998] (my issue lol)
 vesti.ru##.floating-controls
 vesti.ru#$#.news feed .zoom-block-wrapper[data-v-b1194a93]:has(> a.router-link-active) { position: static !important; }
 vesti.ru##.social-links
@@ -7315,8 +7250,8 @@ mp.kz###bottom_page_line
 ##iframe[src*="html-load.cc"]
 ##iframe[src*="js-load.com"]
 ##iframe[src*="css-load.com"]
-! -Soon..-
-! -Soon..-
+! --
+! --
 ok.ru##.promo-banner-right-column
 ok.ru###hook_Block_AvatarPromoMenu
 ##iframe[src*="amazon-adsystem.com/"]
@@ -7356,8 +7291,8 @@ podrobno.uz##.alert, .alert-info
 tripadvisor.*##img[src^="://static.tacdn.com/img2/x.gif?"]
 ##img[src*="/x.gif?"]
 russiable.com###kt-scroll-up
-warp-gen.github.io,warp-generation.github.io###promoButton
-warp-gen.github.io,warp-generation.github.io###adButton
+warp-gen.github.io,warp-generation.github.io,warp-generation-config.github.io###promoButton
+warp-gen.github.io,warp-generation.github.io,warp-generation-config.github.io###adButton
 azure.microsoft.com###mainContent > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > div.responsivegrid.aem-GridColumn.aem-GridColumn--default--12 > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > div.experiencefragment.aem-GridColumn.aem-GridColumn--default--12:nth-child(4)
 microsoft.com##a[href^="://aka.ms/yourcaliforniaprivacychoices"]
 ipinfo.io###main-content > div.w-full.rounded-md.bg-v2-green-01.px-4.py-3.flex.flex-col.gap-3.md\:flex-row.md\:items-center.md\:justify-between:first-child
@@ -7648,6 +7583,7 @@ modsfire.com###disc-tab-pane > div.disc-tab > div.detail > div.detail.mf-downloa
 modsfire.com##div.home-sec:first-child > section.hero-sec2.download-sec > div.container.position-relative.share-section-hero-point:last-child > div.row.d-flex.justify-content-center.position-relative > div.col-12.col-md-12.under-nav > section.download-wrp.premium-banner--3:nth-child(4)
 x5club.ru##div.fixed.bottom-0.right-0.z-\[25\].flex.w-full.flex-row-reverse.items-center.gap-2.rounded-t-xl.bg-white.px-4.py-2.shadow-2xl.md\:m-6.md\:w-100.md\:flex-row.md\:rounded-3xl.md\:p-6.outline-none:nth-child(4)
 warp-generator.vercel.app##div.fixed.bottom-4.left-4.z-50.hidden.transform.transition-all.duration-700.motion-reduce\:transition-none.sm\:block.translate-y-0.opacity-100:nth-child(12)
+warp-generator.vercel.app##div.fixed.bottom-4.left-4.z-50.hidden.transform.transition-all.duration-700.motion-reduce\:transition-none.sm\:block.translate-y-0.opacity-100
 warp-generator.vercel.app##main.flex.min-h-screen.flex-col.items-center.justify-center.p-4.w-full.transition-all.duration-700.sm\:pb-\[34rem\]:nth-child(11) > div.flex.flex-col.items-center.justify-center.gap-6.w-\[300px\] > div.w-full.space-y-2:last-child > a.inline-flex.items-center.justify-center.gap-2.whitespace-nowrap.rounded-md.text-sm.font-medium.ring-offset-background.transition-colors.focus-visible\:outline-none.focus-visible\:ring-2.focus-visible\:ring-ring.focus-visible\:ring-offset-2.disabled\:pointer-events-none.disabled\:opacity-50.\[\&_svg\]\:pointer-events-none.\[\&_svg\]\:size-4.\[\&_svg\]\:shrink-0.bg-secondary.text-secondary-foreground.hover\:bg-secondary\/80.py-2.group.h-10.w-full.px-4:last-child
 project-athens.com##.chat-note, .is-nudging
 klipy.com##div.relative.bg-primary-purple:nth-child(9) > section.container.pt-\[70px\].md\:pt-2.relative.z-30:first-child > div.lg\:mb-10.mb-8:first-child
@@ -7657,6 +7593,31 @@ internet-lab.ru##.uk-padding-small
 internet-lab.ru###vazhnyestati > div.uk-margin:last-child > div.uk-animation-toggle:nth-child(3)
 internet-lab.ru###vazhnyestati > div.uk-margin:last-child > div.uk-animation-toggle:nth-child(4)
 internet-lab.ru###vazhnyestati > div.uk-margin:last-child > div.uk-animation-toggle:nth-child(5)
+xakep.ru##.tgpromo
+tengrinews.kz##.preferred-source
+tengrinews.kz##div.my-app:nth-child(4) > main.container:nth-child(5) > section.first:nth-child(2) > div.content.single:nth-child(3) > div.content_main:first-child > div.content_main_inner:last-child > div.content_main_text:last-child > p:nth-child(10)
+hipolink.net##.ConsentManager_visible__bauAK
+app-time.ru##div.nat-br.nat-br-games > figure
+app-time.ru##div.nat-br.nat-br-games > div[class^="xxl_container wrap-brandgames-info"]
+warply3.vercel.app,warply*.vercel.app##.mt-3
+! 5.12.26: [https://github.com/AdguardTeam/AdguardFilters/issues/248934]
+appstorrent.ru##.side-tile
+!
+appstorrent.ru###scroll_top
+appstorrent.ru##.social-card
+rustorka.com###page_container > div:nth-child(8)
+! 5.12.26: [https://github.com/AdguardTeam/AdguardFilters/issues/248684]
+zarplata-online.ru##div[class^="AuthModal__authModalOverlay"]
+zarplata-online.ru###counterparty-widget-host
+zarplata-online.ru##div[class^="CookieConsent_"]
+zarplata-online.ru##div[class^="Button__positionWrapper"]
+!
+zarplata-online.ru###sistema_div > p:last-child
+zarplata-online.ru##div.SiteFrame_root__PNTgb:nth-child(11) > div.SiteFrame_wrapper__SwmCM:last-child > main.PageLayout_root__OjJgn:nth-child(6) > div.PageLayout_content__an0On:nth-child(2) > div.Content_root__CXOEj:nth-child(3) > div.Content_content__VU_Ba:last-child > div.ContentHTML_root__pSzkj:nth-child(4) > blockquote:nth-child(8)
+zarplata-online.ru##div.SiteFrame_root__PNTgb:nth-child(11) > div.SiteFrame_wrapper__SwmCM:last-child > main.PageLayout_root__OjJgn:nth-child(6) > div.PageLayout_content__an0On:nth-child(2) > div.Content_root__CXOEj:nth-child(3) > div.Content_content__VU_Ba:last-child > div.ContentHTML_root__pSzkj:nth-child(4) > div.Redblock_root__Us7Dt:nth-child(30)
+zarplata-online.ru##div.SiteFrame_root__PNTgb:nth-child(11) > div.SiteFrame_wrapper__SwmCM:last-child > main.PageLayout_root__OjJgn:nth-child(6) > div.PageLayout_content__an0On:nth-child(2) > div.Content_root__CXOEj:nth-child(3) > div.Content_content__VU_Ba:last-child > div.ContentHTML_root__pSzkj:nth-child(4) > div.Redblock_root__Us7Dt:nth-child(33) > div.redblock-button.redblock-button__simple.redblock-button__center
+epgx.net###consent
+epgx.net###banner
 !
 !
 ! - Scripts -
@@ -8084,9 +8045,7 @@ sberbank.ru,sberbank.com,sber.ru#%#//scriptlet('set-session-storage-item', 'ioAn
 ! Рекомендованные сайты от Гугла ↑
 !
 ||news.google.com^$app=com.kiwibrowser.browser
-! ↑ гугл новости (нафиг нужен?)
 ||enjoyxstudy.com^$important
-! ↑ фиг пойми что за домен..
 !
 ! =Kiwi Browser=
 ! The browser developer announced that the application is effectively shutting down. Development and further work on it have ceased as of January 2025. [https://www.reddit.com/r/Android/comments/1i86ybn/kiwi_browser_is_officially_discontinued/ , https://discord.com/channels/494814211579445270/494814211579445274/1332000330522558525]
@@ -8271,7 +8230,6 @@ sberbank.ru,sberbank.com,sber.ru#%#//scriptlet('set-session-storage-item', 'ioAn
 $cookie=/^_ym/,important
 ||yandex.*/metrika/$important,redirect=metrika-yandex-watch,domain=~mc.yandex.*|~metrika.yandex.*|~ms.yandex.*
 ||yastatic.net/browser-updater/
-!
 ||auto.ru/static/yafp.html
 ||eda.yandex.ru/web-api/custom-logs
 ||eda.yandex.ru/web-api/chunk-metrics$important
@@ -8431,7 +8389,6 @@ $document,removeparam=appmetrica_device_id
 ||passport.yandex.*/pwl-yandex/api/client-log
 ||passport.yandex.*/pwl-yandex/api/passport/stats
 ||passport.yandex.*/pwl-yandex/api/passport/js_fingerprint
-! yastatic.net/s3/weather-frontend/front2/_next/static/media/backgroundYa.e4d7d466.png^$image
 ||dr.yandex.net^
 ||dr*.yandex.net^
 ||static-mon.yandex.net^$important
@@ -8498,9 +8455,9 @@ $document,removeparam=ysclid
 ||market.yandex.ru/api/web/market.front.market_mediaadv.MarketMediaAdv/
 ||market.yandex.ru/api/render-lazy?w=%40monetize%2FHeroContentCarousel
 ||yastatic.net/s3/market-b2c-static-production/*/browser/browser.monetize_PromoStreamer.$script,redirect=noopjs
-! market
-! market
-! market
+! -market-
+! -market-
+!- market-
 ||ya.ru/portal/front/reports/
 ||sso.ya.ru/log$important
 ||yastatic.net/s3/alicestatic/*/static/chunks/mic-start-metrics.$script,redirect=noopjs
@@ -8583,9 +8540,7 @@ $document,removeparam=ysclid
 !
 ! = Cosmetic rules =
 ! = Косметические правила =
-! market.yandex.ru###profitable_goods_tab-RecommendationRoll > div._1QNtS:nth-child(5)
-! market.yandex.ru###\/content\/page\/fancyPage\/cms\/CmsPageLayout-0\/138584181\/recommendationRolls\/profitable_goods_tab\/content\/lazyGenerator\/initialContent\/recomLayoutItem_21\#58\:153_4 > div._3dfdb:first-child
-! 03.12.2024: В последнее время перестали помогать косметические правила против рекомендаций на главной странице Я.Маркета, буду экспериментировать.
+! --- ...
 !
 !
 market.yandex.ru##._2wiey, ._1Ha5w, .r_nt5
@@ -8688,17 +8643,14 @@ ya.ru##.RequestMeta-Level, .RequestMeta-Level_type_nuc
 ||googleanalytics.com^$important
 ||play.google.com/d$important
 ||google.com/dfo$important
-! /*/GenerateIT^$xhr,other
 ||cse.google.com/adsense/search/async-ads.js^$script,important
 ! ||cse.google.com/adsense/$script,important
 ||appsgrowthpromo*.googleapis.com^$important
-! ↑ рекламный домен
 ||peoplestackwebexperiments*.clients6.google.com^$important
 ||safeframe.googleapis.*^$important
 ://mediation.goog^$important
 ://sin.prod.via.google^
 ://kul.prod.via.google^
-! ↑ рекламные домены
 ||adsense.google.com^$important
 ||doubleclickbygoogle.com^$important
 ||clouderrorreporting.googleapis.com^
@@ -8788,7 +8740,7 @@ ya.ru##.RequestMeta-Level, .RequestMeta-Level_type_nuc
 ||bot*.googlerenewals.net^
 ||cdn.googletoolservices.com^
 ||accesspoints*.googleapis.com^
-!||safebrowsing.googleapis.com^
+||safebrowsing.googleapis.com^
 ||safebrowsingohttpgateway.googleapis.com^
 ||retail.googleapis.com^
 ||ohttp-relay-safebrowsing-android.google.fastly-edge.com^
@@ -8916,7 +8868,7 @@ ya.ru##.RequestMeta-Level, .RequestMeta-Level_type_nuc
 ||adrta.com^$important
 ||adriver.ru^$important
 ||umengcloud.com^$important
-||bdstatic.com^$important,domain=~baidu.com|~baidu.cn
+||bdstatic.com^$important,third-party,domain=~baidu.com|~baidu.cn
 ||gvt2.com^$important
 !
 ||*ad.*.xiaomi.com^$important
@@ -9235,30 +9187,22 @@ ya.ru##.RequestMeta-Level, .RequestMeta-Level_type_nuc
 ! === Whitelist ===
 !
 @@||tc.mobile.yandex.net^
-! /react.*ad.js^$script,domain=2gis.*|2gis.ru
-@@||i*.wp.com/living.ai/wp-content/uploads/2024/08/2024082902-scaled.jpg$image,domain=living.ai
-@@||irecommend.ru/injector/botbot.js^$script,domain=irecommend.ru
-! антибот скрипт
 @@||api.smotrim.ru/api/v*/geo^$xhr
 @@||returnyoutubedislikeapi.com^
 @@||sponsor.ajay.app^
 @@||digiseller.market^
-! @iptvx.one^
 @@||captcha-api.yandex.ru^
 @@/antifraud$script,domain=online.sberbank.ru|sberbank.ru|id.sber.ru|sber.ru
 @@||cdnweb.sberbank.ru/*/*.*^$image,xhr,domain=online.sberbank.ru
 @@||sberbank.ru/ESA/sbol/r-*/unallowedbrowsers.$script,xhr,domain=online.sberbank.ru
 @@||sberbank.ru/ESA/sbol/r-*/bowser*.$script,domain=online.sberbank.ru
 @@||sberbank.ru/lib.analytics/*/index.js^$script,domain=online.sberbank.ru
-! pikabu.ru/.well-known/ddos-guard/$script,domain=pikabu.ru (новое правило, строка 2245)
 @@||google.com/js/bg/*.js^$xhr,script
 @@||google.com/recaptcha/
 @@||*.googlevideo.com^$important
 aliexpress.ru#@$#body { overflow: auto!important; padding-right: 0!important; }
-! @@||csp.yandex.net/csp
 @@||pay.yandex.ru/sdk/v*/pay.js^$script,xhr
 @@||uglyemail.com^
-! @@||google.com/*/cleardot.gif$image,important,domain=google.com|mail.google.com
 @@||cdn*.vedomosti.ru/*/assets/Banner-*.*^$script,css,domain=vedomosti.ru
 @@||hcaptcha.com^
 @@||iphones.ru/wp-content/themes/simpla2/images/sprites/ir-a18a0.png^$xhr,domain=iphones.ru
@@ -9268,23 +9212,18 @@ aliexpress.ru#@$#body { overflow: auto!important; padding-right: 0!important; }
 ! проверка соединения с интернетом на Виндовс (домен Майкрософт).
 @@||pay.yandex.ru^
 @@/.well-known/ddos-guard/$xhr,script,websocket,css
-@@||galamart.ru^$ghide
-! widgets.mango-office.ru/widgets/mango.js^$script,domain=galamart.ru
 @@||ozon.ru^$ghide
 @@||onlinetrade.ru^$ghide
 @@||onlinetrade.ru/xpvnsulc/sp_rotated_captcha/
 !
 !
-@@||group-ib.com^
 @@||smartcaptcha.yandexcloud.net
 @@||mega.nz^$ghide
-! @@||hd.kinopoisk.ru^$important,document
 @@||kinopoisk.ru/install?
 @@||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/*Sticky*Adv*.$script,css,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru
 @@||support.avito.ru^
 mi.com#@$#body { overflow: visible !important; }
 @@||github.com^$cookie,~third-party
-!
 !
 @@||clearurls.xyz^
 @@||api.catcast.tv^
@@ -9297,21 +9236,13 @@ mi.com#@$#body { overflow: visible !important; }
 @@||email-link.adtidy.org^$important
 @@||anketolog.ru/api/front/v*/gql$xhr,domain=anketolog.ru 
 ! 17.03.25: сайт нестабильно отображается при блокировке этого запроса, в белом списке.
-@@||obfusgated.com/*/tools/ad-block-test^$document,domain=obfusgated.com 
-! 22.03.25: не загружается из-за фильтра xinggsf, в белом списке.
-@@||obfusgated.com/_next/static/chunks/app/*/ad-block-test/*.js^$script,domain=obfusgated.com 
-! 22.03.25: блокировалcя из-за фильтра xinggsf, в белом списке.
 @@||vgtrkregion-reg.cdnvideo.ru^
 @@||connectivitycheck.gstatic.com^ 
 ! проверка соединения с интернетом (домен Гугла).
 @@||russianpost.ru^
 @@||icecast-vgtrk.cdnvideo.ru^
 vestifm.online$@$link[rel="manifest"]
-@@||cdn.adguard.*/website/adguard.*/products/screenshots/*/ad_blocking.svg^$image,domain=welcome.adguard.com|welcome.adguard.info|welcome.adguard.app 
-! 31.03.25: не загружается картинка из-за фильтра xinggsf, в белом списке.
 @@||sb.ltn.fi^
-@@||limehd.tv/images/banners-demo.png^$image,domain=limehd.tv
-! 8.04.25: блокируется из-за фильтра xinggsf, в белом списке.
 !
 @@||blocklists.operacdn.com^
 @@||download*.operacdn.com/res/servicefiles/disconnect_list/disconnect_list-*-*.json
@@ -9322,15 +9253,9 @@ vestifm.online$@$link[rel="manifest"]
 @@||time.tbank.ru^
 @@||time.tinkoff.ru^
 @@||sbstats.uk^
-@@||cdn.adguard.*/content/kb/ad_blocker/general/1_exact_address.svg^$image,domain=adguard.info|adguard.com|adguard.app 
-! 10.04.25: блокировалось из-за фильтра xinggsf, в белом списке.
-@@/content/kb/ad_blocker/general$domain=adguard.info|adguard.com|adguard.app
-! 10.04.25: блокировалось из-за фильтра xinggsf, в белом списке.
 @@||mirconnect.ru^
 @@||cid.yandex.net^
 @@||digital.uni.rest^$domain=~glitchtip.digital.uni.rest
-@@||scuba.com^$app=com.ebay.mobile
-@@||scuba.com^$domain=ebay.com
 @@||*zabava-htlive.cdn.ngenix.net^
 @@||drm*.nowdrm.co^
 @@||nowdrm.co^
@@ -9342,11 +9267,7 @@ vestifm.online$@$link[rel="manifest"]
 @@||geo.kaspersky.com^$app=com.kaspersky.who_calls
 @@||*-rt-*.cdn.ngenix.net^
 ya.ru$@$link[rel="manifest"]
-@@||config.theexplorers.com^
-@@||theexplorersmediastorage.blob.core.windows.net^
-@@||api.theexplorers.com^
 @@||*---*-*-*.gvt1.com^
-@@||theexplorersmedia.streaming.mediaservices.windows.net^
 @@/wp-content/plugins/all-in-one-wp-security-and-firewall/js/wp-security-front-script.js$script
 @@||s3.amazonaws.com^$app=app.subscab.android
 @@||i.ytimg.com^
@@ -9357,23 +9278,16 @@ ya.ru$@$link[rel="manifest"]
 @@.m3u8^$stealth=referrer|token|q|ref|offset|client|utcstart|utc|lutc|timeshift|timenow
 @@.ts^$stealth=ref|token|referrer|q
 @@.mpd^$stealth=referrer|token|ref|offset|utcstart|utc|lutc|timeshift|timenow
-@@||limehd.tv/api/v*/ads-banners$xhr,domain=limehd.tv
-@@||limehd.tv/api/v*/get-ads$xhr,domain=limehd.tv
-@@||limehd.tv/api/v*/ads$xhr,domain=limehd.tv
 @@||ext-cloudcdn-*-*.cdn.yandex.net
 @@/cdn-cgi/challenge-platform/$xhr,script
-@@||woobl.ru/*/*/*.m3u8
-@@||woobl.ru^
 @@||graphql.kinopoisk.ru^
 @@||challenges.cloudflare.com^
 @@||ok.ru/dk
 @@||recaptcha.net^
 @@/channel/*/index.m3u8?q=
-! @@/gdprCookieBanner.*.js^$script,domain=2gis.*|2gis.ru,important
 @@/play/id*/*.m3u8?q=
 @@/ts/*/*.ts?q=
 @@||gitlab.com/api/graphql^$xhr,domain=gitlab.com
-@@||*sentry.gitlab.net/api/*/envelope/$xhr,domain=gitlab.com
 @@.m3u^$stealth=ref|token|referrer|access_token
 @@||foodnetwork.com^$cookie=__ds_loc_country
 @@||foodnetwork.com^$cookie=layout
@@ -9387,15 +9301,10 @@ ya.ru$@$link[rel="manifest"]
 @@/play/id*/*.m3u8
 @@/ts/*/*.ts
 @@||redirector.gvt1.com^
-@@||removal.ai/wp-admin/admin-ajax.php$domain=removal.ai
 @@||pkvc-hls.cdnvideo.ru^$stealth=referrer
-@@||woobl.ru^$cookie=PHPSESSID
-@@||woobl.ru/login$domain=woobl.ru
-@@||woobl.ru/reg$domain=woobl.ru
-@@||api.alpaca.t62a.com/hls/*/stream0.m3u8
 @@||meteum.ai^
 @@||tap2free.net^
-@@||tkserv.click^$app=vpn.russia_tap2free
+@@||tkserv.click^
 @@||fornormalget.click^
 @@||parom.tv^
 @@||bemtv.t62a.com^
@@ -9407,39 +9316,25 @@ ya.ru$@$link[rel="manifest"]
 @@||3gppnetwork.org^
 @@||api.peers.tv/auth/*/token
 @@/^77\.88\./$network,app=ru.yandex.mail|ru.yandex.rasp|ru.beru.android
-! не приходят уведомления, не грузится приложение, в белом списке.
 @@/^5\.255\.255\.77/$network,app=ru.beru.android
-@@||peers.tv^$cookie=PHPSESSID
-! @@/assets/cookie-*.js$script,domain=24h.tv|clicktv.uz
-! @@||github.githubassets.com/assets/*cookie*.js$script,domain=github.com,important
+! не приходят уведомления, не грузится приложение, в белом списке.
 @@||s*.storage.yandex.net^
 @@||pkvc-hls.cdnvideo.ru^
 @@||pkvc-hls*.cdnvideo.ru^
 @@||edge*-*.beetv.kz^
-@@||fl*.moveonjoy.com^
 @@||ucdn.beetv.kz^
 @@||bkm.beetv.kz^
 @@||edge*-*.beetv.kz/*/tve/index.m3u8
 @@||ucdn.beetv.kz/bpk-tv/*/tve/index.m3u8
 @@||edge*-*.beetv.kz/bpk-token/*/bpk-tv/*/tve/index.mpd
 @@||ucdn.beetv.kz/bpk-tv/*/tve/index.mpd
-@@||monoreel.ru^$cookie=PHPSESSID
 @@||s*.merlive.am^
 @@||timeshift.arpinet.am^
 @@||185.57.68.33^
-@@||158.101.222.193:88/georgia_play.php
 @@||ncdn-*.teamcloud.am^
 @@||ttv-*.teamcloud.am^
 @@||178.217.72.66^
 @@||alpha.tv.online.tm^
-@@||vs6.cdn.mrf.tvime.ru^
-@@||vs6.cdn.mrf.tvime.ru/*/*.m3u8
-@@||vs6.cdn.mrf.tvime.ru/*/*.ts
-@@||vs*.cdn.mrf.tvime.ru^
-@@||vs*.cdn.mrf.tvime.ru/*/*.m3u8
-@@||vs*.cdn.mrf.tvime.ru/*/*.ts
-@@||vs*.cdn.mrf.tvime.ru/*/*.m3u8?token=
-@@||vs*.cdn.mrf.tvime.ru/*/*.ts?token=
 @@||95.142.88.250^
 @@||217.11.177.56^
 @@||api.spec.uzd.udevs.io^
@@ -9458,7 +9353,6 @@ ya.ru$@$link[rel="manifest"]
 @@||streaming-iptv.voka.tv/*/*/*.mpd
 @@||notts.md^
 @@||stm*.notts.md^
-@@||stm*.notts.md/*/index.
 @@||list.onlinetv-sochi.ru/live/view55mod.php
 @@||iptv.itv.uz/hls/live/*/*/index.m3u8
 @@||iptv.itv.uz^
@@ -9478,9 +9372,6 @@ ya.ru$@$link[rel="manifest"]
 @@||cdn.skygo.mn^
 @@||65.21.85.175^
 @@||s25617.cdn.ngenix.net/mdrm/*/
-! Много чё не работало на сайте из-за фильтра xinggsf, в белом списке.
-@@||spectator-api.salomtv.uz/v*/new/banners$xhr,domain=salomtv.uz
-!
 @@||dai.google.com/linear/hls/event/*/master.m3u8$important
 @@||dai.google.com/ssai/event/*/master.m3u8$important
 @@||dai.google.com/linear/hls/pa/event/*/*.m3u8$important
@@ -9500,8 +9391,6 @@ ya.ru$@$link[rel="manifest"]
 @@||tvcdn*.oktv.kz^
 @@||accounts.google.com/gsi/client$domain=splay.uz
 @@||limehd.tv/xpvnsulc/
-@@||limehd.tv/api/v*/fingerprint^$xhr,domain=limehd.tv
-@@||limehd.tv/_nuxt/auth-form.*.js^$script,domain=limehd.tv
 @@||vcdn.biz/*_megogo/live/*/*/*.m3u8
 @@||vcdn.biz^
 @@||mwlogin.net^
@@ -9511,7 +9400,6 @@ ya.ru$@$link[rel="manifest"]
 @@||127.0.0.1:28388/intel/v*/$xhr,domain=intel.cn|intel.co.id|intel.co.jp|intel.co.kr|intel.com|intel.com.br|intel.com.tw|intel.de|intel.fr|intel.la|intel.vn
 @@||127.0.0.1:28389/intel/v*/$xhr,domain=intel.cn|intel.co.id|intel.co.jp|intel.co.kr|intel.com|intel.com.br|intel.com.tw|intel.de|intel.fr|intel.la|intel.vn
 @@||127.0.0.1:28390$websocket,domain=intel.cn|intel.co.id|intel.co.jp|intel.co.kr|intel.com|intel.com.br|intel.com.tw|intel.de|intel.fr|intel.la|intel.vn
-@@||trives-shop.ru^$cookie=PHPSESSID
 @@||tvrlive.susu.ru^
 @@||85.187.13.40^
 @@||dc.tbnbaltia.eu^
@@ -9581,19 +9469,15 @@ insearch.site#@$#body { background: #000000 !important; }
 @@||magtv.top^
 @@||zannn.top^
 @@||omnichat.rt.ru^$domain=lk.rt.ru|my.rt.ru|rt.ru
-@@||epicdrama.eu^$cookie=PHPSESSID
 @@||samsung.com^$cookie
 @@||samsung.com/api/v*/recaptcha/v*/
 @@||hitmoz.org^$cookie=vol
 @@||youtube.com/youtubei/v*/updated_metadata
 @@||update.ayugram.one^
 @@||pikabu.ru^$cookie=is_scrollmode
-@@||pikabu.ru^$cookie=PHPSESSID
 @@||api.browser.yandex.*/generate_204
 @@||api.browser.yandex.ru/generate_204
 @@||win7games.com/download/
-@@||shopogolic.net^$cookie=PHPSESSID
-@@||taptv.ru^$cookie=PHPSESSID
 @@||media.mediavitrina.ru/balancer/v*/*/*/streams.json$xhr
 @@||mediavitrina.ru/dist/eump-core/v*/eump.*.*^$script,css
 @@-live-vitrina.cdn.gblnet.ru/*/*/*.*
@@ -9602,8 +9486,7 @@ insearch.site#@$#body { background: #000000 !important; }
 @@||static-api.mediavitrina.ru/v*/forced_capping/*/config.json$xhr
 @@||time.is/t*/?$xhr,domain=time.is
 @@||gosuslugi.ru/auth-provider/check-session^$xhr,domain=gosuslugi.ru
-! @@||*.id.facct.ru/id.html
-@@||online.sberbank.ru/ESA/sbol/r-*/deprecatingbrowsers.json$xhr,domain=online.sberbank.ru
+@@||sberbank.ru/ESA/sbol/r-*/deprecatingbrowsers.json$xhr,domain=online.sberbank.ru
 @@||c.pki.goog^
 @@||x*.c.lencr.org^
 @@||ye.c.lencr.org^
@@ -9623,7 +9506,6 @@ insearch.site#@$#body { background: #000000 !important; }
 @@||swarm-luke.teleport.media/v*/nodr/
 @@||mediavitrina.ru/dist/eump-core/v*/teleport.*.js$script
 @@||mediavitrina.ru/dist/eump-core/v*/shaka-player.*.js$script
-! @@||clients-cdnnow.ru/*/*/*.*
 @@||stat.okko.tv/kollector/v*/player$domain=okko.tv
 @@||playfamily.ru/live/*/*/*.isml/output.mpd
 @@||playfamily.ru/live/*/*/*.isml/*.dash
@@ -9658,12 +9540,10 @@ insearch.site#@$#body { background: #000000 !important; }
 @@||178.219.160.169^
 @@||194.143.148.28/*/mpegts
 @@||194.143.148.28/*/*.m3u8
-! @tv.baikal-telecom.ru^
 @@||peers.tv/timeshift/*/*/*.m3u8
 @@||95.181.17.*/*/*/*/*.m3u8
 @@||arbiter.bolshoe.tv/*/*/*/*/*.m3u8
 @@||statusd.digitalcertvalidation.com^
-@@||safebrowsing.googleapis.com/v*/threatListUpdates*fetch?
 @@||speeddials.opera.com/api/v*/thumbnails$image
 @@||youtube.com/generate_204$xhr
 @@||yt3.ggpht.com^
@@ -9671,19 +9551,13 @@ insearch.site#@$#body { background: #000000 !important; }
 @@||iptvx.one/assets/avatars/*.gif^$image,domain=iptvx.one
 @@||api.browser.yandex.net/configs/ad_hide$xhr,other
 @@||api.browser.yandex.net/configs/ad_blocker$xhr,other
-@@||dx8679cyczv2z.cloudfront.net/wp-admin/admin-ajax.php$xhr,domain=me.jimjam.tv|jimjam.tv|*.jimjam.tv,important
-@@||yes-ru.co.il^$cookie=PHPSESSID
-@@||yes.co.il^$cookie=PHPSESSID
-@@||nedohackers.site^$cookie=PHPSESSID
-@@||nedohackers.site/api/user$xhr,domain=nedohackers.site
 @@||google.com/js/th/*.js^$script,domain=youtube.com|youtube-nocookie.com|youtu.be
-@@||gotovim-doma.ru^$cookie=PHPSESSID
-@@||cdn*.ozone.ru/s3/*/release/*/_app/immutable/chunks/vendors/graphql-tag.*.js^$script,domain=finance.ozon.ru
-@@||cdn*.ozone.ru/s3/*/_app/immutable/chunks/vendors/qrcode.*.js^$script,domain=finance.ozon.ru
+@@||ozone.ru/s3/*/release/*/_app/immutable/chunks/vendors/graphql-tag.*.js^$script,domain=finance.ozon.ru
+@@||ozone.ru/s3/*/_app/immutable/chunks/vendors/qrcode.*.js^$script,domain=finance.ozon.ru
 @@||finance.ozon.ru/api/v*/auth_check^$xhr,domain=finance.ozon.ru
-@@||cdn*.ozone.ru/s3/*/release/*/_app/immutable/chunks/vendors/*/antifraud.*.js^$script,domain=finance.ozon.ru
-@@||cdn*.ozone.ru/s3/*/release/*/assets/_app/immutable/chunks/vendors/*/performance-meter.*.js^$script,domain=finance.ozon.ru
-@@||cdn*.ozone.ru/s3/*/release/apps/mgm/_app/immutable/chunks/parseApiErrors.*.js^$script,domain=finance.ozon.ru
+@@||ozone.ru/s3/*/release/*/_app/immutable/chunks/vendors/*/antifraud.*.js^$script,domain=finance.ozon.ru
+@@||ozone.ru/s3/*/release/*/assets/_app/immutable/chunks/vendors/*/performance-meter.*.js^$script,domain=finance.ozon.ru
+@@||ozone.ru/s3/*/release/apps/mgm/_app/immutable/chunks/parseApiErrors.*.js^$script,domain=finance.ozon.ru
 @@||cdn-v.smotrim.ru/_cdn_auth/secure/*/vod_hls/definst/smil:*/smil*.smil/*.*$xhr
 @@||go3.*/api/time?$xhr,domain=go3.lt|go3.lv|go3.tv
 @@||go3.*/api/info?$xhr,domain=go3.lt|go3.lv|go3.tv
@@ -9698,32 +9572,7 @@ insearch.site#@$#body { background: #000000 !important; }
 @@/favicon*.png|
 @@||delfi.lt/api/get-live-streams^$xhr,domain=delfi.lt
 @@||mediasat.info^$cookie=wp-wpml_current_language
-@@||2ip.ru^$cookie=PHPSESSID
-@@||2ip.io^$cookie=PHPSESSID
-@@||limehd.tv/api/v*/playlist$xhr,domain=limehd.tv
-@@||limehd.tv/api/v*/epg$xhr,domain=limehd.tv
-@@||limehd.tv/api/v*/banners^$xhr,domain=limehd.tv
-@@||vod.stb.tvime.ru^
-@@||vod.stb.tvime.ru/*/*.m3u8
-@@||vod.stb.tvime.ru/*/*.ts
-@@||vod.stb.tvime.ru/*/*.m3u8?token=
-@@||vod.stb.tvime.ru/*/*.ts?token=
-@@||vod*.stb.tvime.ru^
-@@||vod*.stb.tvime.ru/*/*.m3u8
-@@||vod*.stb.tvime.ru/*/*.ts
-@@||vod*.stb.tvime.ru/*/*.m3u8?token=
-@@||vod*.stb.tvime.ru/*/*.ts?token=
-@@||vs*.cdn.tvime.ru/*/*.m3u8
-@@||vs*.cdn.tvime.ru/*/*.ts
-@@||vs*.cdn.tvime.ru/*/*.m3u8?token=
-@@||vs*.cdn.tvime.ru/*/*.ts?token=
-@@||vs*.cdn.tvime.ru^
 @@||apk-downloaders.com/search/tsc.php$domain=apk-downloaders.com,important
-@@||1000.menu^$cookie=PHPSESSID
-@@||food.ru^$cookie=foodrusid
-@@||progdvb.com^$cookie=PHPSESSID
-@@||panasonic.com^$cookie=PHPSESSID
-@@||*.panasonic.com^$cookie=PHPSESSID
 @@||aptoide.com/static/imgs/app-view/empty-*.svg^$image,domain=aptoide.com,important
 @@||living.ai/wp-content/plugins/elementor/assets/js/shared-frontend-handlers.*.js^$script,domain=living.ai,important
 kino.tricolor.ru#@#div#loading
@@ -9749,16 +9598,12 @@ serverblight.com#@##cursor
 @@/wp-content/plugins/google-captcha/
 @@||gravatar.com^$image
 @@||arsplus.ru/bitrix/tools/conversion/ajax_counter.php^$xhr,domain=arsplus.ru
-@@||college.72to.ru/static/facebox/*.gif^$image,domain=college.72to.ru
-@@||college.72to.ru/static/vendor/extjs/resources/images/gray/*.gif$image,domain=college.72to.ru
-!@@/api/*/envelope/$ping,xhr,domain=pochta.ru
+@@||72to.ru/static/facebox/*.gif^$image,domain=.72to.ru
+@@||72to.ru/static/vendor/extjs/resources/images/gray/*.gif$image,domain=72to.ru
 @@||api-router.nexusmods.com/graphql^$xhr,domain=nexusmods.com,important
 @@||100i6fm.ru/cur_playing.txt$xhr,domain=radiocityonline.ru
 @@||api.plus.yandex.*/graphql$xhr,domain=plus.yandex.ru|plus.yandex.*
 @@.cur|$image,domain=yandex.ru|ya.ru|yastatic.net
-! Не работает плеер на сайтах радиостанций.
-! @@||js.hostingradio.ru/melon/melon-player-ad.js^$script
-!
 @@||meta.fmgid.com/get_playing.php$xhr
 @@||leto-leto.com/storage/*.*^$image,domain=leto-leto.com
 @@||open.ivideon.com/embed/v*/?server=*&*&*&lang=*
@@ -9829,8 +9674,6 @@ farmlend.ru#@$#body { overflow: visible !important; }
 @@||voka.tv/spbtvplayer/$script,domain=voka.tv
 @@||tilda.ru/login/getcaptchastatus/^$xhr,domain=tilda.ru
 @@||sso.dzen.ru/install?
-! @@||yandex.ru^$cookie,~third-party
-! @@||yandex.*^$cookie,~third-party
 @@||ajax.googleapis.com/ajax/libs/jqueryui/
 @@||s3-alpha-sig.figma.com^
 @@||cdn.discordapp.com/bad-domains/current_revision.txt^$xhr,domain=discord.com
@@ -9863,9 +9706,6 @@ xabar.uz#@#.counters
 @@||poiskzip.ru^$cookie=poiskzip:naive-theme
 @@||poiskzip.ru^$cookie=poiskzip:native-theme
 @@||sso.*.*/install?
-! 30.10.25: ложная блокировка из-за фильтра xinggsf, в белом списке.
-@@||console.cloud.ru/u-api/bff-console/v*/me/banners$xhr,domain=console.cloud.ru
-!
 @@||vkcloud-static.ru^$cookie=frontapp
 @@||kaspersky-labs.com^$cookie=country
 @@||kaspersky.ru^$cookie=country
@@ -9885,7 +9725,6 @@ xabar.uz#@#.counters
 browserleaks.com$@$link[rel="manifest"]
 @@||api-gw.youla.ru/graphql$domain=youla.ru
 @@||i.mi.com^$cookie
-!@@||mail.yandex.ru/api/v*/userid/counters
 @@||sentry.radolyn.com^
 @@||goldapple.ru^$cookie=ga-lang
 @@||ortoatlant.ru/*?route=product/product/captcha$image
@@ -9896,7 +9735,6 @@ flightradar24.com#@$#body { overflow: auto !important; }
 gazeta.ru#@$#body { padding-top: 0!important; }
 @@||repo.nperf.com/*/nperf/*.*$subdocument,document,other
 @@||nperf.top^$app=com.nperf.master
-@@/__wbaas/challenges/antibot/
 @@$cookie=MoodleSession
 @@||zoom.us/client/*/ZoomInstallerFull
 @@||digicert.com^
@@ -9937,9 +9775,9 @@ t2.ru,tele2.ru#@##portal
 @@/neodev/anubisbb/
 @@||cdn.voka.tv/live/*.m3u8
 teletype.in#@#div.preloader
-! @@||gazeta.ru^$removeparam=/^utm_auth=false$/,important
 @@$document,removeparam=utm_auth,domain=gazeta.ru|gazeta.press|ferra.ru,important
 @@$document,removeparam=/^\??utm_.*$/i,domain=gazeta.ru|gazeta.press|ferra.ru|lenta.com,important
+@@||lenta.com^$document,removeparam=utm_referrer,important
 @@||gazeta.ru/auth/sso.shtml?origin=
 @@/js-challenge-script-
 @@||1.1.1.1^$app=com.bluecord
@@ -9951,9 +9789,6 @@ teletype.in#@#div.preloader
 @@||yandex.*/captchapgrd
 @@||yandex.*/maps/api/traffic/getRoadEvents
 @@||nperf.com/partner/frame
-! 08.02.26: ложная блокировка из-за фильтра xinggsf, в белом списке.
-@@/images/banner$image,domain=club.dns-shop.ru|dns-shop.ru,important
-!
 @@||avito.ru/stat/radar?data=$image,domain=avito.ru
 @@||web.archive.org/__wb/calendarcaptures/
 @@||avito.st/dstatic/build/client/*/clickstream.$script,domain=avito.ru
@@ -9967,12 +9802,10 @@ teletype.in#@#div.preloader
 @@||static.vk.*/vkid/*/not_robot_captcha
 @@||yandex.ru/showcaptcha$important
 @@||challenges.cloudflare.com/cdn-cgi/challenge-platform
-! @@||yandex.ru/search/_crpd/$~ping
 @@/*vkid_captcha-
 @@||onlinetrade.ru/xpvnsulc/?
 @@||onlinetrade.ru^$cookie
 @@||ocsp.comodoca.com^
-! @@||comnews.ru/themes/site/js/jquery.cookie.js$domain=comnews.ru
 @@||crl.gosuslugi.ru^
 !@@||ssl-reg.iitrust.ru^
 @@||speedtest-*.megafon.ru^
@@ -9990,7 +9823,6 @@ teletype.in#@#div.preloader
 @@/xssremover.$script
 @@||ruwiki.ru/*/load.php?lang=ru&modules=*7Cruwiki.adfoxinfinity.utils*&$script,domain=ruwiki.ru,important
 @@||pravocaptcha.$script,css,xhr
-! @@||laratranslate.com/assets/cookies-$script,domain=laratranslate.com
 @@||izhnt.ru.prod.hosts.ooklaserver.net^
 @@||lg-dme.fdcservers.net^
 @@||speedtest.omega-connect.net^
@@ -10014,12 +9846,9 @@ teletype.in#@#div.preloader
 @@||time.cloudflare.com^
 @@||time.apple.com^
 @@||rr*---sn-*.gvt1.com^
-@@||st.sweb.ru/upload?rand=
-@@||st.sweb.ru/file*?rand=
 @@||apis.smotrim.ru/graphql$domain=smotrim.ru,important
 @@||sba.yandex.net/clientreport/phishing
 @@||supergraph.metro-cc.ru^
-@@||*-lg.h2.nexus:8008/ws-ping$websocket,domain=h2.nexus
 @@||onedrive.live.com/*/*/_api/v*/graphql$xhr,domain=onedrive.live.com,important
 @@||vsd*.okcdn.ru/hls/*.m3u8/*/srcIp/*/urls/*/clientType/*/srcAg/*/*/*/video.m3u8$media
 @@||vsd*.okcdn.ru/hls/*.m3u8/*/srcIp/*/urls/*/clientType/*/srcAg/*/*/*_*/index.m3u8$media
@@ -10094,7 +9923,6 @@ teletype.in#@#div.preloader
 @@$cookie=pll_language
 @@||linkedin.com/feedcontent-guest/api/ingraphs/counter$domain=linkedin.com,important
 @@$cookie=eurosport_country_code,domain=eurosport.tvn24.pl|eurosport.*
-@@||lenta.com^$document,removeparam=utm_referrer,important
 @@||gosuslugi.ru^*/counters?$domain=gosuslugi.ru
 wildberries.ru,lifemart.ru#@#.footercookies, .open
 @@||youtube.com/api/timedtext?v=$domain=youtube.com|youtube-nocookie.com|youtu.be
