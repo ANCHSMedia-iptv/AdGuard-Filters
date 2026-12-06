@@ -1,7 +1,7 @@
 ! Title: Block unwanted connections
 ! Description: Блокировка нежелательных запросов: аналитика, реклама, скрипты и т.д., удаление/блокировка ненужного мусора, элементов и прочего.
-! Version: 5.9.8
-! TimeUpdated: 2026-12-05T17:30:00+00:00
+! Version: 5.9.9
+! TimeUpdated: 2026-12-06T17:30:50+00:00
 ! Expires: 72 hours (updated almost every day)
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
 !
@@ -4745,6 +4745,20 @@ $cookie=g_state
 ||epgx.net/img/sharatv.png^$image,domain=epgx.net
 ||epgx.net/img/sharavoz.png^$image,domain=epgx.net
 ||epgx.net/img/glnz.png^$image,domain=epgx.net
+||tvrus.eu/wp-content/uploads/2020/08/giznsna4ala_tvrus-780x100px.png^$image,domain=tvrus.eu
+||tvrus.eu/wp-content/uploads/2020/08/draniki_tvrus-780x100px.png^$image,domain=tvrus.eu
+||tvrus.eu/wp-content/uploads/2020/08/lvb_tvrus-780x100px.png$domain=tvrus.eu^$image,domain=tvrus.eu
+||tvrus.eu/wp-content/uploads/2020/08/opo_tvrusplus-780x100px.png$domain=tvrus.eu^$image,domain=tvrus.eu
+||tvrus.eu/wp-content/uploads/2020/08/zakonnik_tvrusplus-780x100px.png$domain=tvrus.eu^$image,domain=tvrus.eu
+||tvrus.eu/wp-content/uploads/2020/08/aeroport_tvrusplus-780x100px.png$domain=tvrus.eu^$image,domain=tvrus.eu
+/wp-content/themes/pennews/js/cookie.js
+||tvrus.eu/wp-content/uploads/2020/08/bem_aqua_black_friday_2026_1080h100.webp^$image,domain=tvrus.eu
+||tvrus.eu/wp-content/uploads/*/*_banner_movies_*-1200x1200px-320x320.jpg^$image,domain=tvrus.eu
+||blink.new/df/script.js^$script,domain=blink.new
+||blink.new/t/script.js^$script,domain=blink.new
+||t.blink.new^$important
+||blink.new/api/df/events
+||adzen.telecom-zehn.tj^
 !
 !
 !
@@ -4922,7 +4936,7 @@ $cookie=g_state
 ! /vol*/data/promotion-creatives.json^$script,domain=wildberries.ru
 /vol*/crm-bnrs/bners*/*.webp^$image,domain=wildberries.ru
 /vol*/data/banners-main-*-*.json^$script,xhr,domain=wildberries.ru|global.wildberries.ru
-/vol*/*/*/*/*recommendationsList$script,xhr,domain=wildberries.ru
+/vol*/*/*recommendationsList$script,xhr,domain=wildberries.ru
 /vol*/*/cookies.*.json^$xhr,domain=wildberries.ru,important
 ||a.wb.ru^$important
 ||wbx-logs.wildberries.ru^$important
@@ -4932,7 +4946,7 @@ $cookie=g_state
 /vol*/site/*/onlineChat/onlineChatPopup.$script,domain=wildberries.ru|global.wildberries.ru,redirect=noopjs
 /vol*/site/*/popups/chatPopup.$css,domain=wildberries.ru|global.wildberries.ru,redirect=noopcss
 /vol*/data/stores-data.json^$xhr,domain=wildberries.ru,redirect=noopjson
-||wilberries.ru$document,removeparam=ab_testing
+||wildberries.ru$document,removeparam=ab_testing
 /vol*/site/app/*wildberries/sentry.$script,domain=wildberries.ru|global.wildberries.ru,redirect=noopjs
 ||journal-bt.wildberries.ru^$important
 /vol*/site/*/chatView-model.$script,css,domain=wildberries.ru|global.wildberries.ru,redirect=noopjs
@@ -7291,8 +7305,8 @@ podrobno.uz##.alert, .alert-info
 tripadvisor.*##img[src^="://static.tacdn.com/img2/x.gif?"]
 ##img[src*="/x.gif?"]
 russiable.com###kt-scroll-up
-warp-gen.github.io,warp-generation.github.io,warp-generation-config.github.io###promoButton
-warp-gen.github.io,warp-generation.github.io,warp-generation-config.github.io###adButton
+warp-gen.github.io,warp-generation.github.io,warp-generation-config.github.io,proton-generation.github.io,proton-convert.github.io###promoButton
+warp-gen.github.io,warp-generation.github.io,warp-generation-config.github.io,proton-generation.github.io,proton-convert.github.io###adButton
 azure.microsoft.com###mainContent > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > div.responsivegrid.aem-GridColumn.aem-GridColumn--default--12 > div.aem-Grid.aem-Grid--12.aem-Grid--default--12 > div.experiencefragment.aem-GridColumn.aem-GridColumn--default--12:nth-child(4)
 microsoft.com##a[href^="://aka.ms/yourcaliforniaprivacychoices"]
 ipinfo.io###main-content > div.w-full.rounded-md.bg-v2-green-01.px-4.py-3.flex.flex-col.gap-3.md\:flex-row.md\:items-center.md\:justify-between:first-child
@@ -7618,6 +7632,10 @@ zarplata-online.ru##div.SiteFrame_root__PNTgb:nth-child(11) > div.SiteFrame_wrap
 zarplata-online.ru##div.SiteFrame_root__PNTgb:nth-child(11) > div.SiteFrame_wrapper__SwmCM:last-child > main.PageLayout_root__OjJgn:nth-child(6) > div.PageLayout_content__an0On:nth-child(2) > div.Content_root__CXOEj:nth-child(3) > div.Content_content__VU_Ba:last-child > div.ContentHTML_root__pSzkj:nth-child(4) > div.Redblock_root__Us7Dt:nth-child(33) > div.redblock-button.redblock-button__simple.redblock-button__center
 epgx.net###consent
 epgx.net###banner
+epgx.net###cookie
+p.epgx.net##.epgx-cookie
+###content .wpb_wrapper > a[target="_blank"] > img
+tvrus.eu##.owl-stage-outer
 !
 !
 ! - Scripts -
