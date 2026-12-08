@@ -1,7 +1,7 @@
 ! Title: Block unwanted connections
 ! Description: Блокировка нежелательных запросов: аналитика, реклама, скрипты и т.д., удаление/блокировка ненужного мусора, элементов и прочего.
-! Version: 5.9.9
-! TimeUpdated: 2026-12-06T17:30:50+00:00
+! Version: 6.0.0
+! TimeUpdated: 2026-12-08T17:30:50+00:00
 ! Expires: 72 hours (updated almost every day)
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
 !
@@ -2902,7 +2902,7 @@ $csp=upgrade-insecure-requests,domain=ocsp.digicert.com|c.lencr.org|crl.usertrus
 /bitrix/templates/*/js/kickSovetnik.$script
 ||af.click.ru^
 ||personalization-speedtest.g.mindbox.ru^
-! www.aviasales.ru/?marker=••••••.••••••_rsload_ru
+! aviasales.ru/?marker=••••••.••••••_rsload_ru | aviasales.ru/?marker=5•0•0•.••ff•7•9•827b•4ba•a6•9•e-5••6•
 ||aviasales.ru$document,removeparam=marker
 !
 ||promokod.pikabu.ru/assets/static/pechenka5.*.png^$image,domain=promokod.pikabu.ru
@@ -3712,7 +3712,7 @@ $cookie=trackingToken
 ||rum-static.pingdom.net^
 ||error-tracking.arvancloud.ir^$important
 ||cdn.debugbear.com^$third-party
-||botfaqtor.ru^$third-party
+||botfaqtor.ru^$third-party,important
 ||metriks.serv.host^
 ||tracking.serverguard.pro^$important
 ||candy.systems^*/api/v*/event
@@ -4759,6 +4759,23 @@ $cookie=g_state
 ||t.blink.new^$important
 ||blink.new/api/df/events
 ||adzen.telecom-zehn.tj^
+$cookie=TRKdata1
+$cookie=TRKcampaign
+$cookie=TRKaffiliateID
+$cookie=TRKvisitorID
+$cookie=TRKrefer
+$cookie=url-referer
+||lz.artplanet.ru/server.php?rqst=track&*$domain=artplanet.ru
+||techora.ru/api/display/offer?$domain=techora.ru
+||techora.ru/api/display/event^$domain=techora.ru
+||techora.ru/images/hydra-display/v*/catalogcompany.*.html$domain=techora.ru
+$cookie=JS_AFTER_MINDBOX_INIT
+||mi-shop.com/dev/metriks/$script,domain=mi-shop.com
+||mi-shop.com/dev/event-manager/$script,domain=mi-shop.com
+||icyh3e.ru^
+||blen.skb-44.ru^$third-party
+/wwwroot/adrum/$script
+||appd.partner.co.il^$important
 !
 !
 !
@@ -4958,8 +4975,8 @@ $cookie=g_state
 ||marketing-info.wildberries.ru^
 ||carousel.wildberries.ru^
 ||ads-media.wildberries.ru^
-||antibot.wildberries.ru/api/v*/frontend-analytics$important
-||wildberries.ru/*/antibot/api/v*/frontend-analytics$important
+! antibot.wildberries.ru/api/v*/frontend-analytics$important
+/*/antibot/api/v*/frontend-analytics$important,domain=wildberries.ru|wb.ru
 ||nel.wb.ru^
 ||acollector.wb.ru^$important
 ||antibot.wildberries.ru/api/v*/report$important
@@ -4970,7 +4987,7 @@ $cookie=g_state
 ||finance.wb.ru^$important
 ! 2.12
 /vol*/site/*/MetricDataFactory.$script,domain=wildberries.ru,redirect=noopjs
-||wildberries.ru/*/antibot/statics/behavior-tracker_$script,domain=wildberries.ru,redirect=noopjs
+/antibot/statics/behavior-tracker_$script,domain=wildberries.ru|wb.ru,redirect=noopjs
 /vol*/site/*/FullscreenBannerOnboardingViewModel.$script,domain=wildberries.ru,redirect=noopjs
 !
 !
@@ -7636,6 +7653,7 @@ epgx.net###cookie
 p.epgx.net##.epgx-cookie
 ###content .wpb_wrapper > a[target="_blank"] > img
 tvrus.eu##.owl-stage-outer
+techora.ru##iframe[src^="/images/hydra-display/v*/][src$="/catalogcompany."]
 !
 !
 ! - Scripts -
@@ -8493,7 +8511,6 @@ $document,removeparam=ysclid
 ||yastatic.net/s3/web-alice/public/mytracker-*.html
 ||yastatic.net/s3/*/monium-web-sdk/*/monium-web-sdk.js^$script,domain=yandex.*|ya.ru,redirect=noopjs
 ||market-baobab.yandex.ru^
-||yastatic.net/s3/*/*/browser/browser.analytics.$script,redirect=noopjs
 !
 !
 ! =Block ads in Yandex Weather app. (15.02.26)=
@@ -10005,6 +10022,7 @@ ozon.ru#@$#body { overflow: visible!important; }
 @@||discord.com/assets/sentry.$script,domain=discord.com,important
 @@||breezewiki.com^$document,removeparam=from,domain=breezewiki.com,important
 @@||rule34.xxx/counter/$image,domain=rule34.xxx,important
+@@||yastatic.net/s3/*/*/browser/browser.analytics.$script
 !
 !
 ! -

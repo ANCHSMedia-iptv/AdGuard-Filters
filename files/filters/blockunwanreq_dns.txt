@@ -1,9 +1,9 @@
 ! Title: Block unwanted connections (DNS)
 ! Description: Блокировка нежелательных запросов: аналитика, реклама и т.д. и лишнего мусора на уровне DNS.
-! Version: 5.2.0
+! Version: 5.2.1
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
 ! Expires: 72 hours (updated almost every day)
-! TimeUpdated: 2026-12-06T17:30:40+00:00
+! TimeUpdated: 2026-12-08T17:30:40+00:00
 ! 
 !
 !
@@ -11,7 +11,7 @@
 ! Title: Block unwanted connections (DNS)
 ! Description: Блокировка нежелательных запросов: аналитика, реклама и т.д. и лишнего мусора на уровне DNS.
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
-! Last Modified: 06.12.2026 17:30 UTC
+! Last Modified: 08.12.2026 17:30 UTC
 !
 !
 ! English Description: Blocking unwanted requests: analytics, advertising, etc. at the DNS level.
@@ -682,7 +682,6 @@
 ||fresnel-events.vimeocdn.com^$important
 ! roistat.com^$important
 ||*retailrocket.*^$important
-||botfaqtor.ru^$important
 ||stat.sputnik.*^$important
 ||sa.hoodmaps.com^$important
 ||analytics.dns-shop.ru^$important
@@ -2178,7 +2177,7 @@
 ||rum-static.pingdom.net^
 ||error-tracking.arvancloud.ir^$important
 ||cdn.debugbear.com^
-||cdn.botfaqtor.ru^
+||cdn.botfaqtor.ru^$important
 ||metriks.serv.host^
 ||tracking.serverguard.pro^$important
 ||artfut.com^
@@ -2611,6 +2610,9 @@
 ||moevideo.biz^
 ||t.blink.new^
 ||adzen.telecom-zehn.tj^
+||gtm.hostkey.com^
+||icyh3e.ru^
+||appd.partner.co.il^
 !
 !
 !
