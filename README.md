@@ -6,9 +6,9 @@ Filters:
 - Block unwanted connections (Default + DNS + Experimental) [Supported].
 - Branching from BUC: F Unwanted Sites.
 
-Updated 8.12.26
-- BUC: 8.12
-- BUC DNS: 8.12
+Updated 10.12.26
+- BUC: 10.12
+- BUC DNS: 10.12
 - FUS: The filter will not be updated after uploading to the repository after 29.03.25.
 
 Started 22.09.2024
