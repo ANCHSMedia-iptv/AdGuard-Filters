@@ -3139,6 +3139,8 @@
 @@||akenai.click^
 ! 2.12
 @@||time1.google.com^
+@@||crl.harica.gr^
+@@||crt.harica.gr^
 !
 !
 !

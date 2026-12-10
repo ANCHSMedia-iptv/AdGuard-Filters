@@ -1,7 +1,7 @@
 ! Title: Block unwanted connections
 ! Description: Блокировка нежелательных запросов: аналитика, реклама, скрипты и т.д., удаление/блокировка ненужного мусора, элементов и прочего.
-! Version: 6.0.0
-! TimeUpdated: 2026-12-08T17:30:50+00:00
+! Version: 6.0.1
+! TimeUpdated: 2026-12-10T17:30:50+00:00
 ! Expires: 72 hours (updated almost every day)
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
 !
@@ -2873,7 +2873,7 @@ about:blank^$domain=greynoise.io
 ||check-host.net/images/avahosting*.svg
 ||audioeye.com^
 ||twin.mentat.su^
-$csp=upgrade-insecure-requests,domain=ocsp.digicert.com|c.lencr.org|crl.usertrust.com|ocsp.globalsign.com|crl.globalsign.com|ocsp*.globalsign.com|secure.globalsign.com|ocsp.comodoca.com|ocsp.intel.com|pki.intel.com|ocsp.pki.goog|c.pki.goog|o.pki.goog|ocsp.*.amazontrust.com|certificates.intel.com|crl*.digicert.com|statusd.digitalcertvalidation.com|api.letsencrypt.org|crl.sectigo.com|crl.verisign.com|crl.trust-provider.com|crl.microsoft.com|ts-crl.ws.symantec.com|ocsp.ws.symantec.com|ts-aia.ws.symantec.com|crl.thawte.com|crl*.ame.gbl|crl.quovadisglobal.com|crl.rootca*.amazontrust.com|crl.rootca.amazontrust.com|crl.gosuslugi.ru|crl*.digicert.com|crl.digicert.com|crl.comodoca.com|symcb.com|msftncsi.com|crl.*.amazontrust.com|ocsp.apple.com|crl.apple.com|ssl-reg.iitrust.ru|crl.gosuslugi.ru|tls*.iitrust.ru|tls1.iitrust.ru|host*.goskey.ru|host1.goskey.ru|nuc-cdp.voskhod.ru|nuc-*.voskhod.ru|crt.harica.gr
+$csp=upgrade-insecure-requests,domain=ocsp.digicert.com|c.lencr.org|crl.usertrust.com|ocsp.globalsign.com|crl.globalsign.com|ocsp*.globalsign.com|secure.globalsign.com|ocsp.comodoca.com|ocsp.intel.com|pki.intel.com|ocsp.pki.goog|c.pki.goog|o.pki.goog|ocsp.*.amazontrust.com|certificates.intel.com|crl*.digicert.com|statusd.digitalcertvalidation.com|api.letsencrypt.org|crl.sectigo.com|crl.verisign.com|crl.trust-provider.com|crl.microsoft.com|ts-crl.ws.symantec.com|ocsp.ws.symantec.com|ts-aia.ws.symantec.com|crl.thawte.com|crl*.ame.gbl|crl.quovadisglobal.com|crl.rootca*.amazontrust.com|crl.rootca.amazontrust.com|crl.gosuslugi.ru|crl*.digicert.com|crl.digicert.com|crl.comodoca.com|symcb.com|msftncsi.com|crl.*.amazontrust.com|ocsp.apple.com|crl.apple.com|ssl-reg.iitrust.ru|crl.gosuslugi.ru|tls*.iitrust.ru|tls1.iitrust.ru|host*.goskey.ru|host1.goskey.ru|nuc-cdp.voskhod.ru|nuc-*.voskhod.ru|crt.harica.gr|crl.harica.gr
 ||umengcloud.com^$important
 ||sec.intl.miui.com^$important
 ||inf.miui.com^$important
@@ -4776,6 +4776,11 @@ $cookie=JS_AFTER_MINDBOX_INIT
 ||blen.skb-44.ru^$third-party
 /wwwroot/adrum/$script
 ||appd.partner.co.il^$important
+||chipdip.ru/cookienotification^$domain=chipdip.ru
+||chipdip.ru/statcounter^$domain=chipdip.ru
+||cactus-russia.ru/js/counters.js$script,domain=cactus-russia.ru
+||clients.arigami.io^$third-party
+/templates/yootheme/assets/site/js/consent.js
 !
 !
 !
@@ -7407,7 +7412,7 @@ memebase.ru##div.fixed.bottom-0.inset-x-0.z-\[95\].border-t.px-3.py-2\.5.sm\:px-
 memebase.ru##.mt-6
 zummer.su##div[style^="position: fixed; bottom: 1rem; left: 1rem; right: 1rem; display: flex; gap: 1rem; justify-content: space-around; align-items: center; padding: 1rem; background: white; border: 2px solid rgb(64, 128, 192); border-radius: 1rem; color: black; z-index: 1000000;"]
 zummer.su##div[style^="display: none;"]
-castles.pro##.cookies
+castles.pro,akado-telecom.ru##.cookies
 stormwall.pro##.accept-cookies-block
 oilgasforum.ru##.telegram-popup, .popup, .popup--opened
 lk.oilgasforum.ru##a[href^="://max.ru/id7203205528_bot"]
@@ -7654,6 +7659,9 @@ p.epgx.net##.epgx-cookie
 ###content .wpb_wrapper > a[target="_blank"] > img
 tvrus.eu##.owl-stage-outer
 techora.ru##iframe[src^="/images/hydra-display/v*/][src$="/catalogcompany."]
+t1-cloud.ru##.cookiesstyles__CookiesBox-cookies__sc-3kx9kx-0
+ofitrade.ru##.marketing-popup
+cactus-russia.ru###policyBlockForFirstVisit
 !
 !
 ! - Scripts -
@@ -8225,14 +8233,14 @@ sberbank.ru,sberbank.com,sber.ru#%#//scriptlet('set-session-storage-item', 'ioAn
 ||yastatic.net/safeframe-bundles/$important,script,domain=~captcha-api.yandex.ru|~smartcaptcha.cloud.yandex.ru
 ||pay.yandex.*/web/cl/click$important
 ||site.yandex.net/*/js/suggest.js^$third-party,domain=~yandex.ru|~ya.ru|~yandex.by|~yandex.com|~yandex.kz|~yandex.lv|~yandex.uz,redirect=noopjs
-||avatars.mds.yandex.net/get-market-adv/$important
+||mds.yandex.net/get-market-adv/$important
 ||yabs.yandex.*/resource/spacer.gif$important,redirect=1x1-transparent.gif
 ||market.yandex.*/ping
 ||yastatic.net/s3/*/export-static/admon/
 ||yastatic.net/s3/*/white-desktop/browser-light/browser-light.browser.analytics$script,redirect=noopjs
 ||yastatic.net/s3/*/white-desktop/browser-light/browser-light.browser.baseError$script,redirect=noopjs
-||avatars.mds.yandex.net/get-marketcms/$image
-||avatars.mds.yandex.net/get-direct/$image,xhr,important
+||mds.yandex.net/get-marketcms/$image
+||mds.yandex.net/get-direct/$image,xhr,important
 ||certificate.mobile.yandex.net/api/v*/$important
 ||startup.mob.*.yandex.net^$important
 ||taxi-promotions.s*.yandex.net^
@@ -8253,7 +8261,6 @@ sberbank.ru,sberbank.com,sber.ru#%#//scriptlet('set-session-storage-item', 'ioAn
 ||ya.$document,removeparam=from
 ||yandex.*$document,removeparam=from
 ||yastatic.net/es5-shims/*/es5-shims.$script,third-party,domain=~yandex.ru|~ya.ru|~yandex.by|~yandex.com|~yandex.kz|~yandex.lv|~yandex.uz
-||yastatic.net/s3/web4static/*/static/App-FootScript_advRsya.$script,redirect=noopjs
 ||yastatic.net/s3/web4static/*/static/media/noize-transparent$image,redirect=1x1-transparent.gif
 ||startup.mobile.yandex.nes^$important
 ||mc.yango.com^$important
@@ -8435,7 +8442,7 @@ $document,removeparam=appmetrica_device_id
 ||vip*.ams.lb.opera.technology^$app=browser.exe
 $document,removerapam=pgid
 ||yastatic.net/s3/*/LcShare/LcShare.$script,redirect=noopjs
-||avatars.mds.yandex.net/get-discovery-int/1674621/2a0000019e6864b43c04d65d3453b9eee796
+||mds.yandex.net/get-discovery-int/1674621/2a0000019e6864b43c04d65d3453b9eee796
 ||radio.api.music.yandex.ru/radio/v*/stations/*/streams/*/telemetry
 ||yabs.yandex.*/abuse/
 ||statchecker.yandex.*^
@@ -8446,7 +8453,7 @@ $document,removeparam=nr,domain=ya.ru|yandex.*
 $document,removeparam=redirect_ts,domain=ya.ru|yandex.*,domain=ya.ru|yandex.*
 ||ya.ru/ick/
 $document,removeparam=redircnt,domain=ya.ru|yandex.*
-||avatars.mds.yandex.net/get-yabs_performance/
+||mds.yandex.net/get-yabs_performance/
 ||yastatic.net/safeframe-bundles/*/render.html
 /^77\.88\.(4|5){2}.(5|8){2}/:7$network,app=ru.yandex.weatherplugin
 ||yandex.$document,removeparam=rnd
@@ -8472,7 +8479,7 @@ $cookie=yabanner
 /wp-content/cache/min/*/share*/
 /ya-params.js
 $cookie=_yasc,third-party,domain=~yandex.ru|~ya.ru|~yandex.by|~yandex.com|~yandex.kz|~yandex.lv|~yandex.uz|~yandex.*
-||avatars.mds.yandex.net/get-direct-picture/$image,xhr
+||mds.yandex.net/get-direct-picture/$image,xhr
 /portal/set/any?yrsncd=*&*$image,domain=yandex.ru|ya.ru,redirect=1x1-transparent.gif
 /portal/set/any?*&sk=*&sz=*&$image,domain=yandex.ru|ya.ru,redirect=1x1-transparent.gif
 /portal/set/any/?*&sk=*&*$image,domain=yandex.ru|ya.ru,redirect=1x1-transparent.gif
@@ -8498,7 +8505,7 @@ $document,removeparam=ysclid
 ||sso.ya.ru/log$important
 ||yastatic.net/s3/alicestatic/*/static/chunks/mic-start-metrics.$script,redirect=noopjs
 ! 2.12
-||avatars.mds.yandex.net/get-geoadv-ext/
+||mds.yandex.net/get-geoadv-ext/
 ||ingest.monium.yandex^
 ||ms.yandex.*^$important
 ||ya.ru/search/_sttc/*/*/*/*|$ping,xhr
@@ -8511,6 +8518,11 @@ $document,removeparam=ysclid
 ||yastatic.net/s3/web-alice/public/mytracker-*.html
 ||yastatic.net/s3/*/monium-web-sdk/*/monium-web-sdk.js^$script,domain=yandex.*|ya.ru,redirect=noopjs
 ||market-baobab.yandex.ru^
+||mds.yandex.net/get-bstor/
+||yb.yandex.net/build/external-metrics-static-lib/v*/externalMetrics.html
+||bank.yandex.ru/web-sdk/payCardDashboard$document,removeparam=merchHost
+||bank.yandex.ru/web-sdk/payCardDashboard$document,removeparam=metrikaSessionId
+||bank.yandex.ru/web-sdk/payCardDashboard$document,removeparam=utmSource
 !
 !
 ! =Block ads in Yandex Weather app. (15.02.26)=
@@ -8593,7 +8605,6 @@ yandex.ru,ya.ru##.FuturisSnippet
 [$path=/search]yandex.ru,ya.ru##div[class^="AdvMastHead"]
 [$path=/search/videos]yandex.ru,ya.ru##.VideoViewer-Direct, .VideoViewer-Direct_placement_under-player, .VideoViewer-Direct_withStore
 tel.yandex.ru##.VideoViewer-Direct, .VideoViewer-Direct_placement_under-player, .VideoViewer-Direct_withStore
-##html[class^="i-ua_js_no i-ua_css_standart i-ua_browser_yandexbrowser i-ua_browser-engine_webkit i-ua_browser_desktop"]
 yandex.*##a[href*="://yandex.ru/an/"]
 ya.ru##a[href*="://ya.ru/an/"]
 !
@@ -8630,6 +8641,7 @@ ya.ru##.RequestMeta-Level, .RequestMeta-Level_type_nuc
 [$path=/project/browser]ya.ru,yandex.ru###lc-desktop_bro_open_windows-wrapper > div.lc-multi-background__section-container:last-child
 [$path=/pogoda|hava/]yandex.ru###dialog-scroll-content > div.AppSettingsClientModal_content__AFYNq > ul.AppSettingsClientModal_content__list__K_0Ih.AppSettingsClientModal_content__list_rounded__B4H7H:last-child > li.AppSettingsClientModal_content__item__W2NI3:last-child > a
 [$path=/pogoda|hava/]yandex.ru##div.AppLayoutCommon_overlay__h5IHD:nth-child(14) > div.AppLayoutTypeMain_contentWrapper__mZQ3q:nth-child(2) > aside.AppLayoutTypeMain_left__fUvzq.AppLayout_aside-base__SC9ps:last-child > div:last-child
+[$path=/reviews]market.yandex.ru##._1NhVz
 !
 !
 ! =
@@ -10020,9 +10032,12 @@ instagram.com#@$#._acum { position: absolute !important; }
 instagram.com#@#._aagv[style^="padding-bottom:"] + [class]
 ozon.ru#@$#body { overflow: visible!important; }
 @@||discord.com/assets/sentry.$script,domain=discord.com,important
-@@||breezewiki.com^$document,removeparam=from,domain=breezewiki.com,important
+@@||breezewiki.com^$document,removeparam=from,important
 @@||rule34.xxx/counter/$image,domain=rule34.xxx,important
-@@||yastatic.net/s3/*/*/browser/browser.analytics.$script
+@@||yastatic.net/s3/*/*/browser/browser.analytics.$script,important
+@@||yastatic.net/s3/web4static/*/static/App-FootScript_advRsya.$script,important
+@@||crl.harica.gr^
+@@||crt.harica.gr^
 !
 !
 ! -
