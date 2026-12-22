@@ -1464,7 +1464,7 @@ $cookie=RadioStatistica,important
 ||invitro.ru/edna/threadswidget-$script,domain=invitro.ru
 ||widget.7medica.ru/version$xhr,important
 /shared/scripts/RTM/calcma.js^$script,redirect=noopjs,domain=vtb.ru
-/shared/scripts/digitaltarget/digitaltarget.js^$script,redirect=noopjs,domain=vtb.ru,important
+/shared/scripts/digitaltarget/$script,redirect=noopjs,domain=vtb.ru,important
 $cookie=/utm_*/,important
 ! - chat3.vtb.ru/widget/*/*.mp3^$media,domain=vtb.ru,redirect=noopmp3-0.1s
 ||dropmefiles.com/js/push/push-$script,domain=dropmefiles.com
@@ -1960,7 +1960,7 @@ $removeparam=yadiscount
 ||ma.chitai-gorod.ru^$important
 ||web-agr.chitai-gorod.ru/web/api/v*/track-visit^$xhr,domain=chitai-gorod.ru,important
 ||*-agr.chitai-gorod.ru/*/api/v*/track-visit^$xhr,domain=chitai-gorod.ru
-||cnt.my^$important.domain=~cnt.my
+||cnt.my^$important,domain=~cnt.my
 ||gdeslon.ru^$important,third-party,domain=~gdeslon.ru
 ||assets*.static*-sima-land.com/tag-manager/*/$script,domain=sima-land.ru,important,redirect=noopjs
 ||oko.sima-land.ru^$important
@@ -2287,7 +2287,7 @@ $cookie=TSDK_trackerSessionId,important
 ||api.vkplay.ru/play/pockets/play2-promo/
 ||r3.vkplay.ru^$important
 ||api.vkplay.ru/play/streams/
-||reddit.com/svc/shreddit/data-protection-consent
+/svc/shreddit/data-protection-consent$domain=reddittorjg6rue252oqsxryoxengawnmo46qy4kyii5wtqnwfj4ooad.onion|reddit.com|redd.it
 ||static.onlinetrade.ru/img/banners/$image,domain=onlinetrade.ru
 img.hiteml.com$image
 vip.gophersport.com$image
@@ -7597,10 +7597,10 @@ habr.com#%#//scriptlet('set-?-storage-item', '__pwacompat_manifest', 'emptyObj')
 sputnik24.tv#%#//scriptlet('set-cookie', 'isShowCookieWarning', 'false', 'none')
 sports.ru#%#//scriptlet('set-local-storage-item', 'loglevel', '$remove$')
 okko.tv,okko.sport#%#//scriptlet('set-cookie', 'cookie-confirm', '1')
-reddit.com,redd.it#%#//scriptlet('set-session-storage-item', 'serverTimestamps', 'emptyObj')
-reddit.com,redd.it#%#//scriptlet('set-local-storage-item', 'events-buffer-v2', '$remove$')
-reddit.com,redd.it#%#//scriptlet('set-local-storage-item', 'good-visit-feeds-search', 'emptyObj')
-reddit.com,redd.it#%#//scriptlet('set-local-storage-item', 'recent-subreddits-store', 'emptyObj')
+reddit.com,redd.it,reddittorjg6rue252oqsxryoxengawnmo46qy4kyii5wtqnwfj4ooad.onion#%#//scriptlet('set-session-storage-item', 'serverTimestamps', 'emptyObj')
+reddit.com,redd.it,reddittorjg6rue252oqsxryoxengawnmo46qy4kyii5wtqnwfj4ooad.onion#%#//scriptlet('set-local-storage-item', 'events-buffer-v2', '$remove$')
+reddit.com,redd.it,reddittorjg6rue252oqsxryoxengawnmo46qy4kyii5wtqnwfj4ooad.onion#%#//scriptlet('set-local-storage-item', 'good-visit-feeds-search', 'emptyObj')
+reddit.com,redd.it,reddittorjg6rue252oqsxryoxengawnmo46qy4kyii5wtqnwfj4ooad.onion#%#//scriptlet('set-local-storage-item', 'recent-subreddits-store', 'emptyObj')
 voka.tv#%#//scriptlet('set-local-storage-item', 'applyCookie', 'true')
 voka.tv#%#//scriptlet('set-local-storage-item', 'ALLOW_COOKIES', 'true')
 ! - #%#//scriptlet('set-local-storage-item', 'bugsnag-anonymous-id', '')
@@ -9551,15 +9551,15 @@ kommersant.ru#@#.footer_adv
 @@/js/libs/grecaptcha.js$script,domain=ria.ru|1prime.ru|inosmi.ru
 @@||yastatic.net/s3/front-maps-static/maps-front-maps/build/client/map-widget
 @@||dropmefiles.com/*/securimage/
-@@||redditstatic.com/shreddit/*/adjust-search-query-link-*.js^$script,domain=reddit.com|redd.it
+@@||redditstatic.com/shreddit/*/adjust-search-query-link-*.js^$script,domain=reddit.com|redd.it|reddittorjg6rue252oqsxryoxengawnmo46qy4kyii5wtqnwfj4ooad.onion
 @@||static*.ntv.ru/assets/js/capcha-*.js
 @@||vtrans.s3-private.mds.yandex.net^
 @@||google.com^$cookie,~third-party
 @@||vtb.by/image_captcha$image,domain=vtb.by
 @@||vtb.by/sites/all/modules/captcha/captcha.js$script,domain=vtb.by
 @@||youtube.com/youtubei/v*/like/like
-@@||reddit.com^$cookie=session_tracker
-@@||reddit.com/svc/shreddit/update-recaptcha
+@@$cookie=session_tracker,domain=reddittorjg6rue252oqsxryoxengawnmo46qy4kyii5wtqnwfj4ooad.onion|reddit.com|redd.it
+@@/svc/shreddit/update-recaptcha$domain=reddittorjg6rue252oqsxryoxengawnmo46qy4kyii5wtqnwfj4ooad.onion|reddit.com|redd.it
 @@||vkvsd*.okcdn.ru/dash/stream_*/stream.manifest/*/*/srcAg/*/*/video?
 @@||api.vkvideo.ru/method/video.getLiveStatus
 @@||is-go.fssp.gov.ru/refresh_visual_captcha$script,domain=fssp.gov.ru
@@ -9572,7 +9572,7 @@ kommersant.ru#@#.footer_adv
 @@/youtubei/v*/upload/$xhr,domain=youtube.com|studio.youtube.com
 @@||upload.youtube.com/?authuser=*&upload_id=*&upload_protocol=*&origin=*$xhr,domain=youtube.com|studio.youtube.com
 @@||api.vk.com/method/video.getLiveStatus
-@@||reddit.com/svc/shreddit/events^$xhr,domain=reddit.com|redd.it
+@@/svc/shreddit/events^$xhr,domain=reddit.com|redd.it|reddittorjg6rue252oqsxryoxengawnmo46qy4kyii5wtqnwfj4ooad.onion
 @@||smotrim.ru/api/articles/regionmix
 @@||mobdrm.1tv.ru^
 @@||1tv-live-gcore.gcdn.co^
@@ -9716,8 +9716,8 @@ teletype.in#@#div.preloader
 @@||avito.ru/dstatic/build/client/fingerprint.$script,domain=avito.ru
 @@||geetest.avito.com^
 @@||storage.mds.yandex.net^$app=ru.yandex.callerid
-@@||reddit.com^$app=com.overdevs.rdx
-@@||redd.it^$app=com.overdevs.rdx
+!  @@||reddit.com^$app=com.overdevs.rdx F
+!  @@||redd.it^$app=com.overdevs.rdx F
 @@||mironline.ru^
 @@||id.vk.*/not_robot_captcha
 @@||static.vk.*/vkid/*/not_robot_captcha
