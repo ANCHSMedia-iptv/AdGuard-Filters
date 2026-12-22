@@ -1,9 +1,9 @@
 ! Title: Block unwanted connections (DNS)
 ! Description: Блокировка нежелательных запросов: аналитика, реклама и т.д. и лишнего мусора на уровне DNS.
-! Version: 5.2.1
+! Version: 5.2.3
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
 ! Expires: 72 hours (updated almost every day)
-! TimeUpdated: 2026-12-08T17:30:40+00:00
+! TimeUpdated: 2026-12-21T04:30:40+00:00
 ! 
 !
 !
@@ -11,7 +11,7 @@
 ! Title: Block unwanted connections (DNS)
 ! Description: Блокировка нежелательных запросов: аналитика, реклама и т.д. и лишнего мусора на уровне DNS.
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
-! Last Modified: 08.12.2026 17:30 UTC
+! Last Modified: 21.12.2026 04:30 UTC
 !
 !
 ! English Description: Blocking unwanted requests: analytics, advertising, etc. at the DNS level.
@@ -787,6 +787,7 @@
 ||apptracer.ru^$important
 ||frontlogger.dodois.io^$important
 ||rocket.ivi.ru^$important
+||rocket*.ivi.ru^$important
 ||a.lifehacker.ru^$important
 ||analytics.fontanka.ru^$important
 ||analytics.msk1.ru^$important
@@ -2469,8 +2470,8 @@
 ||t.lpgenerator.ru^
 ||exp.anti-malware.ru^
 ||cp.unisender.com^
-||analytics.telegram.org^
-||ads.telegram.org^
+! - analytics.telegram.org^
+! - ads.telegram.org^
 ||services.kontur.ru^
 ||wsd-fingerprint.kontur.ru^
 ||hercules.kontur.ru^
@@ -2613,6 +2614,22 @@
 ||gtm.hostkey.com^
 ||icyh3e.ru^
 ||appd.partner.co.il^
+||pta.ramfy.ru^
+||rm.fix-price.com^
+||sentry.web-prod.yc.mvideo.ru^
+||js.rev.iq^
+||cdn.trust-id.ru^
+||iatserver.com^
+||dcbbwymp1bhlf.cloudfront.net^
+||dcbbwymp1bhlf.cloudfront.net^
+||cloudfam-analytics.*.workers.dev^
+||d3jzhqnvnvdy34.cloudfront.net^
+||client.ttrup.marketing^
+||fin-person-installment.wildberries.ru^
+||smartcallback.ru^
+||widget.iflat.io^
+||crash-stats.mozilla.org^
+||pi.reddit.com^
 !
 !
 !
@@ -3301,6 +3318,7 @@
 ||1push.io^$dnsrewrite=0.0.0.0
 ||i-ceusernames.org^$dnsrewrite=BLOCKED_DATA_BREACH
 ||deadhub.org^$dnsrewrite=BLOCKED_MALWARE
+||syslog.sbs^$dnsrewrite=BLOCKED_MALWARE
 !
 !
 !

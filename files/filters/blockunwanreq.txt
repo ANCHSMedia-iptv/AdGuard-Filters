@@ -1,7 +1,7 @@
 ! Title: Block unwanted connections
 ! Description: Блокировка нежелательных запросов: аналитика, реклама, скрипты и т.д., удаление/блокировка ненужного мусора, элементов и прочего.
-! Version: 6.0.1
-! TimeUpdated: 2026-12-10T17:30:50+00:00
+! Version: 6.0.4
+! TimeUpdated: 2026-12-21T04:30:50+00:00
 ! Expires: 72 hours (updated almost every day)
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
 !
@@ -44,7 +44,6 @@
 ||vk-analytics.ru^$important
 ||*instabug*^$important
 ||xray.mail.ru^$important
-! *dbankcloud*^$important,domain=~huawei.com
 ||rayjump.com^$important
 ||smi2.ru^$important,domain=~smi2.ru,third-party
 ||24smi.net^$important,third-party
@@ -57,23 +56,13 @@
 ||connect.ok.ru^$important,domain=~ok.ru
 ||inappstory.ru^$important
 ||inappstory.com^$important
-! inappstory.*^$important
 ||appsflyersdk.com^$important
-!
-! facebook.com^$domain=~facebook.com
-! www.facebook.com^$domain=~facebook.com
-!
-! Закомментирован т.к. мешает загрузке самому сайту.
-! Commented out because it prevents the site itself from loading.
-! ||facebook.com^$third-party,domain=~facebook.com|~www.facebook.com|~facebook.net|~fb.com
-!
 ||snapkit.com^$important
 ||appsflyer.com^$important
 ||analytics.72.ru^$important
 ||syndication.twitter.com^
 ||rexpush.pro^$important
 ||peiynu.com^$important
-! appspot.com^$domain=~appsalesgo2.appspot.com,app=~net.tsapps.appsales
 ||yabro.ru^$important
 ||flowerpla.com^$important
 ||amocrm.ru^$important
@@ -83,7 +72,6 @@
 ||*analytics.tele2.ru^$important
 ! analytics.tele2.ru^$important
 ||bcebos.com^$important
-!
 ||rutrk.org^$important
 ||stat-analytics.mediavitrina.ru^$important
 ||pglstatp.com^$important
@@ -111,16 +99,16 @@
 ||clck.dzen.ru^$important
 !
 ! GitHub Analytics (блокировка мешает нормальной работаспособности сайта, разблокированы)
-||api.github.com/_private/browser/$xhr,important,redirect=empty
+||api.github.com/_private/browser/$xhr,important
 ||collector.github.com^$important
 !
 !
 ||unpkg.com/pwacompat^$script,xhr
-||api.x.com/*/jot/error_log.json^$xhr,important
-||api.x.com/*/jot/ces/p2^$xhr,important
-||api.x.com/*/jot/client_event.json^$xhr,important
+||api.x.com/*/jot/error_log.json^$xhr
+||api.x.com/*/jot/ces/p2^$xhr
+||api.x.com/*/jot/client_event.json^$xhr
 ||tns-counter.ru^$important
-.ru/*-context^$other,xhr,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru
+.ru/*-context^$other,xhr,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru|172.ru
 ||geosurf.io^$important
 ||platform.twitter.com^$important,domain=~x.com|~twitter.com,third-party
 ||instagram.com/embed.js^$script,third-party,important,domain=~instagram.com
@@ -128,16 +116,12 @@
 ||singular.net^$important
 ||alb.reddit.com^$important
 ||rudderstack.com^$important
-! hh.ru/api/fl/logs/^$other,important,domain=hh.ru (новое правило, строка 589)
 ||cedexis.com^$important
 /generate_204$xhr,domain=~youtube.com|~youtube-nocookie.com|~youtu.be|~googlevideo.com|~api.browser.yandex.*|~api.browser.yandex.ru|~api.browser.yandex.*|~i.ytimg.com|~35.190.94.206|~206.94.190.35.bc.googleusercontent.com
 ||adlook.me^$important
 ||betweendigital.com^$important
 */api/advertising/$xhr,domain=hitfm.ru|montecarlo.ru|rusradio.ru,redirect=nooptext,important
-!
-! ||*cookie*.js^$script,important,domain=~deepl.com|~wikia.nocookie.net|~fandom.com|~youtube-nocookie.com|~youtu.be|~githubassets.com|~gitlab.com|~24h.tv|~clicktv.uz|~mnokol.tyuiu.ru|~ya.ru|~yandex.ru|~yandex.net|~yandex.com|~yastatic.net|~cookielaw.org|~2gis.ru|~2gis.*|~comnews.ru|~tyuiu.ru|~laratranslate.com,redirect=noopjs
 ||*cookie*.js^$script,important,domain=~cookielaw.org|~fandom.com|~*.fandom.com|~securelist.ru|~flightradar24.com|~wikia.nocookie.net|~mnokol.tyuiu.ru|~2gis.ru|~2gis.*|~d1g4ozz7tvtyuj.cloudfront.net|~abs.twimg.com,redirect=noopjs
-! ||*Cookie*.js^$script,important,domain=~deepl.com|~wikia.nocookie.net|~fandom.com|~youtube-nocookie.com|~youtu.be|~githubassets.com|~gitlab.com|~24h.tv|~clicktv.uz|~mnokol.tyuiu.ru|~ya.ru|~yandex.ru|~yandex.net|~yandex.com|~yastatic.net|~cookielaw.org|~2gis.ru|~2gis.*|~comnews.ru|~tyuiu.ru|~laratranslate.com,redirect=noopjs
 ||*Cookie*.js^$script,important,domain=~cookielaw.org|~fandom.com|~*.fandom.com|~securelist.ru|~flightradar24.com|~wikia.nocookie.net|~mnokol.tyuiu.ru|~2gis.ru|~2gis.*|~d1g4ozz7tvtyuj.cloudfront.net|~abs.twimg.com,redirect=noopjs
 /itunes_referals.js^$script,third-party
 ||autolinkmaker.itunes.apple.com/js/itunes_autolinkmaker.js^$script,third-party
@@ -145,39 +129,31 @@
 ||*hicloud*^$important
 ||gstatic.com/cv/js/sender/v*/cast_sender.js^$script
 ||gstatic.com/cast/sdk/libs/sender/*/cast_framework.js^$script
-||virustotal.com/ui/cookie_disclaimer^$xhr,domain=virustotal.com,redirect=empty,important
+||virustotal.com/ui/cookie_disclaimer^$xhr,domain=virustotal.com,important
 ||virustotal.com/gui/_log-error^$xhr,domain=virustotal.com,important
-!
 ! */yandex.*^$image
 /liveinternet.*^$image
 /cycounter.*^$image
 /yandex.php^$image
 /liveinternet.php^$image
 /cycounter.png^$image
-!
 /liru.gif^$image
 /1px.$image,xhr,redirect=1x1-transparent.gif,important
 /px.*$image,xhr,redirect=1x1-transparent.gif,domain=~adhigh.net|~px.ads.linkedin.com|~px.adhigh.net|~ad-delivery.net,important
 /blank.*$image,xhr,redirect=1x1-transparent.gif,domain=~androidrank.org,important
 /analytics.js$script,domain=~analytics.google.com|~www.google-analytics.com|~ezoicanalytics.com
-! */analytics.*^$script,important
-!
 shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||otlp-http-production.shopifysvc.com^$important
-!
-/web-pixel-shopify-*-pixel*$important
-! *wp.com/p/woocommerce/*/assets/js/js-cookie/js.cookie.*.js^$script,important (новое правило, строка 138 и 139)
+/web-pixel-shopify-*-pixel*/$important
 /wp-content/plugins/*/assets/js/tracks.js$script,important
 /ad.js^$script,important
-/empty*.$image,important,domain=~mm.ru|~kazanexpress.ru|~mywot.com|~lifemart.ru|~lenta.com|~aptoide.com|~magnit.ru|~mail.yandex.by|~mail.yandex.kz|~mail.yandex.ru|~mail.yandex.com|~mail.yandex.com.tr|~mail.yandex.*|~yastatic.net|~tenchat.ru|~smotrim.ru|~thb.tildacdn.com|~tildacdn.com|~gdz.ru|~tildacdn.pro|~myseldon.com|~schoolotzyv.ru|~uchet.kz|~1001tracklists.com|~ortogo.ru|~ok.ru|~bankiros.ru|~otr-online.ru|~gov.ru|~rospatent.gov.ru
+/empty*.$image,important,domain=~mm.ru|~kazanexpress.ru|~mywot.com|~lifemart.ru|~lenta.com|~aptoide.com|~magnit.ru|~mail.yandex.by|~mail.yandex.kz|~mail.yandex.ru|~mail.yandex.com|~mail.yandex.com.tr|~mail.yandex.*|~yastatic.net|~tenchat.ru|~smotrim.ru|~thb.tildacdn.com|~tildacdn.com|~gdz.ru|~tildacdn.pro|~myseldon.com|~schoolotzyv.ru|~uchet.kz|~1001tracklists.com|~ortogo.ru|~ok.ru|~bankiros.ru|~otr-online.ru|~gov.ru|~rospatent.gov.ru|~wildberries.ru|~wb.ru|~ozon.*
 */adv/*$image,xhr,script,domain=~pinterest.com|~aliexpress.ru|~aliexpress.com|~buzzoola.com,important
-! *empty*.*^$image,important
 ||store.bankiros.ru/js/metrics/$script,domain=bankiros.ru,redirect=noopjs,important
 ||adhigh.net^$important
 ||rutarget.ru^$important
 ||api.mindbox.ru^$important,domain=~mindbox.ru,third-party
-! */api/fl/id*^$xhr,important (новое правило, строка 589)
-||s.rbk.ru/*_static/*-*/scripts/build/_gt-targeting.js^$script,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru,important
+/*_static/*-*/scripts/build/_gt-targeting.js^$script,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru,important
 ||trafffgen.rambler.ru^$important
 ||gotovim-doma.ru/img/*/*.gif^$image,domain=gotovim-doma.ru,important
 ||img*.russianfood.com/images/common/main_menu_bg1.gif^$image,domain=russianfood.com
@@ -185,25 +161,19 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||img*.russianfood.com/images/common/bottom_line_bg.gif^$image,domain=russianfood.com
 ||stat*.russianfood.com/tapi^$xhr,domain=russianfood.com,important
 ||russianfood.com/images/blg.png^$image,domain=russianfood.com,important
-/v*/geoinfo/by-ip/$domain=rbc.ru|rbclifemedia.ru|autonews.ru|sportrbc.ru
-! (новое правило, строка 771)
-!
+/v*/geoinfo/by-ip/$domain=rbc.ru|rbclifemedia.ru|autonews.ru|sportrbc.ru|sportrbc.ru
 ||player.twitch.tv/js/embed/$script,domain=~twitch.tv,important
 ||cdn.gamestatic.net/files/pictures/promo_game_week_*.gif^$image,domain=rbkgames.com,important
 ||cdn.gamestatic.net/files/pictures/promo_banner_*.png^$image,domain=rbkgames.com,important
 /AWSC*/et/*/et_f.js^$script,important
 ||cpa.hh.ru^$important
-! *.103.*/css/cookiesNotification*.css^$css,important,domain=mag.103.* (новое правило, строка 418)
-! *.103.*/js/cookiesNotificationBy.js^$script,important,domain=mag.103.* (новое правило, строка 138 и 139)
 ||d31j93rd8oukbv.cloudfront.net^$important
 ||d1tru86qrby720.cloudfront.net^$important
 ||site-chat.me/support/support$third-party,script,important
-! gemotest.ru/local/templates/main/img/chat.svg^$image,domain=gemotest.ru
-!
 ||invitro.ru/edna/assets/multibutton.js$script,domain=invitro.ru
 ||invitro.ru/local/templates/invitro_main/webrtc/*/*.*^$script,css,domain=invitro.ru
-*.*/*.gif$domain=invitro.ru|gazprom-neft.ru|gazprom-neft.com|t2.ru|tele2.ru|*.t2.ru|*.tele2.ru|college.72to.ru|edu.ru|vtb.am|gpnbonus.ru|tj.gpnbonus.ru|gpnbonus.by|megavtogal.com|motivtelecom.ru|ruwiki.ru|tyumen-city.ru|gov.ru|*.gov.ru|rt-solar.ru|agt72.ru|tok72.ru|go.agt72.ru|xn--b1afabzvcegckfhg.xn--p1ai|krasnodar.ru|grizv.ru,redirect=1x1-transparent.gif,important
-*.*/*.gif$domain=*.xn--p1ai|*.ru,redirect=1x1-transparent.gif,important
+*.*/*.gif|$domain=invitro.ru|gazprom-neft.ru|gazprom-neft.com|t2.ru|tele2.ru|*.t2.ru|*.tele2.ru|72to.ru|edu.ru|vtb.am|gpnbonus.ru|tj.gpnbonus.ru|gpnbonus.by|megavtogal.com|motivtelecom.ru|ruwiki.ru|tyumen-city.ru|gov.ru|*.gov.ru|rt-solar.ru|agt72.ru|tok72.ru|go.agt72.ru|xn--b1afabzvcegckfhg.xn--p1ai|krasnodar.ru|grizv.ru,important
+*.*/*.gif|$domain=*.xn--p1ai|*.ru,important
 ||burp^$important
 ||zap^$important
 ||invitro.ru/bitrix/images/main/composite/sprite-1x.png^$image,domain=invitro.ru,important
@@ -214,21 +184,19 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||habrastorage.org/getpro/habr/branding/*/*/*/*.jpg^$image,domain=habr.com
 ||maxmind.com^$important
 ||mediafire.com/blank.html^$domain=mediafire.com,important
-||mediafiredls.com/adsupply/$xhr,domain=mediafire.com,redirect=empty,important
+||mediafiredls.com/adsupply/$xhr,domain=mediafire.com,important
 ||publicapi.dodois.io/ru/api/v*/financialmetrics^$xhr,domain=dodopizza.ru,important
 ||papajohns.ru/assets/empty.*.jpg^$image,domain=papajohns.ru,important
 ||supportai.yandex/widget/v*/bundle.js^$script,important
-||id.rambler.ru/rambler-id-helper/auth_events.js^$script,third-party,redirect=noopjs,important
+||id.rambler.ru/rambler-id-helper/auth_events.js^$script,third-party,important
 /js/analytics/$script,domain=ria.ru|1prime.ru|inosmi.ru,redirect=noopjs,important
 /js/libs/ria.get.banners.js$script,domain=ria.ru|1prime.ru|inosmi.ru,redirect=noopjs,important
 /js/libs/notifications.js$script,domain=ria.ru|1prime.ru|inosmi.ru,redirect=noopjs
 /adv.gif^$image,important
-! */adv.*^$image,important
 ||ura.news/widgets/banner_loader/loader.php$xhr,domain=ura.news,important
 ||telegram.org/js/*widget*.js$script,domain=~telegram.org|~t.me,third-party
 ||telegram.me/js/*widget*.js$script,domain=~telegram.me,third-party
 ||vk.*/al_video.php$xhr,domain=~vk.com|~vk.ru|~vk.me|~vkvideo.ru
-! vk.*/dist/web/ads_light.$script,important
 ||s.ura.news/js/dist/ccc.bundle.js$script,domain=ura.news,redirect=noopjs,important
 ||s.ura.news/js/dist/aaa.bundle.js$script,domain=ura.news,redirect=noopjs,important
 ||iz.ru/profiles/portal/themes/purple/js/redesigntargets.js^$script,domain=iz.ru,redirect=noopjs,important
@@ -237,17 +205,15 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||iz.ru/profiles/portal/themes/purple/js/statistics/custom_criteo2.js$script,domain=iz.ru,redirect=noopjs,important
 ||static.gazeta.ru/nm2021/js/others_scripts_$script,redirect=noopjs,important
 ||sync.rambler.ru^$important
-! s*.stc.yc.kpcdn.net/share/i/beige/*.gif^$image,important
 ||s*.stc.yc.kpcdn.net/s*/*/adaptive/img/banner.gif$xhr,important
 ||sendsay.ru^$third-party,domain=~sendsay.ru|~mobi.sendsay.ru,important
 ||lentainform.com^$important
-/1x1.*^$image,xhr,redirect=1x1-transparent.gif,domain=~autocounter.lentainform.com|~lentainform.com|~bosch-home.ru|~bsh-group.ru|~comfy.ua|~oplmanager.com|~patagonia.com|~pgatour.com|~sport-express.ru|~zobiki.ru|~thg.ru,important
+/1x1.*^$image,xhr,domain=~autocounter.lentainform.com|~lentainform.com|~bosch-home.ru|~bsh-group.ru|~comfy.ua|~oplmanager.com|~patagonia.com|~pgatour.com|~sport-express.ru|~zobiki.ru|~thg.ru,important
 ||smotrim.ru/js/media-scope.js^$script,important,redirect=noopjs
 /mh_files/*/imho.js^$script,domain=vesti.ru,important
 ||vesti.ru/i/bg.png$image,xhr,domain=vesti.ru,important
 ||api-voyage.jetcrm.ru/public/form/subscribe-form.js^$script
-! life.ru/_next/static/chunks/2793.3fd7e7f2a78da9d92688.js^$script,domain=life.ru,important # 3.04.25: скрипта наверное нет уже.
-/p.*^$image,xhr,domain=~lyngsat.com|~cityadstrack.com|~p.onlineradiobox.com|~counter.yadro.ru|~typekit.net|~p.data.cctv.com|~p.epgx.net,redirect=1x1-transparent.gif,important
+/p.*^$image,xhr,domain=~lyngsat.com|~cityadstrack.com|~p.onlineradiobox.com|~counter.yadro.ru|~typekit.net|~p.data.cctv.com|~p.epgx.net,important
 ||static.1tv.ru/player/*/banner.gif$image,domain=1tv.ru,important,redirect=1x1-transparent.gif
 ||api.1tv.ru/v*/promo_places/alert_for_player^$xhr,domain=1tv.ru,redirect=empty,important
 ||ad-tech.ru^
@@ -258,7 +224,7 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||static*.ntv.ru/assets/*/ad-side-bar*.$css,script,domain=ntv.ru,important,redirect=noopcss
 ||static*.ntv.ru/assets/*/social-share*.$css,script,domain=ntv.ru,important,redirect=noopcss
 ||tvc.ru/api/promo/$xhr,domain=tvc.ru,important
-||otr-online.ru/cookie-accept^$xhr,domain=otr-online.ru,redirect=empty,important
+||otr-online.ru/cookie-accept^$xhr,domain=otr-online.ru,important
 ||otr-online.ru/public/scripts/5714.js^$script,domain=otr-online.ru,important
 ||static-api.mediavitrina.ru/v*/epg/*/ad-injections.json^$xhr,script,important,redirect=empty
 /mediascope/counter/$important,xhr,script
@@ -268,124 +234,107 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||friday.ru/svg/sprite.svg$xhr,domain=friday.ru,important
 ||nets-api.gpmdata.ru/api/v*/counters/counter/$xhr,important
 ||trex-receiver.gpmdata.ru/net/*/*/events^$xhr,important
-||static.tnt-online.ru/getintent_pixel.js^$script,domain=tnt-online.ru,important,redirect=noopjs
-! static.tnt-online.ru/accept_cookie.js^$script,domain=tnt-online.ru,important (новое правило, строка 138 и 139)
+||static.tnt-online.ru/getintent_pixel.js^$script,domain=tnt-online.ru,important
 ||tnt-online.ru/images/*/icons/sprite.svg$image,domain=tnt-online.ru,important
 ||rutube.ru/static/img/png/adsdkbanner.png^$xhr,important
-/pixel.*^$image,xhr,script,domain=~statad.ru|~tribalfusion.com|~pixel.sitescout.com|~viglink.com|~pixel.wp.com|~pixel.ipinfo.io|~tglink.io|~pixel.facebook.com|~redditstatic.com|~pixel.rubiconproject.com,redirect=1x1-transparent.gif,important
+/pixel.*^$image,xhr,script,domain=~statad.ru|~tribalfusion.com|~pixel.sitescout.com|~viglink.com|~pixel.wp.com|~pixel.ipinfo.io|~tglink.io|~pixel.facebook.com|~redditstatic.com|~pixel.rubiconproject.com,important
 ||api.*.ru/v*/distribution$xhr,domain=vc.ru|dtf.ru,important
 ||api.*.ru/v*/recommendations$xhr,domain=vc.ru|dtf.ru,important
-||booster.osnova.io/*/relevant/many$xhr,domain=vc.ru|dtf.ru,important
 ||apis.google.com/js/plusone.js^$script,important
 ! addtoany.com^
-! gazprom-neft.*/*.gif^$image,domain=gazprom-neft.ru|gazprom-neft.com,redirect=1x1-transparent.gif,important (04.03.26: Temp disabled)
+! gazprom-neft.*/*.gif^$image,domain=gazprom-neft.ru|gazprom-neft.com,important (04.03.26: Temp disabled)
 ||zoon.ru/images/border.gif^$image,domain=zoon.ru
 ||userapi.com/js/api/openapi.js$script,third-party,important
 ||analytics.vsem-edu-oblako.ru^$important
 ||dsp.groupminteraction.ru^$important
-||sa.hoodmaps.com^$important,domain=hoodmaps.com
-||fga.citilink.ru/collect^$xhr,domain=citilink.ru,redirect=empty,important
+||sa.hoodmaps.com^$important
+||fga.citilink.ru/collect^$xhr,domain=citilink.ru,important
 ||dns-shop.ru/banner/get-header-banner/^$xhr,domain=dns-shop.ru
 ||alfastrah.ru/js/detectPrivateMode.$script,domain=alfastrah.ru,important,redirect=noopjs
 ||vk.*/*video.php?act=track_player_events$xhr,important
 ||leto-leto.com/images/btn-sprite.png^$image,domain=leto-leto.com
-! rlrt.ru/1rogx.min.js^$script
-! bitrix24.sportmoda.ru/upload/crm/tag/call.tracker.js$script,domain=sportmoda.ru
-/upload/crm/tag/call.tracker.js$script,important
+/crm/tag/call.tracker.js$script,important
 /bitrix/services/main/ajax.php?action=yandex$xhr,important
 ||sokolov.ru/api/v*/content/area/auth-banner/^$xhr,domain=sokolov.ru
 ||cdn.diginetica.net^$third-party
-||r.revoplus.ru/javascripts/iframe/v*/revoiframe.js^$script,important
-! /*.gif^$image,domain=t2.ru|tele2.ru,redirect=1x1-transparent.gif,important (04.03.26: Temp disabled)
+||r.revoplus.ru/javascripts/iframe/$script,important
+! /*.gif^$image,domain=t2.ru|tele2.ru,important (04.03.26: Temp disabled)
 ||api.sunlight.net/v*/content/pages/banners/personal/^$xhr,domain=sunlight.net
 ||static*.megafon.ru/public/oldbrowser/is-old-browser.js$script,domain=megafon.ru,redirect=noopjs
-||beeline.ru/js-log.ashx^$xhr,domain=beeline.ru,important,redirect=empty
-||static.beeline.ru/upload/images/*qr*.svg^$image,domain=beeline.ru
-||static.beeline.ru/upload/images/*QR*.png^$image,domain=beeline.ru
+||beeline.ru/js-log.ashx^$xhr,domain=beeline.ru,important
 ||beeline.gestalt.email^$domain=beeline.ru,important
-||lenta.com/api-gateway/v*/banners/adhweb^$xhr,domain=lenta.com,redirect=empty,important
+||lenta.com/api-gateway/v*/banners/adhweb^$xhr,domain=lenta.com,important
 ||kaspersky-labs.com^$domain=lenta.com|magnit.ru
 ||otel-collector.lenta.tech^$domain=lenta.com,important
-||cdn*.helpdeskeddy.com//js/modules/chat_widget/hde.js^$script
-||sitecdn.api.lenta.com/assets-ng/footer/lenta-app-qr.svg^$image,domain=lenta.com
-||magnit.ru/_nuxt/my-magnit.*.svg^$image,domain=magnit.ru
-||magnit.ru/_nuxt/app-magnit.*.svg^$image,domain=magnit.ru
+||helpdeskeddy.com//js/modules/chat_widget/$script,third-party
 ||targetads.io^$important
 ||dostavista.ru/backend/$xhr,domain=dostavista.ru,important
 ||dostavista.ru/write-analytics^$xhr,domain=dostavista.ru,important
-! dostavista.ru/backend/browser-error-log^$xhr,domain=dostavista.ru (новое правило, строка 314)
-||express.dhl.ru/local/templates/dhl/components/bitrix/menu/*menu/images/left_menu_bg.gif^$xhr,domain=express.dhl.ru
 ||flocktory.com^$important
-! (новое правило, строка 771)
-/bitrix/js/yandex.metrika/script.js$script,xhr,important,redirect=metrika-yandex-watch
+/bitrix/js/yandex.metrika/script.js$script,xhr,important
 ||iguides.ru/local/components/iguides/notifications.subscribe/manifest.json^$other,domain=iguides.ru,important
-! cs*.pikabu.ru/apps/ub/*/*/sprite.svg^$xhr,domain=pikabu.ru (18.01.25: ломает сайт)
-! avito.ru/dstatic/build/client/fingerprint.$script,domain=avito.ru
 !
 ! Рекомендации в виде блока Популярное (популярных объявлений) внизу у подвала страницы результатов поискового запроса (сайт объявлений Авито (avito .ru)).
 ||avito.ru/js/recommendations^$xhr,domain=avito.ru
 !
-/fileadmin/Notebooks/*/*_pixel.gif^$image,domain=notebookcheck-ru.com|notebookcheck-*.com|notebookcheck.com,redirect=1x1-transparent.gif
+/fileadmin/Notebooks/*/*_pixel.gif^$image,domain=notebookcheck-ru.com|notebookcheck-*.com|notebookcheck.com
 ||my.zadarma.com/callmewidget/v*/loader.js^$script,important
-*/rest/analytics/$ping,domain=ntvplus.ru|ntvplus.tv,important,redirect=empty
+*/rest/analytics/$ping,domain=ntvplus.ru|ntvplus.tv,important
 ||browserleaks.com/res/screenshot.mp3^$media,domain=browserleaks.com
-||api.fix-price.com/buyer/v*/cookie-config^$xhr,domain=fix-price.com,redirect=empty,important
-||rm.fix-price.com/intake/v*/rum/events^$xhr,domain=fix-price.com,redirect=empty,important
+||api.fix-price.com/buyer/v*/cookie-config^$xhr,domain=fix-price.com,important
+||rm.fix-price.com^
 ||img.fix-price.com/_marketplace/animated_banner/436c0465d482f161d85a9e698bdb3cfb32189e8d.svg^$xhr,domain=fix-price.com
-||pta.ramfy.ru/push/$script,domain=chefmarket.ru,redirect=noopjs
 ||cm*api.chefmarket.ru/api/v*/settings/dishes-statistic^$xhr,domain=chefmarket.ru,important
 ||cs*.pikabu.ru/v*/event/$xhr,ping,domain=pikabu.ru,important
 ||tlintegration.ru^$~css
-||pa-na-ma.ru/site/templates/assets/js/components/notify.js^$script,domain=pa-na-ma.ru
-||pa-na-ma.ru/site/templates/assets/js/core/scrollspy.js^$script,domain=pa-na-ma.ru,redirect=noopjs
-/GoogleAnalytics/content/scripts/tracking.js$script,redirect=google-analytics,important
+/assets/js/components/notify.js^$script
+/assets/js/core/scrollspy.js^$script,redirect=noopjs
+/GoogleAnalytics/content/scripts/tracking.js$script,important
 ||cdn.antisov.ru/advisor.js^$script,important
 ||goodmod.ru/scripts/*/api.js^$script,important
 /conversion/ajax_counter.php^$xhr,domain=~kino.tricolor.ru|~tricolor.ru|~arsplus.ru|~moba.ru|~dobrotsen.ru|~trives-shop.ru
-||ekip-sport.ru/assets/template/js/cooki.js^$script,domain=ekip-sport.ru,important
+/assets/template/js/cooki.js^$script
 ||assets-cdn.mvideo.ru/*/sprites/sprite.css.svg^$image,domain=mvideo.ru
 ||mvideo.ru/bff/recommendations/$xhr,domain=mvideo.ru
 ||mvideo.ru/bff/settings/promo-blocks$xhr,domain=mvideo.ru
-! holodilnik.ru/ajax/getRecommendsMB.php*^$xhr,domain=holodilnik.ru (новое правило, строка 358)
 /mindbox*.js^$script,important,domain=~mindbox.ru
 ||holodilnik.ru/js/credit*.$script,domain=holodilnik.ru
 ||dashboard.fstrk.io/widget*/$script
 ||code.*.ru^$domain=~reffection.ru|~rkjs.net|~2ypkht.ru
-||idealturnik.ru/waitsetcookie/^$xhr,domain=idealturnik.ru,redirect=empty,important
+||idealturnik.ru/waitsetcookie/^$xhr,domain=idealturnik.ru,important
 ||ur1s.ru^$third-party
 ||idealturnik.ru/ordercall-config/^$xhr,domain=idealturnik.ru,important
 ||andata.ru^$third-party
 /ajax/getRecom*.php$xhr,important
-||my.pochtabank.ru/sdk/v*/pos-credit.js^$script,third-party
+||pochtabank.ru/sdk/v*/pos-credit.js^$script,third-party
 ||dadata.ru^$third-party
 ||bestway-russia.ru/catalog/view/javascript/mtkv.js^$script,domain=bestway-russia.ru,redirect=noopjs
-||bestway-russia.ru/catalog/view/javascript/tag.js^$script,important,domain=bestway-russia.ru,redirect=noopjs
-||bestway-russia.ru/catalog/view/javascript/mango.js^$script,important,domain=bestway-russia.ru,redirect=noopjs
+||bestway-russia.ru/catalog/view/javascript/tag.js^$script,important,domain=bestway-russia.ru
+||bestway-russia.ru/catalog/view/javascript/mango.js^$script,important,domain=bestway-russia.ru
 ||bestway-russia.ru/catalog/view/javascript/suggestions/*suggestions*.*^$script,css,domain=bestway-russia.ru
 ||*bugfender*^$important
 ||api.intex.ru/*/api/*/storefront/domains/^$xhr,redirect=nooptext,domain=intex.ru
 /bitrix/tools/composite_data.php$xhr,domain=~invitro.ru
 ||wasabisys.com^
 ||aplaut.io^$third-party
-.ru/metrika/tag.js^$script,domain=appleinsider.ru|androidinsider.ru|hi-news.ru,redirect=metrika-yandex-tag
-.ru/gtag/js$script,domain=appleinsider.ru|androidinsider.ru|hi-news.ru,redirect=googletagservices-gpt
-! */gtag/js$script
+/metrika/tag.js^$script,domain=appleinsider.ru|androidinsider.ru|hi-news.ru
+/gtag/js$script,domain=appleinsider.ru|androidinsider.ru|hi-news.ru
 /js/lazyLoadYandexAndTelegram.js$script,domain=appleinsider.ru|androidinsider.ru|hi-news.ru,important
-||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/YandexRecommendations*.$script,important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru,redirect=noopjs
-||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/Smi24*.$script,important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru,redirect=noopjs
-||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/Smi2*.$script,important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru,redirect=noopjs
-.ru/lid/articles/*.gif^$important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru,important,redirect=1x1-transparent.gif
+||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/YandexRecommendations*.$script,important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru|172.ru,redirect=noopjs
+||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/Smi24*.$script,important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru|172.ru,redirect=noopjs
+||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/Smi2*.$script,important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru|172.ru,redirect=noopjs
+/lid/articles/*.gif^$important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru|172.ru,important,redirect=1x1-transparent.gif
 ||asiaplustj.info/sites/all/themes/asiaplus/*/subscribe.*^$css,script,domain=asiaplustj.info
 ||asiaplustj.info/sites/all/themes/asiaplus/*/subscribe-box.*^$css,script,domain=asiaplustj.info
 ||logs.tourister.ru^$important
 ||tpembar.com^$important
-/graphql*$xhr,other,domain=~kinopoisk.ru|~gitlab.com|~x.com|~twitter.com|~nexusmods.com|~ya.ru|~yandex.ru|~yandex.by|~yandex.com|~yandex.kz|~yandex.lv|~yandex.uz|~yandex.*|~yandex.net|~certina.com|~reddit.com|~redd.it|~78.ru|~instagram.com|~api.weather.yandex.ru|~youla.ru|~smotrim.ru|~supergraph.metro-cc.ru|~metro-cc.ru|~onedrive.live.com|~live.com|~github.com|~whatsapp.com|~kod.ru|~durovscode.com|~sierra.chat|~intrepidtravel.com|~ura.news|~gov.ru|~zvuk.com|~booking.com|~yarcheplus.ru|~facebook.*|~facebookwkhpilnemxj7asaniu7vnjjbiltxjqhye3mhbshg7kx5tfyd.onion|~messenger.com|~threads.net|~tiktok.com|~soundcloud.com|~myshopify.com|~*.myshopify.com|~discogs.com
+! - /graphql*$xhr,other,domain=~kinopoisk.ru|~gitlab.com|~x.com|~twitter.com|~nexusmods.com|~ya.ru|~yandex.ru|~yandex.by|~yandex.com|~yandex.kz|~yandex.lv|~yandex.uz|~yandex.*|~yandex.net|~certina.com|~reddit.com|~redd.it|~78.ru|~instagram.com|~api.weather.yandex.ru|~youla.ru|~smotrim.ru|~supergraph.metro-cc.ru|~metro-cc.ru|~onedrive.live.com|~live.com|~github.com|~whatsapp.com|~kod.ru|~durovscode.com|~sierra.chat|~intrepidtravel.com|~ura.news|~gov.ru|~zvuk.com|~booking.com|~yarcheplus.ru|~facebook.*|~facebookwkhpilnemxj7asaniu7vnjjbiltxjqhye3mhbshg7kx5tfyd.onion|~messenger.com|~threads.net|~tiktok.com|~soundcloud.com|~myshopify.com|~*.myshopify.com|~discogs.com
 ||getrcmx.com^$important
-||xcom-shop.ru/local/templates/shop2022/js/local/notify.$script,domain=xcom-shop.ru,important,redirect=noopjs
-||digital.xcom.ru/api/x-js/*/info^$xhr,domain=xcom-shop.ru
+/templates/shop2022/js/local/notify.$script,important,redirect=noopjs
+/api/x-js/*/info^$xhr
 ||flamp.ru/static/lib/apitracker.js^$script,domain=flamp.ru,redirect=noopjs,important
 ||vsluh.ru/upload/iblock/*.gif^$image,domain=vsluh.ru
-||script.wikia.nocookie.net/fandom-ae-assets/tracking-opt*/*/tracking-opt-$script,domain=fandom.com|*.fandom.com,redirect=noopjs
+/fandom-ae-assets/tracking-opt*/*/tracking-opt-$script,domain=fandom.com|*.fandom.com,redirect=noopjs
 ||playercdn.cdnvideo.ru/aloha/clappr/clappr-stats$script,important
 ||feeds.kommersant.ru/komcounter/readcounter$image,domain=kommersant.ru,important
 /dot.*^$image,xhr,script,important,domain=~osp.ru
@@ -393,29 +342,23 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||newprospect.ru/assets/filesmanager/upload/iblock/*/*.gif^$image,domain=newprospect.ru
 ||newprospect.ru/assets/templates/default/img/*.gif^$image,domain=newprospect.ru
 ||lmcdn.ru/static/permanent/libs/ad-blocker.js^$script,domain=lamoda.ru,important,redirect=noopjs
-! *.lmcdn.ru/static/*/assets/*cookie*.css^$css,domain=lamoda.ru (новое правило, строка 418)
-||hdeapi.lamoda.ru/js/modules/chat_widget/hde.js^$script,domain=lamoda.ru
+||hdeapi.lamoda.ru/js/modules/chat_widget/$script,domain=lamoda.ru
 ||sravni.ru/v*/advertising/banners/$xhr,domain=sravni.ru,important
-! ||graphql.kazanexpress.ru^ (новое правило, строка 381)
 ||api.kazanexpress.ru/api/analytics/$xhr,domain=mm.ru|kazanexpress.ru,important
-||partners.*.ru/api/tracker/$script,ping,domain=lemanapro.ru|leroymerlin.ru,important
-.ru/5sgdmfD2wXGnNsQMcywx*^$domain=lemanapro.ru|leroymerlin.ru,important
+/api/tracker/$script,ping,domain=lemanapro.ru,important
+/5sgdmfD2wXGnNsQMcywx*^$domain=lemanapro.ru,important
 ||interfax.ru/footer__form_subscribe.html^$domain=interfax.ru,important
 ||rbp1.ru^$important
-||doktor-khairov.ru/info/wp-content/plugins/wp-polls/images/default/pollbg.gif^$xhr,domain=doktor-khairov.ru
-! /protocol/openid-connect/3p-cookies/*.html^$subdocument,document,other,domain=~tyuiu.ru
 ||cdn*.vedomosti.ru/*/assets/subscrib_email-*.png^$image,domain=vedomosti.ru
-||forbes.*/api/*/special-adblock^$xhr,domain=forbes.*,redirect=empty,important
+||forbes.*/api/*/special-adblock^$xhr,domain=forbes.*,important
 ||pravo.rg.ru/api/pravo-promo/^$xhr,domain=rg.ru
 ||cdnfiles.rg.ru/_next/static/chunks/23844.e580c58d2fd6dcc4.js^$script,domain=rg.ru,redirect=noopjs,important
 ||cdnfiles.rg.ru/_next/static/chunks/61162.a1c80b2ba3db454a.js^$script,domain=rg.ru,redirect=noopjs,important
-! cdnfiles.rg.ru/_next/static/chunks/ .js^$script,domain=rg.ru,important
 ||s91588.cdn.ngenix.net/branding/*/temp/*.jpg^$image,domain=sravni.ru
-||cdn.jsdelivr.net/jquery.suggestions/*/js/jquery.suggestions$script
-||medportal.ru/cookie_notice^$xhr,domain=medportal.ru,redirect=empty,important
-||fedpress.ru/themes/fp/js/share.js^$script,domain=fedpress.ru,redirect=noopjs,important
+||medportal.ru/cookie_notice^$xhr,domain=medportal.ru,important
+||fedpress.ru/themes/fp/js/share.js^$script,domain=fedpress.ru,important
 ||static.mel.fm/graph.js$script,domain=mel.fm,important
-! ||*cookie*.css^$css,important,domain=~deepl.com|~wikia.nocookie.net|~fandom.com|~githubassets.com|~ya.ru|~yandex.ru|~yandex.net|~yandex.com|~youtube-nocookie.com|~2gis.ru|~2gis.*|~comnews.ru|~tyuiu.ru|~laratranslate.com,redirect=noopcss
+! *cookie*.css^$css,important,domain=~deepl.com|~wikia.nocookie.net|~fandom.com|~githubassets.com|~ya.ru|~yandex.ru|~yandex.net|~yandex.com|~youtube-nocookie.com|~2gis.ru|~2gis.*|~comnews.ru|~tyuiu.ru|~laratranslate.com,redirect=noopcss
 ||*cookie*.css^$css,important,domain=~cookielaw.org|~fandom.com|~*.fandom.com|~securelist.ru|~flightradar24.com|~wikia.nocookie.net|~mnokol.tyuiu.ru|~2gis.ru|~2gis.*|~l-stat.livejournal.net,redirect=noopcss
 ||b17.ru/img/0.gif^$image,domain=b17.ru,redirect=1x1-transparent.gif,important
 ||ufamama.ru/UserStatistics/$xhr,important,domain=ufamama.ru
@@ -428,12 +371,11 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||bservr.com^$important
 ||modrinth.com/inmobi.js^$script,domain=modrinth.com,important,redirect=noopjs
 ||modrinth.com/_nuxt/AdPlaceholder.$css,domain=modrinth.com,redirect=noopcss
-||api.modrinth.com/analytics/$xhr,domain=modrinth.com,important,redirect=empty
+||api.modrinth.com/analytics/$xhr,domain=modrinth.com,important
 ||img.ru-minecraft.ru/logokl2.png^$image,domain=ru-minecraft.ru
 /wp-content/plugins/thirstyaffiliates-pro/js/app/tap-gct.js$script
-! /js/share*.js^$script,domain=~teraboxcdn.com|~terabox.com|~terabox.*|~living.ai,important (19.08.25: спорное правило)
 ||cubixworld.net/api/freepromo^$xhr,domain=cubixworld.net,redirect=nooptext
-||cubixworld.net/scripts/ga.js^$script,domain=cubixworld.net,important,redirect=google-analytics-ga
+||cubixworld.net/scripts/ga.js^$script,domain=cubixworld.net,important
 ||vk.*/widget_comments.php$important,xhr,domain=~vk.com|~vk.ru|~vk.me|~vkvideo.ru,third-party
 /js/mrl-web-api.js^$script,domain=minecraftrating.ru|misterlauncher.org
 ||tmonitoring.com/uploads/banners/*/*.*^$image,domain=tmonitoring.com
@@ -441,14 +383,13 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 /download_klauncher*.png^$image
 ||modsmc.ru/_nuxt/2415b65.js^$script,domain=modsmc.ru,important
 ||modsmc.ru/assets/icons/cookies.png^$image,domain=modsmc.ru
-! *Cookie*.css^$css,important,domain=~deepl.com|~wikia.nocookie.net|~fandom.com
 ||2ruoe1cm.ru^$important
 ||zcode*.com^$important
 ||minecraftgame.ru/wp-content/uploads/2019/10/fl-adbanner-horizontal.png^$image,domain=minecraftgame.ru
-/wp-content/plugins/social-by-webnavoz/js/socials_webnavoz.js$script
-||api.mcpedl.com/api/stat/$xhr,domain=mcpedl.com,important,redirect=empty
+/wp-content/plugins/social-by-webnavoz/
+||api.mcpedl.com/api/stat/$xhr,domain=mcpedl.com,important
 ||q.stripe.com^$important
-||hotmc.ru/copy/flag/transparent.gif^$image,domain=hotmc.ru,redirect=1x1-transparent.gif,important
+||hotmc.ru/copy/flag/transparent.gif^$image,domain=hotmc.ru,important
 ||hotmc.ru/img/images/transparent-banner.png^$image,domain=hotmc.ru
 ||files.hotmc.ru/upload/*.mp4$media,redirect=noopmp4-1s,domain=hotmc.ru
 ||api.flauncher.biz/banners/*$media,image,domain=monitoringminecraft.net
@@ -489,7 +430,7 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||cdn.jsdelivr.net/npm/cookify*/$script,important
 ||cdn.axeum.ru/assets/*/js/advertising$script,domain=axeum.ru,important
 ||cdn.axeum.ru/assets/*/js/yandex$script,domain=axeum.ru,redirect=noopjs,important
-||cdn.axeum.ru/assets/*/plugins/mc_yandex_$script,domain=axeum.ru,redirect=metrika-yandex-tag,important
+||cdn.axeum.ru/assets/*/plugins/mc_yandex_$script,domain=axeum.ru,important
 ||linkunshorten.com/js/11.js^$script,domain=linkunshorten.com
 ||linkunshorten.com/js/559.js^$script,domain=linkunshorten.com
 ||linkunshorten.com/img/promo/*.png^$image,domain=linkunshorten.com
@@ -500,7 +441,7 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 /_vercel/*/script.js^$script,important
 ||event.playground.ru*/.well-known/mercure$xhr,domain=playground.ru,important
 ||alfabank.by/api/cookies/getCookieByLocalstorage.php^$xhr,domain=alfabank.by,important
-||st.babysfera.ru/*/static/assets/Components/*/Shared/ShareButton/ShareButton.js^$script,domain=baby.ru
+/static/assets/Components/*/Shared/ShareButton/$script
 ||hoff.ru/vue/analytics/$ping,domain=hoff.ru,important
 !/tilda-stat-*.*.js^$script,important
 ||lib.usedesk.ru/secure.usedesk.ru/widget_159338_39300.js^$script,domain=bxb.delivery
@@ -516,8 +457,8 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||rtvi.com/wp-content/themes/rtvi/images/pixel_1pixel.png^$xhr,domain=rtvi.com,important
 ||counter.rambler.ru^$important
 ||osnmedia.ru/wp-content/uploads/*/*/*-promo.png^$image,domain=osnmedia.ru,important
-.ru/wp-content/themes/*/img/tg*.jpg^$image,domain=androidinsider.ru|appleinsider.ru|hi-news.ru
-.ru/wp-content/themes/*/img/telegram*.svg^$image,domain=androidinsider.ru|appleinsider.ru|hi-news.ru
+/wp-content/themes/*/img/tg*.jpg^$image,domain=androidinsider.ru|appleinsider.ru|hi-news.ru
+/wp-content/themes/*/img/telegram*.svg^$image,domain=androidinsider.ru|appleinsider.ru|hi-news.ru
 ||vp.rambler.ru/player/sdk.js^$script,important
 ||developers.rambler.ru/likes/v*/widget.js^$script,third-party,domain=~rambler.ru,important
 ||rambler.ru/location/$xhr
@@ -547,9 +488,9 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||pdalife.to/default/images/design/Blitz_D.jpg^$xhr,domain=pdalife.to,important
 ||pdalife.to/default/images/sprite.png^$xhr,domain=pdalife.to
 ||pdalife.to/default/images/icons/sprite.svg$xhr,domain=pdalife.to
-||api*.ldplayer.net/ows/*/ldsite/event^$xhr,domain=ldplayer.net,redirect=empty,important
-||api*.ldplayer.net/ows/*/ip/checkIpArea^$xhr,domain=ldplayer.net,important
-||res.ldrescdn.com/assets/js/ad-msg.js^$script,domain=ldplayer.net,redirect=noopjs,important
+/ows/*/ldsite/event^$xhr,domain=ldplayer.net,important
+/ows/*/ip/checkIpArea^$xhr,domain=ldplayer.net,important
+/assets/js/ad-msg.js^$script,domain=ldplayer.net,important
 ||uptodown.com/img/vpn-mockup.webp^$image,domain=uptodown.com,important
 ||uptodown.com/img/svgs/icon-vpn-secondary.svg^$image,domain=uptodown.com,important
 ||pdalife.to/updateView/^$xhr,domain=pdalife.to
@@ -562,40 +503,38 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||iz.ru/profiles/portal/themes/purple/js/partners-block.js^$script,domain=iz.ru,redirect=noopjs,important
 ||siteapi.vtb.ru/api/geoip/ip-data^$xhr,domain=vtb.ru
 ||alfabank.servicecdn.ru/assr/AnalyticsEventSender$script,domain=alfabank.ru,redirect=noopjs,important
-||alfabank.ru/conductor/metrics^$xhr,domain=alfabank.ru,important,redirect=empty
+||alfabank.ru/conductor/metrics^$xhr,domain=alfabank.ru,important
 ||browser.sentry-cdn.com^$important
-||akbars.ru/api/browser-log^$xhr,domain=akbars.ru,important,redirect=empty
+||akbars.ru/api/browser-log^$xhr,domain=akbars.ru,important
 ||gazprombank.ru/upload/mtm/$script,domain=gazprombank.ru,important,redirect=matomo
-! gazprombank.ru/upload/mtm/tag.js$script,domain=gazprombank.ru,important
+/upload/mtm/$script,redirect=matomo
 ||otpbank.ru/bitrix/templates/redesign/js/counter/$script,domain=otpbank.ru,important
 ||rts-*.carrotquest.app/websocket/app_online_changed*/chat_bot_conversation_finished$websocket,domain=tochka.com
 ||api.carrotquest.app/v*/jsconnect^$domain=tochka.com
 ||tochka.com/storage/app/media/carrotquest/carrotquest.js^$script,domain=tochka.com
-||y-cdn.uralsib.ru/front/static/vendor/tag*.$script,domain=uralsib.ru,important,redirect=noopjs
-||invite-agent.uralsib.ru/confirm/*/click$xhr,domain=uralsib.ru,important,redirect=empty
+||uralsib.ru/front/static/vendor/tag*.$script,domain=uralsib.ru,important
+||invite-agent.uralsib.ru/confirm/*/click$xhr,domain=uralsib.ru,important
 ||mtsbank.ru/upload/static/offer-popup/offer-poup-dengi.webp^$image,domain=mtsbank.ru
 ||mtsbank.ru/upload/static/img/personalOffer/*.webp^$image,domain=mtsbank.ru
 ||mtsbank.ru/upload/static/main-page/telegram-image-*.webp^$image,domain=mtsbank.ru
-||api-app.sovcombank.ru/cdn/gistfile.$script,domain=sovcombank.ru
-||ecdn.sovcombank.ru/js/em.js^$script,domain=sovcombank.ru,important,redirect=noopjs
-||api-app.sovcombank.ru/em^$xhr,domain=sovcombank.ru,important,redirect=empty
+||sovcombank.ru/cdn/gistfile.$script,domain=sovcombank.ru
+||sovcombank.ru/js/em.js^$script,domain=sovcombank.ru,important
+||sovcombank.ru/em^$xhr,domain=sovcombank.ru,important
 ||helpdesk.unistream.ru/js/modules/chat_widget/media/exquisite.*.ogg^$media,redirect=noopmp3-0.1s,domain=unistream.ru
 ||s*.stc.yc.kpcdn.net/s*/version-*/adaptive/share.js^$script,domain=kp.ru|kp.*|md.kp.media,redirect=noopjs,important
 ||s*.stc.yc.kpcdn.net/s*/version-*/adaptive/zen-subscribe.js^$script,domain=kp.ru|kp.*,important,redirect=noopjs
 ||assets.habr.com/habr-web/img/*.webp^$image,domain=habr.com
-! habr.com/kek/v*/reactions/counters$xhr,domain=habr.com (01.25: ломает счётчики на сайте)
-! */api/fl$xhr,other
 ||eaglercraft.com/js/fb.js^$script,domain=eaglercraft.com,important
 ||s.basicconfig.com/channel/20$script,domain=gid-minecraft.ru,important
 ||ixbt.com/site*/resources/javascript/kocmoc.js^$script,domain=ixbt.com,important,redirect=noopjs
-||desport.ru/api/get-ip-adress/get-ip-adress^$xhr,domain=desport.ru
+||desport.ru/api/get-ip-adress/$xhr,domain=desport.ru
 ||simbad.pro^$important
 ||desport.ru/js/webim.js^$script,domain=desport.ru,important
 ||nexusmods.com/js/container_$script,domain=nexusmods.com,important,redirect=noopjs
 ||nexusmods.com/Contents/Scripts/crazyad.js$script,domain=nexusmods.com,important,redirect=noopjs
-||superapteka.ru/api/metric/$xhr,domain=superapteka.ru,important,redirect=empty
+||superapteka.ru/api/metric/$xhr,domain=superapteka.ru,important
 ||outsidethebox.ms/blog/wp-content/uploads/blog-images/tg-logo-48.png^$image,domain=outsidethebox.ms
-||app.mywot.com/api/analytics/event^$xhr,domain=mywot.com,redirect=empty,important
+||app.mywot.com/api/analytics/$xhr,domain=mywot.com,important
 /revo/config/config.php^$xhr,important
 ||bankinform.ru/img/dummy1.png^$image,domain=bankinform.ru
 ||firefox-api-proxy.cdn.mozilla.net/*/*/recommendations
@@ -607,21 +546,18 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||eventstream.dodopizza.com^$important
 ||krasotaimedicina.ru/bitrix/templates/adaptive_main/images/ulli.gif^$image,xhr,domain=krasotaimedicina.ru
 -push-notifications/$xhr,important
-||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/ViqeoFlyrollAdv*.$script,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru,important
-!
+||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/ViqeoFlyrollAdv*.$script,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru|172.ru,redirect=noopjs,important
 ||trial-sport.ru/images_g/2019/7/22/5417489_s.jpg^$image,domain=trial-sport.ru
 ||static.line-scdn.net/liff/*/sdk.js^$script,xhr,important
 ||spravportal.ru/Images/Creatives/fl_getgift.png^$image,domain=spravportal.ru
 ||spravportal.ru/Images/Creatives/WCBot_RC.jpg^$image,domain=spravportal.ru
 ||8sot.su/js/other/advisvisble.js^$script,domain=8sot.su,important
-||core-colibri-api.samokat.ru/api/clickstream^$xhr,domain=samokat.ru,redirect=empty,important
-||core-colibri-api.samokat.ru/api/events/$xhr,domain=samokat.ru,redirect=empty,important
-||samokat.ru/api/metrics^$xhr,ping,domain=samokat.ru,redirect=empty,important
+||core-colibri-api.samokat.ru/api/clickstream^$xhr,domain=samokat.ru,important
+||core-colibri-api.samokat.ru/api/events/$xhr,domain=samokat.ru,important
+||samokat.ru/api/metrics^$xhr,ping,domain=samokat.ru,important
 ||sfr7ag.ru^
 /weborama.html^$important
 ||api-web.samokat.ru/showcase/recommendations/whatToTryProducts$xhr,domain=samokat.ru
-! /_vercel/speed-insights/script.js^$script,important (новое правило, строка 502)
-! zen.yandex.ru/widget-loader^$script,domain=3dnews.ru,important
 ||zen.yandex.ru/widget-loader^$script,important
 ||kupigolos.ru/img/info/710%D1%85294.webp^$image,domain=kupigolos.ru
 ||kupigolos.ru/img/info/180x1270.webp^$image,domain=kupigolos.ru
@@ -638,7 +574,6 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||savefrom.net/img/favicons/thumb/*.png^$xhr,domain=savefrom.net
 ||savefrom.net/img/ummy_icon_*.png^$image,domain=savefrom.net
 ||savefrom.net/build/js/chunk*rsya*-main-js.js$script,domain=savefrom.net,important,redirect=noopjs
-! savefrom.net/build/js/chunk~rsyaRuBanners-js-main-js.js$script,domain=savefrom.net (новое правило, строка 641)
 ||savefrom.net/msec^$xhr,domain=savefrom.net,important,redirect=nooptext
 /build/2f216d687fe39ac06f55.png^$image,domain=9xbuddy.com|offmp3.net
 ||kanobu.ru/api/v*/ainfo/toplink-and-informer^$xhr,domain=kanobu.ru,important
@@ -656,21 +591,16 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||esports.ru/wp-content/uploads/2024/0*/*kh*.gif^$image,domain=esports.ru
 ||esports.ru/wp-content/uploads/2025/10/frame-*.jpg^$image,domain=esports.ru
 ! -
-! matomo-el5.x5.ru^$important (новое правило, строка 688)
 ||frontlogger.dodois.io^$important
 $cookie=adtech_uid,important
 $cookie=top100_id,important
 $cookie=dco.id
-! cookie=PHPSESSID,domain=~woobl.ru|~peers.tv|~monoreel.ru|~trives-shop.ru|~epicdrama.eu|~pikabu.ru|~taptv.ru|~yes-ru.co.il|~yes.co.il|~nedohackers.site|~gotovim-doma.ru|~2ip.ru|~2ip.io|~1000.menu|~progdvb.com|~panasonic.com|~*.panasonic.com|~skymedia.mn|~11klasov.net,important
 $cookie=KIykI
 $cookie=L
 $cookie=bltsr
-! $cookie=bh,third-party,domain=~api.browser.yandex.*|~yandex.ru|~yandex.by|~yandex.kz|~ya.ru|~yandex.com|~yandex.net|~yandex.lv|~yandex.uz
 $cookie=coockoos
-! $cookie=my,third-party,domain=~api.browser.yandex.*|~yandex.ru|~yandex.by|~yandex.kz|~ya.ru|~yandex.com|~yandex.lv|~yandex.uz|~yandex.net
 $cookie=/__ddg*/,important
 ||sibdroid.ru/upload/is/settings/c52/k8m6dcpmm5aqnx6nu8hn2t16va4e404l/TG%20desktop%20(2).png^$image,domain=sibdroid.ru
-! /wp-admin/admin-ajax.php?*views*$xhr (новое правило, строка 785)
 ||api.zadarma.com/calltracker$xhr,important
 ||effect.habr.com^$important
 ||habr.com/kek/v*/articles/*/pageview$xhr,domain=habr.com,redirect=noopjson
@@ -679,23 +609,20 @@ $cookie=/__ddg*/,important
 ||pikabu.ru/post_img/2025/01/14/8/17368606351450798.png^$image,domain=pikabu.ru
 ||d.pikabu.ru/counters/$xhr,domain=pikabu.ru
 ||matchtv.ru/api/v*/banners?$xhr,domain=matchtv.ru,important
-!
 ||calc.ru/include/ads.php$xhr,domain=calc.ru,important
 ||calc.ru/js/informer.js$script,domain=calc.ru,important
-||calc.ru/include/adsbygoogle.php$xhr,domain=calc.ru,redirect=googlesyndication-adsbygoogle,important
+||calc.ru/include/adsbygoogle.php$xhr,domain=calc.ru,important
 ||cdn.calc.ru/js/index2015.js^$script,domain=calc.ru,important
-||yoomoney.ru/offerwall/ajax/statistics/$xhr,domain=yoomoney.ru,important,redirect=empty
+||yoomoney.ru/offerwall/ajax/statistics/$xhr,domain=yoomoney.ru,important
 ||vprok.ru/_nextPublic/scripts/fingerprint/*/sdk-web*.$script,domain=vprok.ru,important,redirect=noopjs
 ||proto-eum.vprok.ru/eum/rum$ping,domain=vprok.ru,important
 ||matomo*.*^$important
 /images/site_180x81_1.gif^$image,domain=2x2tv.ru|online.2x2tv.ru
-! api.vigo.one/uxzoom/*/notify$xhr (779)
 ||tolstoycomments.com^$domain=2x2tv.ru
-||s.rbk.ru/*/*/scripts/build/_metrika-config.js^$script,domain=rbc.ru|rbclifemedia.ru,redirect=metrika-yandex-watch,important
-.ru/info-service/api/v*/ev/$xhr,ping,domain=rbc.ru|sportrbc.ru,important
-||rbc.ru/track/*/*/$xhr,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru,important
-!
-||rbc.ru/rbcmetr/stat/$xhr,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru,important,redirect=empty
+/*/*/scripts/build/_metrika-config.js^$script,domain=rbc.ru|rbclifemedia.ru,important
+/info-service/api/v*/ev/$xhr,ping,domain=rbc.ru|sportrbc.ru,important
+/track/*/*/$xhr,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru,important
+/rbcmetr/stat/$xhr,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru,important
 ||telegram.org/css/*widget*.css$css,third-party,domain=~telegram.org|~t.me,third-party
 ||telegram.me/css/*widget*.css$css,third-party,domain=~telegram.me,third-party
 ||iguides.ru/bitrix/templates/iguides-2015/js/tg-widget.js$xhr,domain=iguides.ru
@@ -704,9 +631,8 @@ $cookie=/__ddg*/,important
 ||alfabank.ru^$cookie=/last_tags_of_interest|lastVisitDate/
 ||vtb.ru^$cookie=rxvt
 $cookie=/dsp_click_id|mediaInfo|pageLanding/,domain=tbank.ru|tinkoff.ru|t-j.ru,important
-||static.shopotam.ru/ad_dir/advert.js$script,domain=shopotam.ru,important,redirect=noopjs
+||static.shopotam.ru/ad_dir/$script,domain=shopotam.ru,important,redirect=noopjs
 ||shopotam.ru^$cookie=/view_counter|z_ref_url|z_ref_target|z_ref_date|last_date/,important
-! cookie=qrator_msid2,important (07.02.26: Защита от ДДос, из-за блокировки не заходит на сайты, где установлена защита от CURATOR)
 ||mi.com^$cookie=/_ot_last_time|_ot_referrer_path/,important
 ||mi.com^$cookie=/_ot_utm_*/,important
 ||adv-cdn.tnt-online.ru^
@@ -720,13 +646,12 @@ $cookie=dashly_device_guide,domain=shopogolic.net|shopogolic.club,important
 ||knife.media/analytics/shares/$xhr,domain=knife.media,important
 ||cdn-ru.bitrix24.ru/*/crm/site_button/loader_*.$script,domain=tvoe.live
 ||playground.ru^$cookie=ad_block
-||playground.ru/api/error_front.send^$xhr,domain=playground.ru,important,redirect=empty
+||playground.ru/api/error_front.send^$xhr,domain=playground.ru,important
 ||playground.ru/service/callback/google/iframe^$domain=playground.ru,redirect=noopframe,important
-! playground.ru/build/28.5d043caa.js^$script,domain=playground.ru,important
 ||ichip.ru/img/v_sharing.png^$image,domain=ichip.ru
 ||portal.noc.gov.ru^$cookie=/s3cdn_sess/
 ||vstat.rtr-vesti.ru^$important
-$cookie=/is-ads-disabled|adblock-state|fingerprint|osnova-aid|stickydude/,domain=dtf.ru|vc.ru,important
+$cookie=/is-ads-disabled|adblock-state|fingerprint|osnova-aid/,domain=dtf.ru|vc.ru,important
 ||otzyvru.com^$cookie=maps_routes_travel_mode
 ||api.*.ru/v*/content/read^$domain=dtf.ru|vc.ru
 support/widget_*.html^$domain=kontur.ru
@@ -736,17 +661,15 @@ support/widget_*.html^$domain=kontur.ru
 ||habr.com/kek/v*/actual_events^$xhr,domain=habr.com,important,redirect=noopjson
 ||gymebyl.com^$important
 $cookie=/pc|sc|tc|uid/,domain=ligaudio.ru|lightaudio.ru,important
-/fe-opera-static/node-static-v*/fe-webv*-main/assets/libs/facebook*.$script,domain=terabox.*|terabox.com|1024tera.com,redirect=noopjs,important
+/assets/libs/facebook*.$script,domain=terabox.*|terabox.com|1024tera.com,redirect=noopjs,important
 ||sofire.terabox.com^$important
 ||dropbox.com^$cookie=/dbx_js_analytics_id|t/,important
 ||dropbox.com/*/pap_event_logging$ping,xhr,domain=dropbox.com,important
-||static.richfamily.ru/media/home/23/*.webm^$media,domain=richfamily.ru,redirect=noopmp4-1s
 /boom/api/*/metrics/adaptive/$image,domain=kp.ru|kp.*|md.kp.media,important
 ||static*.banki.ru/upload/ads/$image,domain=banki.ru,important
-||banki.ru/mybanki/api/*/send-event^$xhr,domain=banki.ru,important,redirect=empty
+||banki.ru/mybanki/api/*/send-event^$xhr,domain=banki.ru,important
 ||banki.ru^$cookie=/banki_prev_page|BANKI_RU_USER_IDENTITY_UID|_flpt_main_page_personalization_absegment/,important
-||i.hizliresim.com/fxiyl01.png^$image,domain=flysat.com
-||cbctv.az^$cookie=laravel_session
+! RIP Flysat
 ||telegram.org/js/telegram-web-app.js^$script,domain=~telegram.org|~t.me|~telegram.me,third-party
 ||telegram.me/js/telegram-web-app.js^$script,domain=~telegram.me,third-party
 /chtm/s/metric/*.gif$image,important
@@ -766,12 +689,10 @@ $cookie=/pc|sc|tc|uid/,domain=ligaudio.ru|lightaudio.ru,important
 ||gulsbafanec.ru^$important
 ||consficam.ru^$important
 ||satkurier.pl/banery/750x100_2019_AntenaNEO.gif^$domain=satkurier.pl
-! *.ru/api/v*/fingerprint^$xhr,important,domain=probolezny.ru|prodoctorov.ru (новое правило, строка 894)
 ||probolezny.ru/static/*/favicons/probolezny/apple_touch_icon/favicon_*.png$domain=probolezny.ru
 ||d1n8hflz8lhynp.cloudfront.net^$important
 ||apptornado.com^$important
 ||bugly.qq.com^$important
-!
 ||clickstream.sberbank.ru^$important
 ||check.unity.*^$important
 ||appbrain.com^$third-party
@@ -786,12 +707,10 @@ $cookie=/pc|sc|tc|uid/,domain=ligaudio.ru|lightaudio.ru,important
 /themes/custom/initlab_cab/images/click-icon.png^$image,domain=cableman.ru|cableman.pro
 /themes/custom/initlab_cab/images/k-icon.png^$image,domain=cableman.ru|cableman.pro
 ||wifika.ru/wp-content/plugins/*/pro/images/blank.gif^$image,domain=wifika.ru,redirect=1x1-transparent.gif,important
-! admin-ajax.php$xhr,domain=~1giper.ru|~removal.ai|~tyuiu.ru|~me.jimjam.tv|~jimjam.tv|~*.jimjam.tv|~republic-tv.ru|~xakep.ru|~rknweb.ru
 ||userway.org^$third-party
 ||files.vm.ru/pdf/2025.02/original/thumb_1280_67c0a45f82682c09ce62d1a1.jpg^$image,xhr,domain=vm.ru
 ||stats.wp.com^$important
 ||sp72ru.ru/wp-content/uploads/2022/08/alhakk.jpg^$image,domain=sp72ru.ru
-!
 ||cdn.consentmanager.net/delivery/autoblocking/$script,xhr,important,redirect=noopjs
 ||easeus.com/default/js/ad_download.js^$script,domain=easeus.com|easeus.*.com,important
 ||mail.easeus.com/common-api/share/count^$xhr,domain=easeus.com|easeus.*.com
@@ -821,8 +740,6 @@ $cookie=/pc|sc|tc|uid/,domain=ligaudio.ru|lightaudio.ru,important
 ||*ppmobiles.com^$important
 ||vmnews.ru/ajax/?action=news_vcount$xhr,domain=vmnews.ru,important
 ||acjs.aliyun.com^$important
-!
-!
 ||promo-images.prod.ya.magnit.ru^
 ||cdn.dmtgvn.com/wrapper/js/manager.js$script,xhr,domain=infourok.ru
 ||pushmarketing.sberbank-tele.com^
@@ -857,7 +774,6 @@ $cookie=/pc|sc|tc|uid/,domain=ligaudio.ru|lightaudio.ru,important
 ||cdn.aaacdn.net^
 ||sentry.x5.ru^$important
 ||tabun.info^
-! appcenter.ms/logs^$important
 ||ads.vk.*^$important,domain=~ads.vk.ru|~ads.vk.com
 ||events.maps.vk.com^$important
 ||madnet.ru^$important
@@ -870,38 +786,31 @@ $cookie=/pc|sc|tc|uid/,domain=ligaudio.ru|lightaudio.ru,important
 ||appsdt.com^$important
 ||admost.com^$important
 ||appnext.com^$important
-! *moatads*^$important (Waiting for adding..)
 ||adsafeprotected.com^$important
 ||adcolony.com^$important
-! appnext.hs^$important (Waiting for adding..)
 ||supersonicads.com^$important
 ||startappservice.com^$important
 ||adz.wattpad.com^$important
 ||ad.api.kaffnet.com^$important
 ||batmobil.net^$important
-! 61.145.124.238$network,important (Waiting for adding..)
 ||eqmob.com^$important
-! duapps.com^$important
 ||smaato.*^$important
 ||tapas.net^$important
 ||tapjoyads.com^$important
 ||tapjoy.com^$important
-! college.72to.ru/*.gif^$image,domain=college.72to.ru,redirect=1x1-transparent.gif,important (04.03.26: Temp disabled)
+! college.72to.ru/*.gif^$image,domain=college.72to.ru,important (04.03.26: Temp disabled)
 ||cookielaw.org^$important
 ||*.rt.avito.ru^
-||coop-land.ru/templates/CoopLand2016/js/adriver*.js$script,domain=coop-land.ru,important,redirect=noopjs
+||coop-land.ru/templates/CoopLand2016/js/adriver*.js$script,domain=coop-land.ru,important
 ! /adriver$script,xhr
-! *adc3-launch*^$important
 ||applvn.com^$important
 ||freeman42.ru^
-! wsd-fingerprint.kontur.ru/api/v*/fingerprint^$xhr,domain=kontur.ru (новое правило, строка 894)
 ||tp.kontur.ru/support/support_center.js^$script,domain=kontur.ru,redirect=noopjs
-/api/v*/fingerprint$xhr,important,domain=~limehd.tv,redirect=empty
+/api/v*/fingerprint$xhr,important
 ||time.is/js/7/jquary.ad.js$script,domain=time.is,redirect=noopjs
 ://provision.app.devapps.ru^$important
 /files/tgparser/*.html$subdocument,domain=armeniasputnik.am|sputnikankhazia.info|sputnik-abkhazia.ru|sputnik-georgia.com|sputnik-georgia.ru|sputnik-news.ee|sputnik-ossetia.com|sputnik-ossetia.com|sputnik-tj.com|sputnik.az|sputnik.by|sputnik.kg|sputnik.kz|sputnik.md|sputniknews-uz.com|sputniknews.cn|sputniknews.com|sputniknews.gr|sputniknews.ru|tj.sputniknews.ru
 ||img.sputnik.*/min/js/libs/banners/adfx.loader.bind.js$script,domain=armeniasputnik.am|sputnikankhazia.info|sputnik-abkhazia.ru|sputnik-georgia.com|sputnik-georgia.ru|sputnik-news.ee|sputnik-ossetia.com|sputnik-ossetia.com|sputnik-tj.com|sputnik.az|sputnik.by|sputnik.kg|sputnik.kz|sputnik.md|sputniknews-uz.com|sputniknews.cn|sputniknews.com|sputniknews.gr|sputniknews.ru|tj.sputniknews.ru
-! ——
 ||adad.ir^$important
 ||dgad.ir^$important
 ||cs*.trafmag.com^$important
@@ -920,7 +829,6 @@ $cookie=/pc|sc|tc|uid/,domain=ligaudio.ru|lightaudio.ru,important
 ||internet-inspection.com^$important
 ||ads.pacific.net.sg^$important
 ||smartadserver.com^$important
-!
 ||lkqd.net^
 ||lnkxfer8.com^
 ||looktest.win^$important
@@ -941,7 +849,6 @@ $cookie=/pc|sc|tc|uid/,domain=ligaudio.ru|lightaudio.ru,important
 ||gothailand.xyz^$important
 ||exosrv.com^$important
 ||qywfe.com^
-!
 ||exoclick.com^$important
 ||metricswpsh.com^$important
 ||nereserv.com^$important
@@ -954,7 +861,6 @@ $cookie=/pc|sc|tc|uid/,domain=ligaudio.ru|lightaudio.ru,important
 ||olopruy.com^$important
 ||yomeno.xyz^$important
 ||vstserv.com^$important
-! ——
 ||sentry.ozon.ru^$important
 ||xn--b1ajefikec6a.online/wp-content/uploads/2025/03/pari_freebet.png^$image,domain=xn--b1ajefikec6a.online
 ||xn--b1ajefikec6a.online/wp-content/uploads/2025/03/bannerparo.jpg^$image,domain=xn--b1ajefikec6a.online
@@ -965,24 +871,22 @@ $cookie=/pc|sc|tc|uid/,domain=ligaudio.ru|lightaudio.ru,important
 ||console.userx.pro^
 ||*-stream.lenta.tech^
 ||sentry.tibibox.com^$important
-.ru/assets/AboutTelegramBot-*.$script,domain=vc.ru|dtf.ru,redirect=noopjs
-||mck72.ru/wp-content/plugins/tp-event/assets/autoload/site/js/events.js^$script,domain=mck72.ru,redirect=noopjs
+/assets/AboutTelegramBot-*.$script,domain=vc.ru|dtf.ru,redirect=noopjs
+/wp-content/plugins/tp-event/assets/*/js/events.js^$script,redirect=noopjs
 ||sentry-tech.cdek.ru^$important
-||s3.eu-central-1.amazonaws.com^$important
+! - s3.eu-central-1.amazonaws.com^$important
 ||collector-prod.perek.epoch8.ru^$important
 ||fda.middle-api.magnit.ru^
 ||kaspersky-labs.com^$app=com.icemobile.lenta.prod|ru.sberbank.mobile
-/fe-opera-static/node-static-v*/fe-webv*-main/js/ad.$script,domain=terabox.*|terabox.com|1024tera.com,redirect=noopjs,important
-! qrator/qauth$script,important (07.02.26: Защита от ДДос, из-за блокировки не заходит на сайты, где установлена защита от CURATOR)
-! qrator/validate$xhr,important (07.02.26: Защита от ДДос, из-за блокировки не заходит на сайты, где установлена защита от CURATOR)
+/js/ad.$script,domain=terabox.*|terabox.com|1024tera.com,redirect=noopjs,important
 ||ad-source.pro^$important
 ||radio_vgtrk.hb.ru-msk.vkcs.cloud/prod/*/promoblock.json^$app=mobi.mpk.vestifm|mobi.mpk.radiorus
-/:\/\/yandex\.(ru|com)/$app=com.vgtrk.smotrim|ru.tander.magnit|ru.rt.video.app.mobile|com.octopod.russianpost.client.android|ru.pyaterochka.app.browser|com.radioapp.mayakradio|com.radioapp.solovievfm|com.indygomobi.relaxfm|ru.ideast.ru101.rustore|com.ertelecom.domrutv|com.free.tiptop.vpn.proxy|com.infolink.limeiptv|limehd.ru.ctv|com.parizene.netmonitor|ru.cardsmobile.mw3|ru.vk.store|com.gpn.azs|com.gpn.azs.kg|com.gpn.azs.tj|com.gpn.azs.kz|ru.gazprombank.broker|ru.gazprombank.invest|ru.gazprombank.mobile.gpbbusiness|ru.gpbmbile.lk|ru.gazprombank.android.mobilebank.app|ru.gazprompay.android|ru.ogon.app|ru.biz_it.mp.regiongaz|ru.gazpromneft.keyservice|cpm.gpncard.gpnkps|com.gpn.gman.stable|ru.ok.android|ru.ok.dating|ru.oneme.app|com.now.vpn|com.pengyou.cloneapp|jp.ne.ibis.ibispaintxapp|com.allgoritm.youla|ru.sports|com.ogonconnect.app|com.pingsecure.client.app|elyx.vpn.client|app.jumpjumpvpn.jumpjumpvpn|com.piplnetwork.piplvpn|com.supervpn.vpn.free.proxy|free.vpn.unblock.proxy.vpn.master.pro|com.hiro.vpn|io.speedtop.app|free.vpn.astro.rus|io.deveem.vpn|com.vsemnetwork.vsemvpn|com.kenguru.app|online.vpnnaruzhu.client.android|con.hotspot.vpn.free.master|com.fkey.master.zip.vpn|free.vpn.unblock.proxy.vpnmaster|com.vpn.app.network.connectivity.client|secure.telegramvpn.mtproto|proxy.vpn.securetelegram|securevpn.mtproto.mtproxy|vpn.youtubebooster.proxy|ru.vk.store|com.santon,important
-/^77\.88\.(4|5){2}.(5|8){2}/$network,app=com.vgtrk.smotrim|ru.cardsmobile.mw3|com.avito.android|ru.rt.video.app.mobile|ru.pyaterochka.app.browser|com.radioapp.mayakradio|com.radioapp.solovievfm|com.indygomobi.relaxfm|ru.ideast.ru101.rustore|com.ertelecom.domrutv|com.avito.android|com.infolink.limeiptv|limehd.ru.ctv|com.parizene.netmonitor|ru.cardsmobile.mw3|com.octopod.russianpost.client.android|com.gpn.azs|com.gpn.azs.kg|com.gpn.azs.tj|com.gpn.azs.kz|ru.gazprombank.broker|ru.gazprombank.invest|ru.gazprombank.mobile.gpbbusiness|ru.gpbmbile.lk|ru.gazprombank.android.mobilebank.app|ru.gazprompay.android|ru.ogon.app|ru.biz_it.mp.regiongaz|ru.gazpromneft.keyservice|cpm.gpncard.gpnkps|com.gpn.gman.stable|ru.ok.android|ru.ok.dating|ru.oneme.app|com.now.vpn|com.pengyou.cloneapp|com.allgoritm.youla|ru.sports|com.ogonconnect.app|com.pingsecure.client.app|elyx.vpn.client|app.jumpjumpvpn.jumpjumpvpn|com.piplnetwork.piplvpn|com.supervpn.vpn.free.proxy|free.vpn.unblock.proxy.vpn.master.pro|com.hiro.vpn|io.speedtop.app|free.vpn.astro.rus|io.deveem.vpn|com.vsemnetwork.vsemvpn|com.kenguru.app|online.vpnnaruzhu.client.android|con.hotspot.vpn.free.master|com.fkey.master.zip.vpn|free.vpn.unblock.proxy.vpnmaster|com.vpn.app.network.connectivity.client|secure.telegramvpn.mtproto|proxy.vpn.securetelegram|securevpn.mtproto.mtproxy|vpn.youtubebooster.proxy|ru.vk.store|ru.yandex.weatherplugin,important
+/:\/\/yandex\.(ru|com)/$app=com.vgtrk.smotrim|ru.tander.magnit|ru.rt.video.app.mobile|com.octopod.russianpost.client.android|ru.pyaterochka.app.browser|com.radioapp.mayakradio|com.radioapp.solovievfm|com.indygomobi.relaxfm|ru.ideast.ru101.rustore|com.ertelecom.domrutv|com.free.tiptop.vpn.proxy|com.infolink.limeiptv|limehd.ru.ctv|com.parizene.netmonitor|ru.cardsmobile.mw3|ru.vk.store|com.gpn.azs|com.gpn.azs.kg|com.gpn.azs.tj|com.gpn.azs.kz|ru.gazprombank.broker|ru.gazprombank.invest|ru.gazprombank.mobile.gpbbusiness|ru.gpbmbile.lk|ru.gazprombank.android.mobilebank.app|ru.gazprompay.android|ru.ogon.app|ru.biz_it.mp.regiongaz|ru.gazpromneft.keyservice|cpm.gpncard.gpnkps|com.gpn.gman.stable|ru.ok.android|ru.ok.dating|ru.oneme.app|com.now.vpn|com.pengyou.cloneapp|jp.ne.ibis.ibispaintxapp|com.allgoritm.youla|ru.sports|com.ogonconnect.app|com.pingsecure.client.app|elyx.vpn.client|app.jumpjumpvpn.jumpjumpvpn|com.piplnetwork.piplvpn|com.supervpn.vpn.free.proxy|free.vpn.unblock.proxy.vpn.master.pro|com.hiro.vpn|io.speedtop.app|free.vpn.astro.rus|io.deveem.vpn|com.vsemnetwork.vsemvpn|com.kenguru.app|online.vpnnaruzhu.client.android|con.hotspot.vpn.free.master|com.fkey.master.zip.vpn|free.vpn.unblock.proxy.vpnmaster|com.vpn.app.network.connectivity.client|secure.telegramvpn.mtproto|proxy.vpn.securetelegram|securevpn.mtproto.mtproxy|vpn.youtubebooster.proxy|ru.vk.store|com.santon|com.zero.ping.vpn|com.cybear.vpn.proxy.connect|com.freevpnplanet|com.free.vpn.planet.tv|com.supervpn.supervpnunlimited.superturbo.vpnunlimited.unlimitedvpn.vpn.unlimited.pro.server.provpn.secure.turbo|com.notvpn|com.splitvpn.tv,important
+/^77\.88\.(4|5){2}.(5|8){2}/$network,app=com.vgtrk.smotrim|ru.cardsmobile.mw3|com.avito.android|ru.rt.video.app.mobile|ru.pyaterochka.app.browser|com.radioapp.mayakradio|com.radioapp.solovievfm|com.indygomobi.relaxfm|ru.ideast.ru101.rustore|com.ertelecom.domrutv|com.avito.android|com.infolink.limeiptv|limehd.ru.ctv|com.parizene.netmonitor|ru.cardsmobile.mw3|com.octopod.russianpost.client.android|com.gpn.azs|com.gpn.azs.kg|com.gpn.azs.tj|com.gpn.azs.kz|ru.gazprombank.broker|ru.gazprombank.invest|ru.gazprombank.mobile.gpbbusiness|ru.gpbmbile.lk|ru.gazprombank.android.mobilebank.app|ru.gazprompay.android|ru.ogon.app|ru.biz_it.mp.regiongaz|ru.gazpromneft.keyservice|cpm.gpncard.gpnkps|com.gpn.gman.stable|ru.ok.android|ru.ok.dating|ru.oneme.app|com.now.vpn|com.pengyou.cloneapp|com.allgoritm.youla|ru.sports|com.ogonconnect.app|com.pingsecure.client.app|elyx.vpn.client|app.jumpjumpvpn.jumpjumpvpn|com.piplnetwork.piplvpn|com.supervpn.vpn.free.proxy|free.vpn.unblock.proxy.vpn.master.pro|com.hiro.vpn|io.speedtop.app|free.vpn.astro.rus|io.deveem.vpn|com.vsemnetwork.vsemvpn|com.kenguru.app|online.vpnnaruzhu.client.android|con.hotspot.vpn.free.master|com.fkey.master.zip.vpn|free.vpn.unblock.proxy.vpnmaster|com.vpn.app.network.connectivity.client|secure.telegramvpn.mtproto|proxy.vpn.securetelegram|securevpn.mtproto.mtproxy|vpn.youtubebooster.proxy|ru.vk.store|ru.yandex.weatherplugin|com.zero.ping.vpn|com.cybear.vpn.proxy.connect|com.freevpnplanet|com.free.vpn.planet.tv|com.supervpn.supervpnunlimited.superturbo.vpnunlimited.unlimitedvpn.vpn.unlimited.pro.server.provpn.secure.turbo|com.notvpn|com.splitvpn.tv,important
 ://yastatic.net^$app=com.radioapp.mayakradio|com.avito.android|ru.vk.store|com.allgoritm.youla|ru.sports
-/^5\.255\.255\.77/$network,app=ru.pyaterochka.app.browser|com.avito.android|com.infolink.limeiptv|limehd.ru.ctv|ru.rt.video.app.mobile|com.parizene.netmonitor|ru.cardsmobile.mw3|com.octopod.russianpost.client.android|ru.vk.store|com.gpn.azs|com.gpn.azs.kg|com.gpn.azs.tj|com.gpn.azs.kz|ru.gazprombank.broker|ru.gazprombank.invest|ru.gazprombank.mobile.gpbbusiness|ru.gpbmbile.lk|ru.gazprombank.android.mobilebank.app|ru.gazprompay.android|ru.ogon.app|ru.biz_it.mp.regiongaz|ru.gazpromneft.keyservice|cpm.gpncard.gpnkps|com.gpn.gman.stable|ru.ok.android|ru.ok.dating|ru.oneme.app|com.now.vpn|com.pengyou.cloneapp|com.allgoritm.youla|ru.sports|com.ogonconnect.app|com.pingsecure.client.app|elyx.vpn.client|app.jumpjumpvpn.jumpjumpvpn|com.piplnetwork.piplvpn|com.supervpn.vpn.free.proxy|free.vpn.unblock.proxy.vpn.master.pro|com.hiro.vpn|io.speedtop.app|free.vpn.astro.rus|io.deveem.vpn|com.vsemnetwork.vsemvpn|com.kenguru.app|online.vpnnaruzhu.client.android|con.hotspot.vpn.free.master|com.fkey.master.zip.vpn|free.vpn.unblock.proxy.vpnmaster|com.vpn.app.network.connectivity.client|secure.telegramvpn.mtproto|proxy.vpn.securetelegram|securevpn.mtproto.mtproxy|vpn.youtubebooster.proxy|ru.vk.store|ru.yandex.weatherplugin,important
+/^5\.255\.255\.77/$network,app=ru.pyaterochka.app.browser|com.avito.android|com.infolink.limeiptv|limehd.ru.ctv|ru.rt.video.app.mobile|com.parizene.netmonitor|ru.cardsmobile.mw3|com.octopod.russianpost.client.android|ru.vk.store|com.gpn.azs|com.gpn.azs.kg|com.gpn.azs.tj|com.gpn.azs.kz|ru.gazprombank.broker|ru.gazprombank.invest|ru.gazprombank.mobile.gpbbusiness|ru.gpbmbile.lk|ru.gazprombank.android.mobilebank.app|ru.gazprompay.android|ru.ogon.app|ru.biz_it.mp.regiongaz|ru.gazpromneft.keyservice|cpm.gpncard.gpnkps|com.gpn.gman.stable|ru.ok.android|ru.ok.dating|ru.oneme.app|com.now.vpn|com.pengyou.cloneapp|com.allgoritm.youla|ru.sports|com.ogonconnect.app|com.pingsecure.client.app|elyx.vpn.client|app.jumpjumpvpn.jumpjumpvpn|com.piplnetwork.piplvpn|com.supervpn.vpn.free.proxy|free.vpn.unblock.proxy.vpn.master.pro|com.hiro.vpn|io.speedtop.app|free.vpn.astro.rus|io.deveem.vpn|com.vsemnetwork.vsemvpn|com.kenguru.app|online.vpnnaruzhu.client.android|con.hotspot.vpn.free.master|com.fkey.master.zip.vpn|free.vpn.unblock.proxy.vpnmaster|com.vpn.app.network.connectivity.client|secure.telegramvpn.mtproto|proxy.vpn.securetelegram|securevpn.mtproto.mtproxy|vpn.youtubebooster.proxy|ru.vk.store|ru.yandex.weatherplugin|com.zero.ping.vpn|com.cybear.vpn.proxy.connect|com.freevpnplanet|com.free.vpn.planet.tv|com.supervpn.supervpnunlimited.superturbo.vpnunlimited.unlimitedvpn.vpn.unlimited.pro.server.provpn.secure.turbo|com.notvpn|com.splitvpn.tv,important
 ||relax-fm.ru/prerols_relaxfm$app=com.indygomobi.relaxfm
-||s3.amazonaws.com^$app=com.viber.voip
+! - s3.amazonaws.com^$app=com.viber.voip
 ||bing.com^$app=com.viber.voip
 ||youtube.com^$app=www.metro.com
 /ria.subscribe.js$script,domain=ria.ru|1prime.ru,redirect=noopjs
@@ -994,15 +898,14 @@ $cookie=/pc|sc|tc|uid/,domain=ligaudio.ru|lightaudio.ru,important
 ||advertising.apple.com^
 ||advertising-api-eu.amazon.com^
 ||udcm.yahoo.com^$important
-!
 ||adtech.yahooinc.com^
 ||d2wy8f7a9ursnm.cloudfront.net^
 ||autocomplete.diginetica.net^
 ||data-events.cdn.viber.com^$important
 ||www.googleapis.com^$app=com.viber.voip
 ||ads*viber.com^$important
-*/api/v*/get-ad-ids$document,app=com.nebulatech.voocvpnpro|com.voocvpn.moonvpnpro
-! подгрузка рекламных ID (судя по запросу) в приложениях VPN Secure (Vooc VPN), и VPN Pro от одного разработчика. (не реклама)
+! */api/v*/get-ad-ids$document,app=com.nebulatech.voocvpnpro|com.voocvpn.moonvpnpro
+!  подгрузка рекламных ID (судя по запросу) в приложениях VPN Secure (Vooc VPN), и VPN Pro от одного разработчика. (не реклама)
 ||ads.taxiaid.org^$important
 ||*-metrica.cabconnect.org^$important
 /silver-surfer.html^$important
@@ -1011,7 +914,6 @@ $cookie=/pc|sc|tc|uid/,domain=ligaudio.ru|lightaudio.ru,important
 ||appcenter.ms^$important
 ||zephyrsgroves.com^
 ||xn--80aafadvc9bifbaeqg0p.xn--p1ai/img/icons/sferum.svg^$image,domain=xn--80aafadvc9bifbaeqg0p.xn--p1ai
-!
 ||fandom.com/*/api.php?action=query*&apprefix=Custom-Discord-&*uselang=content$domain=fandom.com|telepedia.fandom.com|*.fandom.com
 ||fandom.com/*/load.php?*&modules=u%3Adev%3AMediaWiki%3ADiscord.css$script,domain=fandom.com|telepedia.fandom.com|*.fandom.com
 images/*/Discord*logo.*$image,domain=fandom.com|telepedia.fandom.com|*.fandom.com
@@ -1023,21 +925,17 @@ images/*/Discord*logo.*$image,domain=fandom.com|telepedia.fandom.com|*.fandom.co
 ||lyngsat.com/as10/intelsat_managedmedia_2503.gif^$image,domain=lyngsat.com,important
 ||lyngsat.com/as10/ses_1801.jpg^$image,domain=lyngsat.com,important
 ||lyngsat.com/as10/greatway_desktop_2.jpg^$image,domain=lyngsat.com,important
-! api-hprof.odkl.ru^
 ||cloudflare.com/cdn-cgi/trace$xhr,other,third-party,important,domain=~cloudflare.com|~1.1.1.1|~myair.resmed.com|~one.one.one.one
 ||1.1.1.1/cdn-cgi/trace$xhr,other,third-party,important,domain=~cloudflare.com|~1.1.1.1|~myair.resmed.com|~one.one.one.one
 ||ovego.tv/stat/$image,domain=ovego.tv,important
 ||services.fandom.com/*/location^$domain=fandom.com|*.fandom.com
-||limehd.tv/api/v*/event^$xhr,domain=limehd.tv,redirect=empty,important
-! limehd.tv/ads/$image,domain=limehd.tv,important
+||limehd.tv/api/v*/event^$xhr,domain=limehd.tv,important
 ||vitv.telecomid.ru^$important
 ||mosspf.net^$important
 ||businessork.ru^$important
 ||foisonad.com^$important
-!
 ||medi.ru/imagen/ord_adv.gif^$image,domain=medi.ru
 ||gtm-server.healthline.com^$important
-! ——
 ||mnaspm.com^$important
 ||adspsp.com^$important
 ||doubleverify.com^$important
@@ -1060,7 +958,6 @@ images/*/Discord*logo.*$image,domain=fandom.com|telepedia.fandom.com|*.fandom.co
 ||bookmsg.com^$important
 ||a64x.com^$important
 ||gfxdn.pics^$important
-! ——
 ||log*.capcutapi.com^$important
 ||mobile-static.mindbox.ru^$important,domain=~mindbox.ru,third-party
 ||stat.teleport.media^$important
@@ -1072,17 +969,17 @@ images/*/Discord*logo.*$image,domain=fandom.com|telepedia.fandom.com|*.fandom.co
 waf/fingerprint$xhr,important
 /waf*.js$script,important,domain=~limehd.tv
 ||adspector.io^$important
-! 19.04.25: Взято отсюда: [https://github.com/AdguardTeam/AdguardFilters/issues/203491]
+!
+! 19.04.25: [https://github.com/AdguardTeam/AdguardFilters/issues/203491]
 ||discord.com/api/v*/experiments
 !
-! 19.04.25: Взято отсюда: [https://github.com/AdguardTeam/AdguardFilters/issues/203378]
+! 19.04.25: [https://github.com/AdguardTeam/AdguardFilters/issues/203378]
 ||facebook.com/ajax/qm/$xhr
 ||instagram.com/ajax/qm/$xhr
 !
 !
 ://favicon.yandex.net^$app=com.avito.android|ru.ok.android
 ://avatars.mds.yandex.net^$app=com.avito.android|free.vpn.proxy.secure|com.now.vpn|octohide.vpn|com.free.tiptop.vpn.proxy|free.vpn.unblock.proxy.turbovpn|ru.ok.android
-! ——
 ||twinrdengine.com^$important
 ||adthg.com^$important
 ||etahub.com^$important
@@ -1107,9 +1004,8 @@ waf/fingerprint$xhr,important
 ||bisniskini.biz.id^$important
 ||kittygruff.com^$important
 ||mp3lar.net^$important
-! ——
 !
-! 21.04.25: Взято отсюда: [https://github.com/AdguardTeam/AdguardFilters/issues/203538]
+! 21.04.25: [https://github.com/AdguardTeam/AdguardFilters/issues/203538]
 ||uber.com/v*/_events$xhr,domain=uber.com
 ||uber.com/go/_events$xhr,domain=uber.com
 !
@@ -1121,12 +1017,11 @@ waf/fingerprint$xhr,important
 ||d26xw8rp6mlgfg.cloudfront.net^
 ||strm.yandex.*^$app=com.infolink.limeiptv|octohide.vpn,redirect=noopvast-3.0
 ||rumor.press^$third-party,important
-||otcnet.ru/wp-content/plugins/wp-yandex-metrika/$script,xhr,redirect=metrika-yandex-watch,domain=otcnet.ru
-/phpbb/ads/styles/all/theme/phpbbads.css$css,redirect=noopcss
-/phpbb/ads/styles/all/theme/phpbbads.css$xhr,redirect=empty
+||otcnet.ru/wp-content/plugins/wp-yandex-metrika/$script,xhr,domain=otcnet.ru
+/phpbb/ads/styles/all/theme/phpbbads.css$css,xhr,redirect=noopcss
 /js/ads-2025.js^$script,domain=smotret.tv|smotret.top
 /js/lozad*.$script,domain=smotret.tv|smotret.top
-||tv2free.ru/core/modules/statistics/statistics.php^$xhr,subdocument,domain=tv2free.ru
+/modules/statistics/$script,xhr,subdocument,domain=~google.com
 /pwa-sw.js$script
 ||1tv.ru/push_service_worker.js^$script,domain=1tv.ru
 /no-js.*$subdocument,script
@@ -1147,18 +1042,15 @@ waf/fingerprint$xhr,important
 /static/images/fake-android-webview-poster.gif^$image,domain=play.tv3.lt,redirect=1x1-transparent.gif
 ! static*.go3.tv/file/go3/resources/scripts/tv3play/ipresso/*/ipressoScript.js^$script,domain=play.tv3.lt|play.tv3.lv|go3.lv|go3.lt|go3.tv
 ||kino.tricolor.ru/dist/img/app_btn-icon.svg^$image,domain=kino.tricolor.ru
-!||peers.tv/js/verify_controller/verify_age_controller.js^$script,domain=peers.tv
-!||peers.tv/js/ptv/parental_control_controller.js^$script,domain=peers.tv
+! peers.tv/js/verify_controller/verify_age_controller.js^$script,domain=peers.tv
+! peers.tv/js/ptv/parental_control_controller.js^$script,domain=peers.tv
 ||peers.tv/cnplayer/imasdk/ads.$script,css,xhr,domain=peers.tv
-!
-!
 ||peers.tv/js/ptv/api/money_miner.js^$script,domain=peers.tv
-!||peers.tv/js/lib/mediascope.js$script,domain=peers.tv
+! peers.tv/js/lib/mediascope.js$script,domain=peers.tv
 ||peers.tv/cnplayer/cnp.mob.js$script,domain=peers.tv
 ||peers.tv/js/lib/vk.js^$script,domain=peers.tv
 ||peers.tv/js/lib/yandex.js^$script,domain=peers.tv
 ||peers.tv/js/ptv/*/*tracking.js$script,domain=peers.tv
-! peers.tv/ajax/getpushnotification/$xhr,domain=peers.tv
 ||analytics.peers.tv^$important
 ||app.torbobit.net/js/analytics/$script,domain=torbobit.net
 ||torbobit.net/fd1/img/download/payments/card_hover.png^$image,domain=torbobit.net
@@ -1175,7 +1067,7 @@ calltouch.js$script,xhr
 ||ntvplus.ru/files/image/10/03/192/-i24.jpg^$image,domain=ntvplus.ru
 ||reporting.synapsetv.com/assets/channelbox$app=com.synapsetv.channelbox
 ||invitro.ru/web-nofification-sw.js^$script,domain=invitro.ru
-||invitro.ru/local/templates/invitro_main/metrika.$script,domain=invitro.ru,redirect=metrika-yandex-watch,important
+||invitro.ru/local/templates/invitro_main/metrika.$script,domain=invitro.ru,important
 ||invitro.ru/edna/assets/multibutton.css$css,domain=invitro.ru,redirect=noopcss
 ||aucdn.net^$important
 ||endowmentoverhangutmost.com^$important
@@ -1189,17 +1081,14 @@ calltouch.js$script,xhr
 ||svc.iptv.rt.ru/event_collector$ping,important
 ||restream-media.net/event_collector$ping,important
 ||al-adtech.com^$important
-!
 ||player.smotrim.ru/js/advsdk.js$important
 ||player.smotrim.ru/js/ad-plugin-html5-$important
 ||senoval.cdn.sports.ru/cross-recommender/recommender.$script,domain=cyber.sports.ru
-! yandex.com^$app=jp.ne.ibis.ibispaintxapp
 ||limehd.tv/script/liveinternet.js^$script,important,domain=limehd.tv
 ||static-iptv2021.cdnvideo.ru/*-static/lime-events-config.json^$xhr,redirect=noopjson,domain=limehd.tv
 ||limehd.tv/script/exp-metrika.js^$script,important,redirect=metrika-yandex-watch,domain=limehd.tv
 ||adm.dimonvideo.ru^
 ||millennialmedia.com.*^$important
-!
 ||dzen.ru/partner/$xhr
 ||2gis.*/public/promo/*.png^$image,domain=2gis.*
 ||ams*-cdn.2gis.*/raws/*.svg^$image,domain=2gis.*
@@ -1217,7 +1106,7 @@ calltouch.js$script,xhr
 ||wikia.nocookie.net/silversurfer/$important,domain=fandom.com|*.fandom.com,redirect=noopjs
 ||serverblight.com/audio/gamestartup*.mp3^$media,domain=serverblight.com
 ||a.apkpure.*/dt_*_*.js$script,domain=apkpure.*,redirect=noopjs
-||apkcombo.com/1.gif^$image,domain=apkcombo.com,redirect=1x1-transparent.gif,important
+||apkcombo.com/1.gif^$image,domain=apkcombo.com,important
 ||tvrus.eu/wp-content/themes/pennews/images/telegram_trim.png$image,domain=tvrus.eu
 ||tvrus.eu/wp-content/themes/pennews/js/custom-scripts.js^$script,domain=tvrus.eu
 ||tvrus.eu/wp-content/uploads/2020/08/lawyer_help_*.jpg^$image,domain=tvrus.eu
@@ -1225,18 +1114,17 @@ calltouch.js$script,xhr
 ||tvrus.eu/wp-content/uploads/2021/12/telegram_05_*.jpg^$image,domain=tvrus.eu
 ||tvrus.eu/wp-content/uploads/2020/08/filtry.gif^$image,domain=tvrus.eu
 ||ruspresse.de/rhted_show.php$domain=tvrus.eu
-*/cdn-cgi/trace$xhr,other,third-party,important,domain=~cloudflare.com|~1.1.1.1|~myair.resmed.com|~one.one.one.one|~ipcheck.ing
+/cdn-cgi/trace$xhr,other,third-party,important,domain=~cloudflare.com|~1.1.1.1|~myair.resmed.com|~one.one.one.one|~ipcheck.ing|~yandexcdn.com
 ||amplitude-experiments.*.*^
 ||gitlab.com/*/track_namespace_visits$xhr,domain=gitlab.com
-||mtm.iptvx.one^$important,domain=iptvx.one|epg.iptvx.one,redirect=matomo
+||mtm.iptvx.one^$important
 ||iptvx.one/*/cust.js$script,important,domain=iptvx.one|epg.iptvx.one,redirect=noopjs
-! static.wikia.nocookie.net/silversurfer/prod/latest/sdk.js^$script,domain=fandom.com|*.fandom.com,redirect=noopjs,important
 ||theajack.github.io/disable-devtool/$redirect=noopjs
 ||cdn.promeai.pro/cutout-web/v*/img/prome_27.c2d5cac.png^$image,domain=cutout.pro
 ||sentry.infra.myapelsin.ru^$important
 ||heartbeat.beetv.kz^$important
 ||rum.cdnpure.com^$important
-||yoomoney.ru^$domain=limehd.tv
+! - yoomoney.ru^$domain=limehd.tv
 ||agj.st^
 ||dogo.intel.com^
 ||chaseherbalpasty.com^$important
@@ -1253,10 +1141,10 @@ calltouch.js$script,xhr
 ||reklama.mail.ru^$important
 ||dzen.ru/zen-partner/mailru-morda$xhr,domain=mail.ru,important
 ||mail.ru/?news=main$xhr,domain=mail.ru,redirect=empty
-||mail.ru/undefined$xhr,domain=mail.ru,redirect=empty
+||mail.ru/undefined$xhr,domain=mail.ru
 ||gosuslugi.ru/api/opentracing^$xhr,domain=gosuslugi.ru,important
 ||pay.google.com/gp/p/js/pay.js$domain=lk.rt.ru|my.rt.ru|rt.ru
-||s24tv.net/v*/tag/$xhr,redirect=empty
+||s24tv.net/v*/tag/$xhr
 $cookie=s24id
 ||kidecyg.com^
 ||mail.ru/api/v*/utils/xray/$important,redirect=empty
@@ -1267,7 +1155,7 @@ $cookie=s24id
 ||test.rainberrytv.com^$third-party,app=uTorrent.exe
 ||api.dashly.app/*/*self_user/$ping,xhr
 ||allplay.uz/images/gift_voucher.png^$image,domain=allplay.uz
-||api.allplay.uz/api/v*/event^$xhr,domain=allplay.uz,redirect=empty
+||api.allplay.uz/api/v*/event^$xhr,domain=allplay.uz
 ||downdetector.brandanalytics.ru/downdetector/img/close-informer.svg^$image,domain=downdetector.brandanalytics.ru
 ||downdetector.brandanalytics.ru/downdetector/img/sn-*.webp^$image,domain=downdetector.brandanalytics.ru
 ||video.sports.ru/site/graphql^$xhr,domain=video.sports.ru
@@ -1275,16 +1163,13 @@ $cookie=s24id
 ||rt.ru/rb$xhr,ping,domain=lk.rt.ru|my.rt.ru|rt.ru,important
 ||visor.sberbank.ru^$important
 ||online.sberbank.ru/ESA/bizone/$script,domain=online.sberbank.ru,redirect=noopjs
-! bfds.sberbank.ru/api/v*/ws$websocket,domain=online.sberbank.ru
-! bfds.sberbank.ru/api/v*/send$xhr,domain=online.sberbank.ru
 ||enigmasoftware.com/tools/ip2country/get.php^$xhr,domain=enigmasoftware.com
 ||enigmasoftware.com/wp-content/plugins/exit-popup/js/*/exit-popup.js.php$script,domain=enigmasoftware.com
 ||enigmasoftware.com/wp-content/plugins/rotatead/enigma--*/script.js.php$script,domain=enigmasoftware.com
 ||enigmasoftware.com/wp-content/themes/enigma/js/bundle.js$script,domain=enigmasoftware.com
 ||cdn.amcharts.com/lib/*/$script,domain=netify.ai
-! $cookie=qrator_jsr,important  (07.02.26: Защита от ДДос, из-за блокировки не заходит на сайты, где установлена защита от CURATOR)
 /trk^$xhr,domain=wondershare.com.ru|wondershare.com|wondershare.com.*,important
-||id.sber.ru/api/ab^$xhr,domain=id.sber.ru|sber.ru,redirect=empty,important
+||id.sber.ru/api/ab^$xhr,domain=id.sber.ru|sber.ru,important
 ||okko.tv^$cookie=odid,important
 ||okko.tv^$cookie=SherlockChatInfo,important
 /wp-content/themes/*/adsbygoogle.js$script,redirect=googlesyndication-adsbygoogle,important
@@ -1296,7 +1181,6 @@ $cookie=s24id
 ||virustotal.com/ui/collect^$xhr,domain=virustotal.com,important
 ||sitecdn.api.lenta.com/assets-ng/scripts/kaspersky/$script,domain=lenta.com
 ||online-partners.lenta.com/api/tracker/$script,ping,domain=lenta.com,important
-!
 /s/search/audio/*.mp3^$media,domain=youtube.com|youtubekids.com|35.190.94.206|206.94.190.35.bc.googleusercontent.com
 ||orbit-promo.ru/res/video/popup*.mp4^$media,redirect=noopmp4-1s,domain=orbit-promo.ru
 /assets/PopupLayout-*.js^$script,domain=snickers.ru|twix.ru,redirect=noopjs
@@ -1304,21 +1188,20 @@ $cookie=s24id
 ||dsp-rambler.ru^$third-party,important
 ||api.corr.life/public/metrics/pageview/$xhr,domain=life.ru
 ||cf.dxmcdn.com/dta/9wb.js^$script,domain=9tv.co.il
-! advisor.api.2gis.*/api/*/advise/gta$xhr,domain=2gis.ru|2gis.*
 ||stmtag.ru^$important
 /clickstream.js$important,domain=~stmtag.ru,redirect=noopjs
 ||vk.*/share.php$third-party,domain=~vk.com|~vk.ru|~vk.me|~vkvideo.ru,important
 ||go3.*/api/*/sections/recommendations?$xhr,domain=go3.lt|go3.lv|go3.tv
 ||redcdn.pl/file/*/web/tdbc/*/index.html$subdocument,third-party
-||silknet.com/api/view/pixelEvents^$xhr,domain=silknet.com,redirect=empty,important
+||silknet.com/api/view/pixelEvents^$xhr,domain=silknet.com,important
 ||beeline.kz/binaries/content/assets/chat-bot/*.*$script,css,image,media,domain=beeline.kz
 ||sync.kazdsp.com^
 ||lyngsat.com/as10/intelsat_galaxy19.gif^$image,domain=lyngsat.com,important
-||geojs.delfi.lt/g.js^$script,domain=delfi.lt,redirect=google-analytics
-||myloc.de/tag/container_$script,domain=myloc.de,important,redirect=noopjs
+||geojs.delfi.lt/g.js^$script,domain=delfi.lt
+||myloc.de/tag/container_$script,domain=myloc.de,important
 ||datacentermap.com/api/pageview/^$xhr,domain=datacentermap.com,important
 ||umami.datacentermedia.com^$important
-! api.picsart.com/*/subscription/promo/special-offer$xhr,domain=picsart.com (Waiting for adding..)
+! api.picsart.com/*/subscription/promo/special-offer$xhr,domain=picsart.com
 ||sentry.iptv2022.com^$important
 ||limehd.tv/_nuxt/sentry.client.config-$script,domain=limehd.tv,redirect=noopjs,important
 ||okcdn.ru/fb.do
@@ -1346,13 +1229,13 @@ $cookie=s24id
 /images/cookie.png^$image,domain=prosto.tv|prosto.net
 ||tricolor.ru/api/debug.php^$xhr,domain=tricolor.ru,redirect=empty
 ||metrics.tricolor.ru^$important
-||cdn.jsdelivr.net/npm/yandex-metrica-watch/*$script,redirect=metrika-yandex-watch,important
+||cdn.jsdelivr.net/npm/yandex-metrica-watch/*$script,important
 ||mcustore.ru/img/media/logo_tg.gif^$image,domain=mcustore.ru
 ||energizelab.com/upfile/image/20250805/1754405696_905178.jpg^$image,domain=energizelab.com
 ||energizelab.com/upfile/image/20250805/1754405704_461206.jpg^$image,domain=energizelab.com
 ||teletype.in/static/SharePopup.*.js^$script,domain=teletype.in,important,redirect=noopjs
 ! teletype.in/static/AD.*.*^$script,css,domain=teletype.in,important
-||gambit-parent.dfs.ivi.ru/dist/*/*/Sentry.$script,domain=ivi.ru,important,redirect=noopjs
+/dist/*/*/Sentry.$script,domain=ivi.ru|ivi.tv,important,redirect=noopjs
 ||udc.yahoo.com^$important
 ||mercusys.com/res/diff/*/getresponse.js$xhr,domain=mercusys.com,important
 ||tyuiu.ru/media/images/webp/a2a79090-b353-4cac-b4a7-9d2838b0e648.webp^$image,domain=tyuiu.ru
@@ -1374,7 +1257,7 @@ $cookie=s24id
 ||softportal.com/*_desc.html^$domain=softportal.com
 ||convertio.co/js/track^$xhr,domain=convertio.co
 ||suenco.ru/local/templates/suenco/assets/images/icon-*.svg^$image,domain=suenco.ru
-/bitrix/js/*/metrika/dist/metrika$script,important,redirect=metrika-yandex-watch
+/bitrix/js/*/metrika/dist/metrika$script,important
 ||my-software.ru/sites/default/files/styles/recommend/public/field/image/recommend/*.png$image,domain=my-software.ru
 ||my-software.ru/sites/all/themes/mytheme/images/bg_recommend.png^$image,xhr,domain=my-software.ru
 ||my-software.ru/sites/default/files/styles/large/public/images/*.png$image,domain=my-software.ru
@@ -1394,11 +1277,11 @@ $cookie=s24id
 ||oao-tts.ru/bitrix/templates/tts/images/mailru.png^$image,domain=oao-tts.ru
 ||oao-tts.ru/bitrix/templates/tts/images/ok.png^$image,domain=oao-tts.ru
 ! college.72to.ru/1$xhr,domain=college.72to.ru (04.03.26: Temp disabled)
-/yandexMetrikaCounter.js$script,important,redirect=metrika-yandex-watch
-/commonYaMetrika.js$script,important,redirect=metrika-yandex-watch
-/loginYaMetrika.js$script,important,redirect=metrika-yandex-watch
-/loginEsiaMetrika.js$script,important,redirect=metrika-yandex-watch
-||netscout.com/themes/custom/netscout/js/dest/google-analytics/$script,redirect=google-analytics,domain=netscout.com,important
+/yandexMetrikaCounter.js$script,important
+/commonYaMetrika.js$script,important
+/loginYaMetrika.js$script,important
+/loginEsiaMetrika.js$script,important
+||netscout.com/themes/custom/netscout/js/dest/google-analytics/$script,domain=netscout.com,important
 ||get.netscout.com/pd.js^$script,domain=netscout.com,important
 ||mb9pzp.ru^
 ||containers.ad-cdek.ru^$important
@@ -1409,14 +1292,13 @@ $cookie=s24id
 ||sntrm.tass.ru^$important
 ||officelife.media/local/templates/*/vendor/share*.js$xhr,domain=officelife.media
 ||nexusmods.com/api/scripts/adjoin.js^$script,domain=nexusmods.com,important
-! ad-wa.anydesk.com^
-||ad-wa.anydesk.com/js/container_$script,domain=anydesk.com,important
+||ad-wa.anydesk.com^
 ||liveinternet.ru/stat/*/index.html$important
-||s.rbk.ru/v*_*_static/*/scripts/build/fn/_foxDetector.js^$script,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru
-||s.rbk.ru/v*_rbcnews_static/rbcnews-*/scripts/build/fn/_devEvent.js^$script,domain=rbc.ru
+/v*_*_static/*/scripts/build/fn/_foxDetector.js^$script,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru
+/v*_rbcnews_static/rbcnews-*/scripts/build/fn/_devEvent.js^$script,domain=rbc.ru
 /ajax/get-news-feed/project/$xhr,domain=rbc.ru|sportrbc.ru
 ||rbc.ru/v*/ajax/news/slide/$xhr,domain=rbc.ru
-||s.rbk.ru/v*_rbcbanners_static/rbcbanners-*/fox/build/app.js^$script,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru
+/v*_rbcbanners_static/rbcbanners-*/fox/build/app.js^$script,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru
 ||rbc.ru/v*/ajax/oprosso-$xhr,domain=rbc.ru
 !
 !
@@ -1471,10 +1353,11 @@ $cookie=s24id
 ! =
 ! Updated 09/04/26
 !
+!
 /tilda-events-$script,redirect=noopjs,important
 ||media-engine.x10.name/usage-statistics/$xhr,important
 ||cdn*.avtoradio.ru/design/include/stream-counts.js$script,domain=avtoradio.ru,important
-/api/outreach/stat/*/spacer.png^$image,domain=avtoradio.ru|comedy-radio.ru|energyfm.ru|relax-fm.ru,important,redirect=1x1-transparent.gif
+/api/outreach/stat/*/spacer.png^$image,domain=avtoradio.ru|comedy-radio.ru|energyfm.ru|relax-fm.ru,important
 ! tms.dmp.wi-fi.ru^$third-party,important
 ||radiorecord.ru/vksdk.js^$script,domain=radiorecord.ru,important
 /instreamatic*.*$script,redirect=noopjs,important
@@ -1482,14 +1365,13 @@ $cookie=s24id
 ||analytics.tiktok.com^$important
 ||radiodacha.ru/backend/api/v*/geo/ip/view^$xhr,domain=radiodacha.ru
 ||radiozvezda.ru/analytics$xhr,domain=radiozvezda.ru,important
-!
 ||mobi.sendsay.ru^$important
 /_nuxt/AdvertisingBanner.$css,domain=dorognoe.ru|retrofm.ru,important,redirect=noopcss
 ||dorognoe.ru/_nuxt/CookiePopUp.*.css^$xhr,domain=dorognoe.ru
 ||dorognoe.ru/_nuxt/playerAds.$css,domain=dorognoe.ru,redirect=noopcss
 ||dorognoe.ru/js/ads/$script,domain=dorognoe.ru,important
-/yandex-metrika.js$important,redirect=metrika-yandex-watch
-||api-geo.apptimizm.pro/api/geo^$xhr
+/yandex-metrika.js$important
+||api-geo.apptimizm.pro^
 $cookie=RadioStatistica,important
 ||radiovera.ru/wp-content/themes/radiovera/img/social-*.png^$image,domain=radiovera.ru
 ||radiovera.ru/wp-content/themes/radiovera/img/contact-*.png^$image,domain=radiovera.ru
@@ -1507,10 +1389,10 @@ $cookie=RadioStatistica,important
 ||leto-leto.com/storage/2024/01/09/703a1a5899a2f8bb97a4471cd170148abe96d327.svg^$image,domain=leto-leto.com,important
 ||geocam.ru/images/pix.gif^$image,domain=geocam.ru,redirect=1x1-transparent.gif,important
 ||interfax.ru/cnt/
-/undefined^$xhr,image,script,other,redirect=empty,domain=~wix-code.com|~wix.com|~wixapps.net
-/undefined/^$xhr,image,script,other,redirect=empty,domain=~wix-code.com|~wix.com|~wixapps.net
+/undefined^$xhr,image,script,other,domain=~wix-code.com|~wix.com|~wixapps.net
+/undefined/^$xhr,image,script,other,domain=~wix-code.com|~wix.com|~wixapps.net
 ||playground.ru/build/49.57005fe8.js^$script,domain=playground.ru
-||vimeo.com/wh/log$xhr,important,redirect=empty
+||vimeo.com/wh/log$xhr,important
 ||sentry.odysee.tv^$important
 ||backend.reshak.ru/stats-script.js^$script,domain=reshak.ru,important
 ||city-social.ru^$third-party,domain=~city-social.ru
@@ -1532,13 +1414,13 @@ $cookie=RadioStatistica,important
 ||popularmechanics.com/_assets/fre/scopes/hdm/_next/static/media/tag-manager.script.$script,domain=popularmechanics.com,redirect=noopjs,important
 ||popularmechanics.com/_assets/jam/renderer.js^$script,domain=popularmechanics.com,important
 ||gosuslugi.ru/node-api/components-metrics^$xhr,domain=gosuslugi.ru,important
-||cdn1.flamp.ru/7d84f64d2ed3afb391a99f8c6511f446_600_600.jpg^$image,domain=flamp.ru
+||flamp.ru/7d84f64d2ed3afb391a99f8c6511f446_600_600.jpg^$image,domain=flamp.ru
 ||cdn.jsdelivr.net/npm/twitter-widgets
 ||lyngsat.com/as10/intelsat_ses.jpg^$image,domain=lyngsat.com,important
 ||mobapost.ru/_nuxt/img/442feef.png^$image,domain=mobapost.ru
 ||imgsmail.ru/antares/test/test.js^$script,redirect=noopjs,important
 ||imgsmail.ru/test.js^$script,redirect=noopjs,important
-||imgsmail.ru/informers/$important,redirect=empty
+||imgsmail.ru/informers/$important
 ||vk.*/feed2.php$xhr
 ||mail.ru/apic/$xhr,important,redirect=empty
 ||stat.radar.imgsmail.ru^$important
@@ -1553,18 +1435,17 @@ $cookie=RadioStatistica,important
 ||icdn.lenta.ru/images/2025/09/05/17/20250905172140661/original_170fea8fe0f88619d89628445232366e.png^$image,domain=lenta.ru
 /gm-api/bff/v*/blocks/get-notices$xhr,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru
 ||analytics.iportal.ru^$important
-||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/ArticlesLeftColumnAdv.$script,important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru,redirect=noopjs
-||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/sentry*.$script,important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru,redirect=noopjs
+||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/ArticlesLeftColumnAdv.$script,important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru|172.ru,redirect=noopjs
+||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/sentry*.$script,important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru|172.ru,redirect=noopjs
 ||sentry.viqeo.tv^$important
-||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/InfinityFeedRsya*.$script,important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru,redirect=noopjs
+||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/InfinityFeedRsya*.$script,important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru|172.ru,redirect=noopjs
 ||cdn.viqeo.tv/js/assets/master-*/js/vq_sentry.js^$script,important,redirect=noopjs
-||static.mediafire.com/images/clear1x1.gif^$image,domain=mediafire.com,redirect=1x1-transparent.gif,important
-||mediafire.com/images/icons/1x1_transparent.gif^$image,domain=mediafire.com,redirect=1x1-transparent.gif,important
+||static.mediafire.com/images/clear1x1.gif^$image,domain=mediafire.com,important
+||mediafire.com/images/icons/1x1_transparent.gif^$image,domain=mediafire.com,important
 ||rbc.ru^$cookie=/utmReferrer|xrft|splituid/
 ||sportrbc.ru^$cookie=/__nst|__rmid|__rmsid|splituid/
 ||sentry.interneturok.ru^$important
-! edu.ru/*.gif^$image,domain=edu.ru|resh.edu.ru,redirect=1x1-transparent.gif,important (04.03.26: Temp disabled)
-!
+! edu.ru/*.gif^$image,domain=edu.ru|resh.edu.ru,important (04.03.26: Temp disabled)
 ||rutube.ru/api/page_options/check_vpn$xhr,redirect=nooptext,domain=rutube.ru
 ||rutube.ru^$cookie=/canary1|cid|csrfttoken|ea|eg|uuid|session_id/
 ||fb-cdn.premier.one/files/premier/admin-api/136d/de33/136dde3339f12ab1a80d5fa877f9cfe8.png^$image,domain=rutube.ru
@@ -1582,10 +1463,10 @@ $cookie=RadioStatistica,important
 /js/libs/ria.share.sliding.js$script,domain=ria.ru|1prime.ru|inosmi.ru,redirect=noopjs
 ||invitro.ru/edna/threadswidget-$script,domain=invitro.ru
 ||widget.7medica.ru/version$xhr,important
-||vtb.ru/media-files/vtb.ru/shared/scripts/RTM/calcma.js^$script,redirect=noopjs,domain=vtb.ru
-||vtb.ru/media-files/vtb.ru/shared/scripts/digitaltarget/digitaltarget.js^$script,redirect=noopjs,domain=vtb.ru,important
+/shared/scripts/RTM/calcma.js^$script,redirect=noopjs,domain=vtb.ru
+/shared/scripts/digitaltarget/digitaltarget.js^$script,redirect=noopjs,domain=vtb.ru,important
 $cookie=/utm_*/,important
-||chat3.vtb.ru/widget/*/*.mp3^$media,domain=vtb.ru,redirect=noopmp3-0.1s
+! - chat3.vtb.ru/widget/*/*.mp3^$media,domain=vtb.ru,redirect=noopmp3-0.1s
 ||dropmefiles.com/js/push/push-$script,domain=dropmefiles.com
 ||online.vtb.ru/services/shared/mf/metrics^$xhr,domain=online.vtb.ru,important
 ||d.vtb.ru/api/v*/$xhr,websocket,domain=online.vtb.ru,important
@@ -1594,26 +1475,25 @@ $cookie=/utm_*/,important
 ||adjust.world^$important
 ||adjust.io^$important
 ||adjust.*.in^$important
-||cdni.comss.net/logo/Telegram.png^$image,domain=comss.ru
-||cdn2-static.ntv.ru/img/sberlogo_new.svg^$image,domain=ntv.ru
+/logo/Telegram.png^$image,domain=comss.ru
+||ntv.ru/img/sberlogo_new.svg^$image,domain=ntv.ru
 ||ren.tv/images/subscribe/*.svg^$xhr,domain=ren.tv
 ||finance.wildberries.ru/chunks/sentry-$script,domain=finance.wildberries.ru,important,redirect=noopjs
 /ruxitagent_$script,important,domain=sberbank.ru|sberbank.com|sber.ru,redirect=noopjs
-||node*.vito.sber.ru/bf/$xhr,domain=sberbank.ru|sberbank.com|sber.ru,redirect=empty
 ||resh.edu.ru/uploads/cinema-online.jpg^$image,domain=resh.edu.ru
 ||s.rbk.ru/v*_tv_static/common/common-*/scripts/build/fn/_ipMonitoring.js^$script,domain=tv.rbc.ru
 ||sck*.rbc.ru/t.$image,domain=tv.rbc.ru,important
 /dfp_site^$script,domain=tv.rbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru
 ||autonews.ru^$cookie=splituid
 $cookie=yabm
-||mos.ru/api/analytics-forwarder/v*/events^$xhr,domain=mos.ru,redirect=empty,important
-||mos.ru/api/evp/v*/metrics/$xhr,domain=mos.ru,redirect=empty,important
+||mos.ru/api/analytics-forwarder/v*/events^$xhr,domain=mos.ru,important
+||mos.ru/api/evp/v*/metrics/$xhr,domain=mos.ru,important
 ! chat•mos•ru/client/scripts/script.js?yaCounter=••••••••
 $script,document,xhr,removeparam=yaCounter
 ||mos.ru/shared/counters/spatz.js^$script,domain=mos.ru,redirect=noopjs
 ||stats.mos.ru^$important
 ||lizaalert.org/wp-content/uploads/2018/10/blackpixel.jpg^$image,domain=lizaalert.org
-||5ka-cdn.x5static.net/_next/static/watch.$script,domain=5ka.ru,redirect=metrika-yandex-watch,important
+||x5static.net/_next/static/watch.$script,domain=5ka.ru,redirect=metrika-yandex-watch,important
 ||pixel.id.x5.ru^$important
 ||otm-r.ru^$third-party,domain=~otm-r.ru,important
 ||perekrestok.ru/assets/watch.js^$script,domain=perekrestok.ru,redirect=metrika-yandex-watch,important
@@ -1630,18 +1510,13 @@ $script,document,xhr,removeparam=yaCounter
 ||vgtimes.ru^$cookie=/ad_s_id_header|*_header/
 ||analytics.vgtimes.ru^$important
 ||smart-lab.ru/cgi-bin/scn.fcgi$image,domain=smart-lab.ru
-! s.vtb.ru/mf/mf_1488_aside/0.0.5/static/media/robot.cfd430f8.png^$image,domain=online.vtb.ru
-! s.vtb.ru/mf/mf_1488_aside/0.0.5/static/media/bubble2.94e9f00c.png^$image,domain=online.vtb.ru
-! s.vtb.ru/mf/mf_1488_aside/0.0.5/static/media/bubble3.32996891.png^$image,domain=online.vtb.ru
-! h.vtb.ru/projects/vtbfl/files/animatedHeader/mass.svg^$image,domain=online.vtb.ru
-! vtb.am/*.gif^$image,domain=vtb.am,redirect=1x1-transparent.gif,important (04.03.26: Temp disabled)
+! vtb.am/*.gif^$image,domain=vtb.am,important (04.03.26: Temp disabled)
 !
 ! /script.js?_=••1•••••9•••0 |/?_=••7••••4••••2 | .png?_=8•••5•••••7•• | .html?_=5•••6••••8•••
 ! $removeparam=/^_=/[0-9],doc,script,xhr,image,other
 ||chizhik.club/pic/telegram-icon.png^$image,domain=chizhik.club
 ||chizhik.club/pic/vk-icon.svg^$image,domain=chizhik.club
 ||chizhik-web.x5static.net/docs/_next/static/media/chizhikMovie$media,domain=chizhik.club,redirect=noopmp4-1s
-! magnit.ru/webgate/v*/suggestions/popular$xhr,domain=magnit.ru
 ||lenta.ru/fenwick^$xhr,domain=lenta.ru
 ||cdn*.vedomosti.ru/*/assets/sentry-$script,domain=vedomosti.ru,redirect=noopjs
 ||cdn*.vedomosti.ru/*/assets/*Share*.*^$scipt,css,domain=vedomosti.ru,redirect=noopcss
@@ -1664,9 +1539,9 @@ $script,document,xhr,removeparam=yaCounter
 /matomo.js$script,domain=~github.com,redirect=matomo
 ||avtovzglyad.ru/api/article/stat/^$xhr,domain=avtovzglyad.ru
 ||agrad.ru/themes/avtograd/assets/img/placeholder.gif^$image,domain=agrad.ru
-.ru/visitors.json^$xhr,domain=appleinsider.ru|androidinsider.ru|hi-news.ru
-.ru/wp-content/themes/*/js/counters.js$script,domain=appleinsider.ru|androidinsider.ru|hi-news.ru,redirect=noopjss
-.ru/wp-content/themes/*/img/2bitcoins.ru.png^$image,domain=androidinsider.ru|appleinsider.ru|hi-news.ru
+/visitors.json^$xhr,domain=appleinsider.ru|androidinsider.ru|hi-news.ru
+/wp-content/themes/*/js/counters.js$script,domain=appleinsider.ru|androidinsider.ru|hi-news.ru,redirect=noopjs
+/wp-content/themes/*/img/2bitcoins.ru.png^$image,domain=androidinsider.ru|appleinsider.ru|hi-news.ru
 /wp-content/plugins/wp-appstore-clicker/
 ||m24.ru/widgets/telegram^$xhr,domain=m24.ru
 ||m24.ru/news/next/$xhr,domain=m24.ru
@@ -1682,10 +1557,9 @@ $script,document,xhr,removeparam=yaCounter
 ||vk.*/*video.php?act=live_heartbeat$xhr,important
 $cookie=smi_sid,important
 $cookie=smi_last_visit_time,important
-! services.fandom.com/geoip/location^$xhr
 ||discord.com/api/v*/users/@me?with_analytics_token=true^
 ||discord.com/api/v*/track/
-/oneTrust/*$important
+/oneTrust/*$important,domain~discord.com
 /otSDKStub.js$important
 ||uber.com/api/getBlockExperiments$important
 /bitrix/js/statistics_$script,redirect=noopjs
@@ -1696,7 +1570,7 @@ $cookie=smi_last_visit_time,important
 ||static.gazeta.ru/*/js/block_counter.
 -spclient.spotify.com/gabo-receiver-service*/v*/events
 ||crash.ottmedia.ru^$important
-||tvroscosmos.ru/im/fancy/blank.gif^$xhr,domain=tvroscosmos.ru,redirect=1x1-transparent.gif
+||tvroscosmos.ru/im/fancy/blank.gif^$xhr,domain=tvroscosmos.ru
 ||services.sg101.prd.sctv.ch/reporting/*/tracking^$xhr,domain=tv.blue.ch,important
 ||services.sg101.prd.sctv.ch/portfolio/featurestates/^$xhr,domain=tv.blue.ch
 ||youtube.com/embed/$subdocument,removeparam=rel
@@ -1705,7 +1579,7 @@ $cookie=smi_last_visit_time,important
 ||osnmedia.ru/wp-content/themes/osn/assets/js/osn4partners.js^$script,domain=osnmedia.ru,redirect=noopjs
 ||osnmedia.ru/novosti-partnerov/$subdocument,third-party
 ||player-metrics.kinescope.io^$important
-||mash.ru/static/analytics/yaMetric.js^$script,redirect=metrika-yandex-watch,domain=mash.ru,important
+||mash.ru/static/analytics/yaMetric.js^$script,domain=mash.ru,important
 $cookie=MPTrack,important
 $cookie=MicexTrackID,important
 ||rbcautonews.ru^$cookie=splituid
@@ -1718,14 +1592,10 @@ $cookie=MicexTrackID,important
 ||moldovenii.md/*/rss/teaser/dest/$subdocument
 ||mycooktes.ru/social_counters_ajax/google_plus_count/^$xhr,domain=mycooktes.ru
 !
+! /*.gif^$image,domain=gpnbonus.ru|tj.gpnbonus.ru,important (04.03.26: Temp disabled)
 !
-!
-!
-! /*.gif^$image,domain=gpnbonus.ru|tj.gpnbonus.ru,redirect=1x1-transparent.gif,important (04.03.26: Temp disabled)
-!
-!
-! tj.gpnbonus.ru/bitrix/images/1.gif^$image,domain=tj.gpnbonus.ru,redirect=1x1-transparent.gif,important (04.03.26: Temp disabled)
-! gpnbonus.by/*.gif^$image,domain=gpnbonus.by,redirect=1x1-transparent.gif,important (04.03.26: Temp disabled)
+! tj.gpnbonus.ru/bitrix/images/1.gif^$image,domain=tj.gpnbonus.ru,important (04.03.26: Temp disabled)
+! gpnbonus.by/*.gif^$image,domain=gpnbonus.by,important (04.03.26: Temp disabled)
 !
 ||talk-me.ru^$third-party,important
 ||lukoil-shop.com/_next/image/?url=%2Fimages%2Fpng%2Fsocial%2Fvk.png$image,domain=lukoil-shop.com
@@ -1734,7 +1604,7 @@ $cookie=MicexTrackID,important
 ||lukoil-shop.com/_next/image/?url=%2Fimages%2Fpng%2Fsocial%2Fphone.png$image,domain=lukoil-shop.com
 ||static.tildacdn.com/tild3163-3035-4933-b432-643464343463/Group_72.svg^$image,domain=tpkgaz.ru
 ||cityadstrack.com^$important
-||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/n1-*.svg^$image,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru
+||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/n1-*.svg^$image,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru|172.ru
 ||omtrdc.net^$third-party
 ||asv.transsion.com^
 ||mgs123.com^
@@ -1760,8 +1630,8 @@ $cookie=MicexTrackID,important
 ||t-l.ru/i/svg/tg.svg^$image,domain=t-l.ru
 ||t-l.ru/i/social/dzen32.svg^$image,domain=t-l.ru
 ||sentry.mos.ru^$important
-! uslugi.tyumen-city.ru/*.gif^$image,domain=tyumen-city.ru,redirect=1x1-transparent.gif,important (04.03.26: Temp disabled)
-! tyumen-city.ru/*.gif^$image,domain=tyumen-city.ru,redirect=1x1-transparent.gif,important (04.03.26: Temp disabled)
+! uslugi.tyumen-city.ru/*.gif^$image,domain=tyumen-city.ru,important (04.03.26: Temp disabled)
+! tyumen-city.ru/*.gif^$image,domain=tyumen-city.ru,important (04.03.26: Temp disabled)
 ! uslugi.tyumen-city.ru/c$xhr,domain=tyumen-city.ru (04.03.26: Temp disabled)
 ! tyumen-city.ru/c$xhr,domain=tyumen-city.ru (04.03.26: Temp disabled)
 -sentry.k.avito.ru^$important
@@ -1774,14 +1644,13 @@ $cookie=MicexTrackID,important
 ||satkurier.pl/getRandomBannerNewsTop_$xhr,domain=satkurier.pl,important
 ||satkurier.pl/images/ODBLOKUJ-REKLAMY.jpg$image,domain=satkurier.pl
 ||aliexpress.ru^$cookie=aer_auth_track_info
-||api-an.tutu.ru/userway/sendEvent^$ping,domain=tutu.ru,redirect=nooptext,important
+||api-an.tutu.ru/userway/sendEvent^$ping,domain=tutu.ru,important
 /api/v*/metrics
 ||cdn*.tu-tu.ru/lib-assets/*tutu/frontmetrics*/frontmetrics.$script,domain=tutu.ru,redirect=noopjs,important
 ||frontmetrics.tutu.ru^$important
 .ru/ds-site/images/mia/mia-mini.png^$image,domain=t2.ru|tele2.ru
 ! .ru/c$xhr,domain=t2.ru|tele2.ru (04.03.26: Temp disabled)
 ||sentry-relay.beeline.ru^$important
-! ||megafon.ru/*/*qr*.png
 ||d39xvdj9d5ntm1.cloudfront.net/common/*/consent-manager-$script,css,important
 ||ring.com/partials/consent/*/strings.json$script,domain=ring.com,important
 ||eventstream.ring.com^
@@ -1791,8 +1660,8 @@ $removeparam=metricKey,domain=amazon.com|amazon.co.uk|amazon.de|amazon.co.jp|ama
 $cookie=MOLNETSTATSESSID,important
 ||tpo.gg^$important
 ||sentry.avs.io^$important
-!
-||static.criteo.net^$third-party,domain=~novayagazeta.ru
+!  static.criteo.net^$third-party,domain=~novayagazeta.ru
+||static.criteo.net^$third-party
 ||s*.stc.yc.kpcdn.net/s*/version-*/adaptive/telegram-subscribe.js^$script,domain=kp.ru|kp.*,redirect=noopjs
 /boom/api/*/metrics/adaptive/favicon-*.png$image,domain=kp.ru|kp.*|md.kp.media,important
 ://vk.*^$app=ru.pyaterochka.app.browser|com.avito.android|ru.tyumen.telemed|ru.mail.mailapp|ru.gazprombank.android.mobilebank.app|ru.vk.store|ru.tander.magnit|ru.ok.android
@@ -1805,7 +1674,6 @@ $cookie=yaParams
 ||onclinic.ru/home-new-img/n-footer-subscribe-icon.svg^$image,domain=onclinic.ru
 ||ssl-images-amazon.com/images/*/*/common/grey-pixel.gif^$image,domain=amazon.com|amazon.co.uk|amazon.de|amazon.co.jp|amazon.ae|amazon.com.au|amazon.com.*|amazon.*,important,redirect=1x1-transparent.gif
 ||yota.ru/api/*/getWAEvents^$xhr,domain=yota.ru,important
-! ||yota.ru/api/documents/*/footer_qr-app.png/
 ||tvr.by$document,removeparam=amp
 ||autoweb.by/informer/autoweb.php$image,xhr,third-party
 ||gismeteo.by^$third-party,domain=~gismeteo.by
@@ -1814,7 +1682,7 @@ $cookie=yaParams
 ||varjag.net/assets/varjag/img/reklamaload/$image,domain=varjag.net
 ||ads.caramel.am^$important
 ||errors.figma.com^$important
-||otzovik.com/static/img/1px.gif^$image,domain=otzovik.com,important,redirect=1x1-transparent.gif
+||otzovik.com/static/img/1px.gif^$image,domain=otzovik.com,important
 ||net.kg^$third-party,important
 ||discord.com/api/v*/users/*/collectibles-marketing
 ||delivery.adrecover.com^$important
@@ -1826,11 +1694,10 @@ $cookie=yaParams
 ||cdn.pochtabank.ru/_next/image?url=*files.pochtabank.ru/medialibrary/*/Telegram_logo.$image,domain=pochtabank.ru
 ||sentry.w6p.ru^$important
 /counter.php$~object
-! ||sb.by/local/templates/html_dev/components/db.by/main.news.list/feed-detail-ajax$xhr
+! sb.by/local/templates/html_dev/components/db.by/main.news.list/feed-detail-ajax$xhr
 ||okko.tv^$cookie=tagHash,important
 ||logger.id.sber.ru^$important
 ||id.sber.ru/ads.js^$script,domain=id.sber.ru|sber.ru,redirect=noopjs,important
-! fedresurs.ru/settings/yandexMetrics^$xhr,domain=fedresurs.ru,important
 ||goto2024.ru^
 ||mobihobby.ru/img/sys/dot_hor_bl.gif^$image,domain=mobihobby.ru,redirect=1x1-transparent.gif,important
 ||mail.ru/grstat$important,redirect=empty
@@ -1853,7 +1720,7 @@ $cookie=remixstid
 ||figma.com^$removeparam=tracking_session_id
 ||windowsru.com/js/a.js^$script,domain=windowsru.com,important
 ||windowsru.com/pwk.phtml^$script,domain=windowsru.com,important
-/ajax/*/events$xhr,domain=auto.ru,important,redirect=empty
+/ajax/*/events$xhr,domain=auto.ru,important
 autoru-frontend/fingerprintjs_$script,domain=auto.ru,redirect=noopjs
 autoru-frontend/AdminsMarketingPopup_$script,domain=auto.ru,redirect=noopjs
 ||assets.oldversion.s3.amazonaws.com/bundles/oldversionsite/images/theme/icons/google-plus-icon.gif^$image,domain=oldversion.com.ru|oldversion.com
@@ -1861,8 +1728,8 @@ autoru-frontend/AdminsMarketingPopup_$script,domain=auto.ru,redirect=noopjs
 ||discord.com/error-reporting-proxy/
 ||xstat.gazeta.bo^
 ||statix.business-gazeta.ru/js/components/rightArticleBanner.js$script,domain=business.gazeta.com
-||statix.business-gazeta.ru/js/components/metrics.js$script,domain=business.gazeta.com,redirect=noopjs
-||weacom.ru/static/js/metrika.js^$script,domain=weacom.ru,redirect=metrika-yandex-watch
+||statix.business-gazeta.ru/js/components/metrics.js$script,domain=business.gazeta.com
+||weacom.ru/static/js/metrika.js^$script,domain=weacom.ru
 ||err.ee/api/geoblock/
 ||discord.com/api/v*/promotions
 ||prebid.scope3.com^$important,redirect=prebid-ads
@@ -1894,28 +1761,25 @@ $cookie=fpm_visit,important
 $cookie=fpm_referer,important
 ||relap.io^$important,third-party,domain=~relap.io
 ||servicebox.ru/js/banners.js$script,domain=servicebox.ru,redirect=noopjs
-||servicebox.ru/js/metrika-ya.$script,domain=servicebox.ru,redirect=metrika-yandex-watch
-/metrika-ya.min.js$redirect=metrika-yandex-watch
-/metrika-ya.$redirect=metrika-yandex-watch
+||servicebox.ru/js/metrika-ya.$script,domain=servicebox.ru
+/metrika-ya.min.js
+/metrika-ya.
 ||servicebox.ru/js/socials.js$script,domain=servicebox.ru
-!
 ||stat.media^$important
-*/*/event/^$xhr,ping,domain=adguard.com|adguard.info|adguard.app|adguard-vpn.*|adguard-dns.io|adguardaccount.net|adguardaccount.*|ad-guard-vpn.xyz|adguardvpn-help.com|adguardvpn-help.info|adguard-wallet.com|adguard-mail.com,important
+! - */*/event/^$xhr,ping,domain=adguard.com|adguard.info|adguard.app|adguard-vpn.*|adguard-dns.io|adguardaccount.net|adguardaccount.*|ad-guard-vpn.xyz|adguardvpn-help.com|adguardvpn-help.info|adguard-wallet.com|adguard-mail.com,important
 ||overclockers.ru/assets/lazy_clear.gif^$image,domain=overclockers.ru,redirect=1x1-transparent.gif
-! $cookie=qrator_ssid,important  (07.02.26: Защита от ДДос, из-за блокировки не заходит на сайты, где установлена защита от CURATOR)
 ||rt*.cackle.me/ws/cc$websocket
 /*.mp3^$media,domain=kod.ru,redirect=noopmp3-0.1s
 ||ffont.ru/image/vk_ic.png^$image,domain=ffont.ru
-||itechinfo.ru/modules/statistics/statistics.php^$xhr,domain=itechinfo.ru
-/.ghost/analytics/api/v*/page_hit?name=analytics_events$xhr,important,redirect=empty
+/.ghost/analytics/api/v*/page_hit?name=analytics_events$xhr,important
 ||telecomtrainer.com/assets/images/5G%206G%20Prime%20Membership%20Telecom.png$image,domain=telecomtrainer.com
 ||gc.onliner.by/assets/openapi.$script,domain=onliner.by|forum.onliner.by,important
 ||browser-update.org^$important
-! megavtogal.com/*.gif^$image,domain=megavtogal.com,redirect=1x1-transparent.gif (04.03.26: Temp disabled)
+! megavtogal.com/*.gif^$image,domain=megavtogal.com (04.03.26: Temp disabled)
 /yastatic/share.js
 /yastatic/es5-shims.$script
 ||buro247.ru/images/pavel/alfabank-*.mp4^$media,domain=buro247.ru,redirect=noopmp4-1s
-! ||buro247.ru/images/pavel/*.mp4^$media,domain=buro247.ru,redirect=noopmp4-1s
+! buro247.ru/images/pavel/*.mp4^$media,domain=buro247.ru,redirect=noopmp4-1s
 ||buro247.ru/js/BnWidgets.$script,domain=buro247.ru,redirect=noopjs,important
 ||gif.verstka.org^$important
 ||mts.ru/api/sitesettings/layout_acceptcookies^$xhr,domain=mts.ru,important
@@ -1926,7 +1790,7 @@ $cookie=fpm_referer,important
 ||mts.ru/content/*/ad.gif^$image,domain=mts.ru,important
 ||err.lenta.ru^$important
 /api/unity-id/v*/$xhr,important
-||megafoncenter.ru/i/footer-bg-dots-*.gif^$image,xhr,domain=megafoncenter.ru,redirect=1x1-transparent.gif
+||megafoncenter.ru/i/footer-bg-dots-*.gif^$image,xhr,domain=megafoncenter.ru
 ||cdn*.saby.ru/!ping/^$xhr,domain=saby.ru,important
 ||cdn*.saby.ru/cdn/Boomerang/$script,domain=saby.ru,important,redirect=noopjs
 ||cdn*.saby.ru/cdn/Maintenance/*/js/checkSoftware.$script,domain=saby.ru,redirect=noopjs
@@ -1950,8 +1814,8 @@ $cookie=fpm_referer,important
 /templates/11klasov/js/share.js^$script,domain=11klasov.net|go.11klasov.net|no.11klasov.net,redirect=noopjs
 /templates/11klasov/images/telegram-icon.svg^$image,domain=11klasov.net|go.11klasov.net|no.11klasov.net
 ||s.livelib.ru/js/main/advert$script,domain=livelib.ru,important
-||livelib.ru/pagespeed_static/$image,domain=livelib.ru,important,redirect=1x1-transparent.gif
-||livelib.ru/main/getcookieagreement^$xhr,domain=livelib.ru,redirect=empty,important
+||livelib.ru/pagespeed_static/$image,domain=livelib.ru,important
+||livelib.ru/main/getcookieagreement^$xhr,domain=livelib.ru,important
 ||livelib.ru/main/canshowpush^$xhr,domain=livelib.ru,important
 ||livelib.ru/main/viewed^$xhr,domain=livelib.ru,important
 ||promo.livelib.ru/js/load$script,domain=livelib.ru,redirect=noopjs,important
@@ -2003,29 +1867,27 @@ $cookie=showed_vkid_onetap,important
 $cookie=si_p_user_stat,important
 ||api.viqeo.tv/v*/data/track
 ||hawky.pcgamer.com^$important
-! motivtelecom.ru/*.gif^$image,domain=motivtelecom.ru,redirect=1x1-transparent.gif,important (04.03.26: Temp disabled)
-!
+! motivtelecom.ru/*.gif^$image,domain=motivtelecom.ru,important (04.03.26: Temp disabled)
 ||asus.com/*/js/mPulse/$script,domain=asus.com,important,redirect=noopjs
-$removeparam=redirected
+$document,removeparam=redirected
 ||sentry.algoritmika.su^$important
-||algoritmika.org/api/gdpr/get-decision?fingerprint=$xhr,domain=algoritmika.org,redirect=empty
+||algoritmika.org/api/gdpr/get-decision?fingerprint=$xhr,domain=algoritmika.org
 ||storage-asset.msi.com/global/js/ccc_config.js^$script,domain=msi.com,redirect=noopjs
 ||storage-asset.msi.com/frontend/js/gaeventdirectpush.js^$script,domain=msi.com,redirect=noopjs
 $document,removeparam=kaspr
 ||sentry.sbercloud.tech^$important
 ||sentry.papajohns.ltd^$important
 ||sync.ad-cdek.ru^$important
-||api.cloud.ru/analyticsgateway/v*/$domain=cloud.ru,important,redirect=empty
+||api.cloud.ru/analyticsgateway/v*/$domain=cloud.ru,important
 ||s.vtb.ru/mf/mf_*_ads/*/$script,css,domain=online.vtb.ru
 ||h.vtb.ru/projects/vtbfl/models/sapphirePushNotificationBanner/$xhr,domain=online.vtb.ru
 ||online.vtb.ru/msa/api-gw/private/loya/loya-sdv/counters/$xhr,domain=online.vtb.ru
-||consultant.ru/cookies/$xhr,domain=consultant.ru,redirect=empty,important
+||consultant.ru/cookies/$xhr,domain=consultant.ru,important
 ||habr.com/stats/$ping,xhr,domain=habr.com,redirect=empty,important
 ||portal-sentry-v2.vk.team^$important
 ||vkcs-scripts.mrgcdn.ru/master/app-*.js^$script,domain=cloud.vk.com,redirect=noopjs
 ||adthrive.com^$third-party,domain=~adthrive.com,important
 ||videoplayerhub.com^$important
-! cookie=qrator_msid,important (07.02.26: Защита от ДДос, из-за блокировки не заходит на сайты, где установлена защита от CURATOR)
 ||static.aio.media/v*/loader.js^$script,third-party,domain=~aio.media,important
 ||meatydime.com^$important
 ||api-router.kaspersky-labs.com/pulse/rum/$ping,domain=kaspersky.ru,important
@@ -2033,13 +1895,13 @@ $document,removeparam=kaspr
 ||comss.ru/js/report.js^$script,domain=comss.ru,redirect=noopjs
 $cookie=ahoy_visitor,important
 $cookie=ahoy_visit,important
-||lc.rt.ru/backend/packs/yandex_metrika-$script,domain=lc.rt.ru,redirect=metrika-yandex-watch,important
+||lc.rt.ru/backend/packs/yandex_metrika-$script,domain=lc.rt.ru,important
 ||intel.com$document,removeparam=fromnotif
 ||api.telesputnik.ru/api/post-view^$xhr,domain=telesputnik.ru,important
 ||orbit-zenith.com^
 ||api.telesputnik.ru/storage/images/ads/$image,domain=telesputnik.ru
 ||stat.api.2gis.ru^$important
-||stat.api.2gis.*^$important
+||stat.api.2gis.*^
 ||rtings.com^$cookie=page-history,important
 ||rtings.com^$cookie=current-pageviews,important
 $cookie=BITRIX_SM_OT_LAST_VISIT,important
@@ -2059,12 +1921,12 @@ $cookie=BITRIX_SM_OT_GUEST_ID,important
 ||privacy.paramount.com^$important
 ||spylog.com^$third-party,important
 ||at.cbsi.com^
-||rknweb.ru/bitrix/asests/js/sharer.$script,domain=rknweb.ru,redirect=noopjs
+||rknweb.ru/bitrix/asests/js/sharer.$script,domain=rknweb.ru
 ||*.*/#^$image,xhr
 ||esm.apteka-april.ru^$important
 ||rossiya-airlines.ru/local/templates/rossiya_airlines/tpl/img/*_grey.svg^$image,domain=rossiya-airlines.ru
-||uralairlines.ru/ajax.php?component=cookies_attention$xhr,domain=uralairlines.ru,redirect=empty,important
-||s7.ru/api/v*/geo/httpDefineCookie^$script,domain=s7.ru,redirect=empty,important
+||uralairlines.ru/ajax.php?component=cookies_attention$xhr,domain=uralairlines.ru,important
+||s7.ru/api/v*/geo/httpDefineCookie^$script,domain=s7.ru,important
 ||1prime.ru^$cookie=abtestcit3
 ||1prime.ru^$cookie=ab_amb2_smrz,important
 ||service.banki.ru^$important
@@ -2075,11 +1937,10 @@ $cookie=BITRIX_SM_OT_GUEST_ID,important
 ||kargo.com^$third-party,important
 ||acint.net^$important
 ||api-router.kaspersky-labs.com/logger*/metrics/
-! kaspersky.antivirus.lv/images/i/px.gif^$image,domain=kaspersky.antivirus.lv,redirect=1x1-transparent.gif,important
-||antivirus.lv/images/i/px.gif^$image,domain=antivirus.lv|kaspersky.antivirus.lv,redirect=1x1-transparent.gif,important
-!||tyuiu.ru/*-*-*-*-*/^*$script,domain=tyuiu.ru
+||antivirus.lv/images/i/px.gif^$image,domain=antivirus.lv|kaspersky.antivirus.lv,important
+! tyuiu.ru/*-*-*-*-*/^*$script,domain=tyuiu.ru
 ||yahoo.com/_nca/pushly/sdk-$script,domain=yahoo.com,redirect=noopjs
-||s.yimg.com/cv/apiv*/as/cb/cb_$script,domain=yahoo.com,redirect=noopjs
+! s.yimg.com/cv/apiv*/as/cb/cb_$script,domain=yahoo.com,redirect=noopjs
 ||geo.yahoo.com^$important
 ||chartbeat.net^$important,third-party,domain=~chartbeat.net
 $cookie=trackingId
@@ -2099,19 +1960,16 @@ $removeparam=yadiscount
 ||ma.chitai-gorod.ru^$important
 ||web-agr.chitai-gorod.ru/web/api/v*/track-visit^$xhr,domain=chitai-gorod.ru,important
 ||*-agr.chitai-gorod.ru/*/api/v*/track-visit^$xhr,domain=chitai-gorod.ru
-! cnt.my/async/track/
+||cnt.my^$important.domain=~cnt.my
 ||gdeslon.ru^$important,third-party,domain=~gdeslon.ru
 ||assets*.static*-sima-land.com/tag-manager/*/$script,domain=sima-land.ru,important,redirect=noopjs
 ||oko.sima-land.ru^$important
-!
 ||stacks.vk-portal.net^$important
 ||lug-info.ru/i/telegram-subscribe.avif$image,domain=lug-info.ru
 ||lug-info.ru/views_counter/$image,domain=lug-info.ru,important
 ||lug-info.ru/ajax/telegram/$xhr,domain=lug-info.ru
-! ynuf.aliapp.org^
-! ynuf.aliapp.org/saveWb.json
-! *$removeparam=__rr
-||proxydocker.com/template/img/blank.gif^$image,domain=proxydocker.com,redirect=1x1-transparent.gif,important
+||ynuf.aliapp.org^
+||proxydocker.com/template/img/blank.gif^$image,domain=proxydocker.com,important
 ||savefrom.net/build/js/basicMetricsTracking.js$script,domain=savefrom.net,important
 ||savefrom.net/build/js/experimentLoader.js$script,domain=savefrom.net,important
 ||savefrom.net/build/js/chunk*web-vitals.js$script,domain=savefrom.net,important
@@ -2131,7 +1989,6 @@ $removeparam=yadiscount
 ||wondershare.com.*^$cookie=ws_download,important
 ||s3.amazonaws.com/www-itopvpn-com/blog/20251014/1760436001706798.png^$image,domain=ru.iobit.com|iobit.com|*.iobit.com
 /wp-content/themes/reflectormedia-universalis/assets/images/*/google-preferred-source-badge-$image
-! windowsreport.com/wp-content/themes/reflectormedia-universalis/assets/images/*/google-preferred-source-badge-$image,domain=windowsreport.com
 $cookie=mwai_session_id,important
 /wp-content/plugins/perfmatters/vendor/fastclick/pmfastclick.$script
 /pmfastclick.min.js
@@ -2160,7 +2017,7 @@ $cookie=/_LAST_VISIT/,important
 ||data4.net^$important
 !
 ||sentry.adspower.com^$important
-/yandexTag.js$script,important,redirect=metrika-yandex-tag
+/yandexTag.js$script,important
 ||matrixmobile.ru/static/metrics/$script,domain=matrixmobile.ru,redirect=noopjs,important
 ! skylink.ru/63eb83bd52230177f7b01662.js$script,domain=skylink.ru,redirect=noopjs (04.03.26: Temp disabled)
 ||qoopler.ru^$important
@@ -2191,7 +2048,7 @@ _pagespeed_beacon
 ||analytics.alloka.ru^$important
 ||ortoatlant.ru/image/lk_klk.png^$image,domain=ortoatlant.ru
 $cookie=/*_referrer/,important
-/wp-content/plugins/wp-yandex-metrika/$script,important,redirect=metrika-yandex-watch
+/wp-content/plugins/wp-yandex-metrika/$script,important
 ||planeta-orto.ru/files/zvonok.jpg^$image,domain=planeta-orto.ru
 ||mail.ru^$cookie=mrcu
 ||privacy-center.org^$important
@@ -2263,7 +2120,6 @@ $document,removeparam=is_autologin_ya
 ||mediascope.mail.ru^$important
 ||alt-xray.imgsmail.ru^$important
 ||advmusic.com^
-! ||naydex.net^$important
 ||1l-hit.mail.ru^
 ||1l-view.mail.ru^
 ||1link.mail.ru^
@@ -2307,8 +2163,6 @@ $document,removeparam=is_autologin_ya
 ||test.rutube.ru^$important
 -pclog.3u.com^$important
 ||updater.3u.com/3utools/configs/whitelist/whitelist_*.xml$app=3uTools.exe
-!
-!
 /ot-custom.js$important
 ||evergage.com^
 ||cdn.evgnet.com/beacon/$script
@@ -2323,7 +2177,7 @@ $document,removeparam=is_autologin_ya
 ||sentry.amediateka.tech^$important
 ||lkoi3q.ru^
 ||stat.amediateka.ru^$important
-||gtm.amediateka.tech^$important,redirect=googletagservices-gpt
+||gtm.amediateka.tech^$important
 ||app-minsk.by/files/js/yandex_ecommerce.js^$script,domain=app-minsk.by
 ||vseinstrumenti.ru/api/sitev*/collector$xhr,domain=vseinstrumenti.ru,important
 /static/cache/?url=https://mc.yandex.*/*
@@ -2331,16 +2185,13 @@ $document,removeparam=is_autologin_ya
 ||convertio.co/js/track$xhr,domain=convertio.co
 ||fuseplatform.net/telemetry/
 ||goodgame.ru/api/*/log/$xhr,domain=goodgame.ru,redirect=empty,important
-||goodgame.ru/images/blank.gif^$image,domain=goodgame.ru,redirect=1x1-transparent.gif
+||goodgame.ru/images/blank.gif^$image,domain=goodgame.ru
 ||goodgame.ru/js/advert.js$script,domain=goodgame.ru,redirect=noopjs,important
 ||vmetrics.goodgame.ru^$important
-! - *$removeparam=_rsc
 ||pikabu.ru/s/games_showcase/*/$image,domain=pikabu.ru
 ||pikabu.ru/ajax/save_visited_stories.php^$xhr,domain=pikabu.ru
 ||pikabu.ru/s/2025/08/26/14/2edvlj6h.png^$image,domain=pikabu.ru
 ||udbdf.apkpure.net^$important
-!
-!
 ||tourdom.ru/_ad/$script,domain=tourdom.ru
 ||tourdom.ru/_nuxt/img/1920X1080_Pac_EJ.515829a.jpg^$image,domain=tourdom.ru
 ||habr.com/img/promo-banner.webp^$image,domain=habr.com
@@ -2358,14 +2209,14 @@ $document,removeparam=is_autologin_ya
 ||static.pn.am/images/fb.gif^$image,domain=panarmenian.net
 ||a.sputniknews.com^$important
 ||livetex.ru/js/client.js$third-party,domain=~tele2.ru|~linline-clinic.ru|~lg.com|~t2.ru
-||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/Sparrow*.$script,important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru,redirect=noopjs
-||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/Quotic*.$script,important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru,redirect=noopjs
+||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/Sparrow*.$script,important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru|172.ru,redirect=noopjs
+||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/Quotic*.$script,important,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru|172.ru,redirect=noopjs
 ||quotiq.ru/widget.js^$third-party,script
 ||appteka.store/api/*/events/$xhr,domain=appteka.store
 ||oren1.ru/api/banner$xhr,domain=oren1.ru
 /api/articles?filter[is_super_promotion]=1&$xhr,domain=oren1.ru|gorodkirov.ru|navigator-kirov.ru|pg11.ru|pg12.ru|pg13.ru|pg21.ru|prochepetsk.ru|prodzer.ru|progorod33.ru|progorod43.ru|progorod58.ru|progorod59.ru|progorod62.ru|progorod76.ru|progorodnn.ru|progorodnsk.ru|progorodsamara.ru|progoroduhta.ru|pgn21.ru
 /bs/sm^$xhr,domain=oren1.ru|pgn21.ru|gorodkirov.ru|navigator-kirov.ru|pg11.ru|pg12.ru|pg13.ru|pg21.ru|prochepetsk.ru|prodzer.ru|progorod33.ru|progorod43.ru|progorod58.ru|progorod59.ru|progorod62.ru|progorod76.ru|progorodnn.ru|progorodnsk.ru|progorodsamara.ru|progoroduhta.ru
-||resources.blogblog.com/img/blank.gif^$image,redirect=1x1-transparent.gif
+||resources.blogblog.com/img/blank.gif^$image
 ||api.s.mindbox.ru^$important,domain=~mindbox.ru,third-party
 ||stat.tildaapi.com^$important
 ||ipcheck.ing/res/thordata/$image,domain=ipcheck.ing
@@ -2396,8 +2247,8 @@ $document,removeparam=is_autologin_ya
 ||api.impact.com.cdn.cloudflare.net^
 ||analytics.twitter.com^
 ||tenor.googleapis.com^
-/clear.gif$domain=notebookcheck-ru.com|notebookcheck-*.com|notebookcheck.com,redirect=1x1-transparent.gif
-! ||juniper.net/*/*/*/detail.cookielaw.html
+/clear.gif$domain=notebookcheck-ru.com|notebookcheck-*.com|notebookcheck.com
+||juniper.net/*/*/*/detail.cookielaw.html
 ||analytics-sg.tiktok.com^
 $cookie=TSDK_trackerSessionId,important
 ||club-on-air-notifier.dns-shop.ru^
@@ -2421,14 +2272,11 @@ $cookie=TSDK_trackerSessionId,important
 ||vk.*/adv_info.php
 ||vk.*/al_page.php?act=seen
 ||vk.*/ads_rotate.php
-! vk.*/wkview.php?act=
 ! calls.okcdn.ru/fb.do
 ||static.vk.*/vkid/*/6c87bab03efe1ee9384267fcd5a4a752.png^$image,domain=vk.com|vk.ru
 /stories-perf-metrics.$script,domain=vk.ru|vk.com|vk.me,redirect=noopjs
 ||vk.*/easter-eggs
 ||api.vk.*/method/adsint.registerAdEvents
-!
-!
 ||sentry.mvk.com^$important
 ||cpg.money.mail.ru^
 ||consentmanager.net^
@@ -2452,6 +2300,8 @@ vip.gophersport.com$image
 ||adpushup.com^$third-party,domain=~adpushup.com,important
 ||zadelom.ru/action/register_visit$domain=zadelom.ru
 ||cudy.net^$third-party,domain=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
+! openwrt local $third-party,domain=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
+! * wrt local $third-party,domain=~localhost|~127.0.0.1|~[::1]|~0.0.0.0|~[::]|~local
 ||vk.*/ads_light.php$important
 ||vkplay.ru/tracker
 ||mail.ru/k$redirect=empty
@@ -2478,7 +2328,6 @@ $document,xhr,removeparam=autoplay,domain=vkvideo.ru|ok.ru|player.vimeo.com
 ||my.mail.ru/*/stat/$domain=my.mail.ru
 ||my.mail.ru/*/user/astat$domain=my.mail.ru
 ||content-*.foto.my.mail.ru/corp/app-pic-history/_myapps/$image,domain=my.mail.ru
-!
 ||yappy.media/_next/image?url=%2Fimages%2Fdonwload-top-background.png$image,domain=yappy.media
 ||wibes.ru/api/get-ip$domain=wibes.ru
 ||cdn.wbbasket.ru/api/v*/upstreams$domain=wibes.ru
@@ -2523,11 +2372,11 @@ $cookie=__fingerprint__,important
 $cookie=BITRIX_MPS_GUEST_ID
 $cookie=BITRIX_MPS_LAST_VISIT
 ||*analytics.t2.ru^$important
-/templates/*/images/px.gif$image,redirect=1x1-transparent.gif
+/templates/*/images/px.gif$image
 ||svyazon.ru/api/v*/banner-type$xhr,domain=svyazon.ru
 ||cdn.svyazon.ru/upload/files/image/banner-image-id/$image,domain=svyazon.ru
-||static.browser.mi-img.com/mistat-data/onetrack/$script,redirect=noopjs
-||cdn.*.fds.api.mi-img.com/*/static/static/js/firebase$script,domain=mi.com|xiaomi.com,redirect=noopjs
+||mi-img.com/mistat-data/onetrack/$script
+||mi-img.com/*/static/static/js/firebase$script,domain=mi.com|xiaomi.com
 ||cdn.jsdelivr.net/gh/ad-shield/*$script,third-party,redirect=noopjs
 ||nowmodulo.com^$important
 ||data.sec.miui.com^$important
@@ -2539,14 +2388,14 @@ $cookie=BITRIX_MPS_LAST_VISIT
 ||*gtm.hacklix.com^$important
 ||lapsha.media/storage/uploads/2026/03/max-banner-v-stati.jpg^$image,domain=lapsha.media
 ||stat-api.gismeteo.net^
-||static-web.likeevideo.com/as/common-static/libs/hive-myTrack.likee.ru.js^$script,domain=likee.video,redirect=noopjs
+||likeevideo.com/as/common-static/libs/hive-myTrack.likee.ru.js^$script,domain=likee.video,redirect=noopjs
 ||api.like-video.com/likee-activity-flow-api/user/getCountry$xhr,domain=likee.video
 ||notif.services.livejournal.com^
 ||l-shrcnt.livejournal.net^
-! 04.03.26: Взято отсюда: [https://github.com/AdguardTeam/AdguardFilters/issues/226217]
+! 04.03.26: [https://github.com/AdguardTeam/AdguardFilters/issues/226217]
 ||bdtelemetry.amazon^
 !
-/sgtm/gtm.js$redirect=googletagservices-gpt,important
+/sgtm/gtm.js$important
 ||api-qa.diginetica.net^$third-party
 ||api-statist.dev-tcsgroup.io^
 /zdconsent.js
@@ -2569,7 +2418,7 @@ $removeparam=mt_click_id
 ||stat.online.sberbank.ru^
 ||tradplusad.com^
 ||otvet.mail.ru/api/topic/feed/vk/video$xhr,domain=otvet.mail.ru,redirect=empty
-||sweb.ru/common/img/blank.gif$image,domain=sweb.ru,redirect=1x1-transparent.gif
+||sweb.ru/common/img/blank.gif$image,domain=sweb.ru
 ||nds.nokia.com/uaprof
 ||cs44.pikabu.ru^
 ||check-host.net/ip/widget.js^$script,domain=check-host.net,important,redirect=noopjs
@@ -2601,7 +2450,7 @@ _banner.swf
 ||media.kasperskydaily.com/wp-content/uploads/sites/90/2025/05/23000922/900%D1%85945Rob_*.gif^$image,domain=kaspersky.ru|kaspersky.com
 ||character.ai/scripts/googlefc-$script,domain=character.ai
 ||sentry.timeweb.cloud^$important
-/yandexMetrikaCounter.js$redirect=metrika-yandex-watch
+/yandexMetrikaCounter.js
 ||timeweb.cloud/landing-api/cms/cookie
 /roistat.js
 ||vk.*/js/api/openapi.js$script,domain=cloud.vk.com
@@ -2610,7 +2459,7 @@ _banner.swf
 ||metrics-logger.spot.im^$important
 ||direct-events-collector.spot.im^$important
 ||static.kod.ru/scripts/fslightbox.js^$script,domain=kod.ru
-||serveradmin.ru/watch.js^$script,domain=serveradmin.ru,redirect=metrika-yandex-watch
+||serveradmin.ru/watch.js^$script,domain=serveradmin.ru
 ||serveradmin.ru/wp-content/uploads/2025/04/mikro-$image,domain=serveradmin.ru
 ||serveradmin.ru/wp-content/uploads/2025/09/mikro-$image,domain=serveradmin.ru
 ||serveradmin.ru/wp-content/uploads/2025/05/regru-logo-color-4-2.png^$image,domain=serveradmin.ru
@@ -2639,17 +2488,17 @@ _banner.swf
 ||serverspace.ru/wp-content/uploads/2023/05/vpn-server-$image,domain=serverspace.ru
 ||serverspace.ru/assets/v*/js/custom-block-loader.$script,domain=serverspace.ru
 ||serverspace.ru/ajax/$xhr,domain=serverspace.ru
-||events.telega.*^
-||213.180.*.*^$network,app=ir.ilmili.telegraph
+! events.telega.*^ F
+213.180.*.*^$network,app=ir.ilmili.telegraph
 ||resources.blogblog.com/img/blank.gif$redirect=1x1-transparent.gif
-/yandex-metrika.js$redirect=metrika-yandex-watch
+/yandex-metrika.js
 ||hotbot.ai^$third-party,domain=~hotbot.ai
 ||stellarlabs.ai^$third-party,domain=~stellarlabs.ai
 ||metro.sentry.beta.agency^$important
 ||sentry-ingest.kuper.ru^$important
 /dfp_page$script,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru,redirect=noopjs
-||s.rbk.ru/*/common/common-*/scripts/build/fn/_lozad.js^$script,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru,redirect=noopjs
-||s.rbk.ru/*/common/common-*/scripts/build/fn/_stickyBlock.js^$script,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru,redirect=noopjs
+/*/common/common-*/scripts/build/fn/_lozad.js^$script,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru,redirect=noopjs
+/*/common/common-*/scripts/build/fn/_stickyBlock.js^$script,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru,redirect=noopjs
 tildastat-*.$script,redirect=noopjs
 ||facebook.com/impression.php/
 ||stat.tildacdn.com^
@@ -2676,7 +2525,7 @@ about:blank^$domain=greynoise.io
 ||banki.ru/mybanki/api/v*/send-event-batch^$domain=banki.ru
 ||securitylab.ru/img/detailed/tg.svg^$image,domain=securitylab.ru
 ||securitylab.ru/js/infinity-artile-scroll.js^$script,domain=securitylab.ru,redirect=noopjs
-||b.stripecdn.com/stripethirdparty-srv/assets/v*/GoogleTagManager.html$domain=stripe.com
+||b.stripecdn.com/stripethirdparty-srv/assets/v*/GoogleTagManager.html
 ||stripe.com/cookie-settings/$domain=stripe.com,redirect=empty
 ||habr.com/kek/v*/ad_pixles$xhr,domain=habr.com,redirect=1x1-transparent.gif
 ||mail.hosting101.ru/_misc/hoster_ru_$image,domain=hosting101.ru
@@ -2690,23 +2539,22 @@ about:blank^$domain=greynoise.io
 ://ant.sberbank.ru^$important
 ://cdnflow.ru^
 /common/*/js/dynatrace.js^$script,domain=sberbank.ru|sberbank.com|sber.ru,redirect=noopjs
-! akashi.vk-portal.net/api/v*/nel$redirect=empty
-||vk.*/browser_reports$redirect=empty
+||vk.*/browser_reports
 /videos1234/other/
 /xray.|$script,domain=mail.ru|*.mail.ru,redirect=noopjs
-/themes/*/*/spacer.gif$image,redirect=1x1-transparent.gif
+/themes/*/*/spacer.gif$image
 ||js.hostingradio.ru/melon/melon-player-ad.js^$script,redirect=noopjs,important
 ||sentry.walletbot.me^$important
 ||analytics.ff.avast.com^
 ||config-factory.com^$important
-||sweb.ru/common/css/img/blank.gif^$image,domain=sweb.ru,redirect=1x1-transparent.gif
+||sweb.ru/common/css/img/blank.gif^$image,domain=sweb.ru
 ||otvet-front.cdn-vk.net/*/_nuxt/AdvertBlockInFeedMultiple.$css,domain=otvet.mail.ru,redirect=noopcss
 ||otvet-front.cdn-vk.net/*/_nuxt/VkVideo.$css,domain=otvet.mail.ru,redirect=noopcss
 ||reuters.com/pf/resources/dist/ads/$script,domain=reuters.com,redirect=noopjs,important
 ||cs45.pikabu.ru/ev.php$domain=pikabu.ru
 ||cs16.pikabu.ru/s/2026/03/31/11/zkxsjtw3.jpg^$image,domain=pikabu.ru
 ||nnmstatic.win/forum/misc/js/share.js^$script,domain=nnmclub.to,redirect=noopjs
-://cdn.yandex.net^$app=free.vpn.proxy.secure|com.zoogvpn.android|com.freevpnplanet|com.free.tiptop.vpn.proxy|free.vpn.unblock.proxy.turbovpn
+://cdn.yandex.net^$app=free.vpn.proxy.secure|com.zoogvpn.android|com.freevpnplanet|com.free.tiptop.vpn.proxy|free.vpn.unblock.proxy.turbovpn|com.free.vpn.planet.tv
 ://rutube.ru^$app=com.zoogvpn.android
 ||ximitime.com/wp-content/themes/xiaomiuiwp/assets/psmemeos.gif^$image,domain=ximitime.com
 ||metrics*.data.hicloud.com^$important
@@ -2737,7 +2585,7 @@ about:blank^$domain=greynoise.io
 ||prosmart.by/templates/it_drive_ps/images/social/$image,domain=prosmart.by
 ||profitablecpm*.com^$all
 ||madcpms.com^
-||redditstatic.com/shreddit/sentry-$script,domain=reddit.com|redd.it,redirect=noopjs
+! - redditstatic.com/shreddit/sentry-$script,domain=reddit.com|redd.it,redirect=noopjs
 ||radar.cloudflare.com/api/analytics
 ||sierra.chat/*/api/events
 ||sgtm.beget.com^$important
@@ -2766,10 +2614,10 @@ about:blank^$domain=greynoise.io
 ||apollo.archive.org^
 ||relay.api.2gis.*^$important
 ||trace-flow.ru^
-||rbc.ru/api/rbcnews/*/social-networks/$xhr,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru,redirect=empty
-||rbc.ru/api/rbcnews/v*/topline-branding$xhr,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru,redirect=empty
-||rbc.ru/api/rbcnews/v*/newsfeed-block$xhr,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru,redirect=empty
-||rbc.ru/api/rbcnews/v*/publisher/main_for_live_timer$xhr,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru,redirect=empty
+||rbc.ru/api/rbcnews/*/social-networks/$xhr,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru
+||rbc.ru/api/rbcnews/v*/topline-branding$xhr,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru
+||rbc.ru/api/rbcnews/v*/newsfeed-block$xhr,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru
+||rbc.ru/api/rbcnews/v*/publisher/main_for_live_timer$xhr,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru
 ||rbc.ru/api/*/second-wirc/*/*?*$xhr,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru
 ||rbc.ru/api/rbcnews/v*/get-read-more/interesting_on_rbc/$xhr,domain=rbc.ru|sportrbc.ru|autonews.ru|rbcautonews.ru|rbclifemedia.ru
 ||rbclifemedia.ru^$cookie=/utmReferrer|xrft|splituid/
@@ -2808,9 +2656,6 @@ about:blank^$domain=greynoise.io
 ||notion.site/api/v*/ping$redirect=noopjson
 /v*/rgstr?k=client-$xhr,redirect-rule=noopjson
 ||assets.twitch.tv/assets/cookie_pink-$image,domain=twitch.tv
-! assets.twitch.tv/assets/features.ads.components.dsa-wizard.components.$script,domain=twitch.tv,redirect=noopjs
-! assets.twitch.tv/assets/features.ads.components.client-side-video-ads.instream-and-vertical-video-ad-player-$script,domain=twitch.tv,redirect=noopjs
-! assets.twitch.tv/assets/features.ads.components.client-side-video-ads.instream-and-vertical-video-ad-player-$css,domain=twitch.tv,redirect=noopcss
 ||stats.live-video.net^$important
 ||intake-analytics.wikimedia.org^
 ||archive.org/services/donations/banner.php$domain=archive.org
@@ -2826,7 +2671,7 @@ about:blank^$domain=greynoise.io
 ||comss.ru/pagehit.php$domain=comss.ru,redirect=noopjson
 ||market-backend.api.2gis.*/*/realty/items?$xhr,domain=2gis.ru|2gis.*
 /gtaAdsBannersSlider.$script,domain=2gis.ru|2gis.*,redirect=noopjs,important
-/images/lazy/base_lazy_image.gif$image,redirect=1x1-transparent.gif
+/images/lazy/base_lazy_image.gif$image
 ||sentry.np-internal.ru^$important
 /partytown-*.js
 /partytown.js
@@ -2873,7 +2718,7 @@ about:blank^$domain=greynoise.io
 ||check-host.net/images/avahosting*.svg
 ||audioeye.com^
 ||twin.mentat.su^
-$csp=upgrade-insecure-requests,domain=ocsp.digicert.com|c.lencr.org|crl.usertrust.com|ocsp.globalsign.com|crl.globalsign.com|ocsp*.globalsign.com|secure.globalsign.com|ocsp.comodoca.com|ocsp.intel.com|pki.intel.com|ocsp.pki.goog|c.pki.goog|o.pki.goog|ocsp.*.amazontrust.com|certificates.intel.com|crl*.digicert.com|statusd.digitalcertvalidation.com|api.letsencrypt.org|crl.sectigo.com|crl.verisign.com|crl.trust-provider.com|crl.microsoft.com|ts-crl.ws.symantec.com|ocsp.ws.symantec.com|ts-aia.ws.symantec.com|crl.thawte.com|crl*.ame.gbl|crl.quovadisglobal.com|crl.rootca*.amazontrust.com|crl.rootca.amazontrust.com|crl.gosuslugi.ru|crl*.digicert.com|crl.digicert.com|crl.comodoca.com|symcb.com|msftncsi.com|crl.*.amazontrust.com|ocsp.apple.com|crl.apple.com|ssl-reg.iitrust.ru|crl.gosuslugi.ru|tls*.iitrust.ru|tls1.iitrust.ru|host*.goskey.ru|host1.goskey.ru|nuc-cdp.voskhod.ru|nuc-*.voskhod.ru|crt.harica.gr|crl.harica.gr
+$csp=upgrade-insecure-requests,domain=ocsp.digicert.com|c.lencr.org|crl.usertrust.com|ocsp.globalsign.com|crl.globalsign.com|ocsp*.globalsign.com|secure.globalsign.com|ocsp.comodoca.com|ocsp.intel.com|pki.intel.com|ocsp.pki.goog|c.pki.goog|o.pki.goog|i.pki.goog|ocsp.*.amazontrust.com|certificates.intel.com|crl*.digicert.com|statusd.digitalcertvalidation.com|api.letsencrypt.org|crl.sectigo.com|crl.verisign.com|crl.trust-provider.com|crl.microsoft.com|ts-crl.ws.symantec.com|ocsp.ws.symantec.com|ts-aia.ws.symantec.com|crl.thawte.com|crl*.ame.gbl|crl.quovadisglobal.com|crl.rootca*.amazontrust.com|crl.rootca.amazontrust.com|crl.gosuslugi.ru|crl*.digicert.com|crl.digicert.com|crl.comodoca.com|symcb.com|msftncsi.com|crl.*.amazontrust.com|ocsp.apple.com|crl.apple.com|ssl-reg.iitrust.ru|crl.gosuslugi.ru|tls*.iitrust.ru|tls1.iitrust.ru|host*.goskey.ru|host1.goskey.ru|nuc-cdp.voskhod.ru|nuc-*.voskhod.ru|crt.harica.gr|crl.harica.gr|caissuers.microsoft.com|oneocsp.microsoft.com|ocsp.sectigo.com
 ||umengcloud.com^$important
 ||sec.intl.miui.com^$important
 ||inf.miui.com^$important
@@ -2992,8 +2837,6 @@ otel-trace/otel.$script,redirect=noopjs
 ||torgi.gov.ru/new/assets/tg-banner-$image,domain=torgi.gov.ru
 ||hzakupki.gov.ru/epz/main/public/js/common/empty.js$domain=zakupki.gov.ru
 ||zakupki.gov.ru/static/useractivityrecordplugin/js/recordSupportSystem.js^$script,domain=zakupki.gov.ru,redirect=noopjs
-/modules/statistics/statistics.js$script,redirect=noopjs,domain=~google.com
-||gov.ru^$cookie=GUEST_AUTH,important
 ||gossluzhba.gov.ru/api/metrics-configuration/$xhr,domain=gossluzhba.gov.ru,redirect=noopjson
 ||gossluzhba.gov.ru/health?pageId=*&event=$xhr,domain=gossluzhba.gov.ru
 ||pos.gosuslugi.ru/og/api/v*/widget/ping
@@ -3003,7 +2846,7 @@ otel-trace/otel.$script,redirect=noopjs
 ||svk-native.ru^$important
 ||advertronic.io^$important
 ||2xclick.ru^$important
-/application/data/images/tr.gif^$image,redirect=1x1-transparent.gif
+/application/data/images/tr.gif^$image
 ||vk.com/tunnel
 ||vk.com/api/hole/
 ||sentry.combo.mail.ru^$important
@@ -3156,9 +2999,6 @@ $cookie=jd_pr,domain=quprawholesale.com
 ||s.innovid.com^
 ||tremorhub.com^
 ||d2jjzw81hqbuqv.cloudfront.net^
-||x.com^$cookie=personalization_id
-||x.com^$cookie=guest_id
-||x.com^$cookie=csrf_id
 ||privacy-mgmt.com^$important
 ||mgr.consensu.org^$important
 ||static-tracking.klaviyo.com^$important
@@ -3172,7 +3012,6 @@ $cookie=_vwo_consent
 ||bestchange.ru^$cookie=source
 ||bestchange.biz/unleash/client/metrics
 ||bestchange.biz/unleash?
-||travelask.ru^$cookie=incognito_session_id
 ||travelask.ru/api/v*/banner_link_toolbar$xhr,domain=travelask.ru
 ||telecomdaily.ru/api/ad^$xhr,domain=telecomdaily.ru
 ||viadata.store^$important
@@ -3259,7 +3098,6 @@ $cookie=first_visited_page
 ||ok.ru^$cookie=bci
 ||pulse.videobel.by^
 ||analytics.teleon.tv^
-/statistics/statistics.php
 ||static-api.mediavitrina.ru/v*/epg/*/ad-injections_web.json^$xhr,script,document,xhr,direct=empty
 ||zoologyfibre.com^
 ||cdn.betterbanned.com/dicbloc_$image,domain=betterbanned.com
@@ -3280,7 +3118,6 @@ $document,xhr,removeparam=gtm_debug
 /v*/bulk/report-exposures
 ||frog.wix.com^$important
 .co.rs/kupovina
-!
 ||m3h0da.ru^
 ||tass.ru/loop-tbp/api/v*/caption/$xhr,domain=tass.ru
 ||memedepot.com/api/v*/analytics_events
@@ -3372,21 +3209,12 @@ $cookie=uuid,domain=androidmob.ru|programmy-dlya-android.ru
 ||crowdin.com^$cookie=m_partner
 ||crowdin.com^$cookie=c_partner
 ||embed.bsky.app/static/embed.js^$script,third-party,domain=~bsky.app
-||web.archive.org/web/*.googlesyndication.com/*$domain=web.archive.org
-||web.archive.org/web/*.doubleclick.net/*$domain=web.archive.org
-||api.theins.info:443/proxy/fb/?$xhr
-||api.theins.info:443/proxy/vk/?$xhr
-||api.theins.info:443/proxy/ok/*?$xhr
-||api.theins.info/proxy/fb/?$xhr
-||api.theins.info/proxy/vk/?$xhr
-||api.theins.info/proxy/ok/*?$xhr
 ||frontreport-relay.kontur.host^
 /click-listener.js^$script,domain=kontur.ru,redirect=noopjs
 /sentry-$script,domain=kontur.ru,redirect=noopjs
 ||piano.io^$important
 /ads/styles/all/template/js/clicks.js$script,redirect=noopjs
-! /cron/cron.task.text_reparser.poll_option
-/cron/cron.task.text_reparser.$image,redirect=1x1-transparent.gif
+/cron/cron.task.text_reparser.$image
 ||geojs.io^$third-party
 plg_n3tcookieconsent/js/n3tconsentmanager.$script,redirect=noopjs
 plg_n3tcookieconsent/css/n3tconsentmanager.$css,redirect=noopcss
@@ -3400,14 +3228,12 @@ $cookie=uns
 ||medhills.ru^$important
 ||api.vk.*/method/specials.getEasterEggs
 ||akashi.vk-portal.net^
-! vk.*/usefull.php
-! vk.*/special.php
 ||101.ru/api/common/clientLog$xhr,redirect=nooptext
 ||veseloeradio.ru^$cookie=incomeUrl
 /api/outreach/stat/*/spacer.png$redirect=1x1-transparent.gif
 ||retrofm.ru/_nuxt/AdvertisingBannerRambler.$css,domain=retrofm.ru,redirect=noopcss
 /my-target.js$script
-$removeparam=radiostatistica
+$document,xhr,script,removeparam=radiostatistica
 ||newradio.ru/api/ad-banners$xhr,domain=newradio.ru
 ||newradio.ru$removeparam=fingerprint
 ||static.gazeta.ru/nm2025/js/block_counter_$script,domain=gazeta.ru
@@ -3425,10 +3251,6 @@ $removeparam=radiostatistica
 ||khovar.tj/wicons/.png^$image,domain=khovar.tj
 /rightbanners3$script,domain=ilibrary.ru,redirect=noopjs
 /adplacements3$script,domain=ilibrary.ru,redirect=noopjs
-||wikisource.org^$cookie=WMF-Last-Access
-||wikisource.org^$cookie=WMF-Last-Access-Global
-||wikisource.org^$cookie=GeoIP
-||wikisource.org^$cookie=NetworkProbeLimit
 ||culture.ru/widgets/subscribePopup$script,domain=culture.ru,redirect=noopjs
 ||culture.ru/js/widgets/subscribePopup/index.js$script,domain=culture.ru,redirect=noopjs
 ||culturaltracking.ru^$important
@@ -3552,7 +3374,7 @@ $cookie=/*_SM_TZ/
 ||rapsinews.ru/i/svg/max.svg^$image,domain=rapsinews.ru
 ||rapsinews.ru/i/svg/dzen.svg^$image,domain=rapsinews.ru
 ||rapsinews.ru/i/svg/rutube.svg$image,domain=rapsinews.ru
-||rapsinews.ru/i/clear.gif^$image,domain=rapsinews.ru,redirect=1x1-transparent.gif
+||rapsinews.ru/i/clear.gif^$image,domain=rapsinews.ru
 ||rapsinews.ru/i/bookmarks/$image,domain=rapsinews.ru
 ||assets.efilli.com^$third-party,important
 /efilli_config.json^$xhr,redirect=noopjson
@@ -3561,7 +3383,6 @@ $cookie=/*_SM_TZ/
 ||bip.com^$cookie=Path
 ||netmera-web.com^$important
 ||mts.ru^$cookie=StickyID
-! mts.ru^$cookie=/TS*/
 */flsafety/idpip-
 */gib/*.js^$script
 ||facct.ru^$cookie=gcfids
@@ -3622,12 +3443,13 @@ $cookie=/mp_*_mixpanel/,important
 ||d.ghostery.com^$important
 ! ("C[:]\Program Files (x86)\Intel\Driver and Support Assistant\DSAArcDetect64[.]exe" json https[:]//dsadata[.]intel.com/data/en  "")
 ||dsadata.intel.com^$app=DSAArcDetect64.exe
+! "C[:]\Windows\System32\DriverStore\FileRepository\cui_dch.inf_amd64_*\GfxDownloadWrapper.exe" https[:]//gameplayapi[.]intel[.]com/api/games/getagsgames2/CPU/?AGS "C:\Users\USER\AppData\Local\Intel\Games\Temp\CPU.json" Encoding
+||gameplayapi.intel.com^$app=GfxDownloadWrapper.exe
 !
 /templates/*/*/recommends_mindbox.$script
 ||qntm.it.com^
 ||24ttl.stream^
 /ajax/mindbox/
-! js-agent.newrelic.com
 ||newrelic.com^$important
 ||satfan.info/*/notice.$script,domain=satfan.info,redirect=noopjs
 ||myiptvforum.com/data/assets/logo/transparent.png^$image,domain=myiptvforum.com
@@ -3636,7 +3458,6 @@ $cookie=/mp_*_mixpanel/,important
 /wp-statistics/v*/hit
 ||tveda.ru/assets/advert.js^$script,domain=tveda.ru
 ||alean.ru^$cookie=significant_transition_from_history
-$cookie=laravel_session
 ||tourister.ru/js/push/$script,domain=tourister.ru,redirect=noopjs
 ||data.killbot.ru^
 ||hk.kill-bot.ru^
@@ -3647,10 +3468,8 @@ $cookie=laravel_session
 ||resources.zype.com/bitmovin/analytics/*/bitmovinanalytics$script,redirect=noopjs
 ||resources.zype.com/bitmovin/advertising/*/bitmovinplayer-advertising-$script,redirect=noopjs
 ||tass.ru/_next/static/media/tgf_animated_circle_$image,domain=tass.ru
-! searchengines.guru/fz/st$image,domain=searchengines.guru,redirect=1x1-transparent.gif
-! searchengines.guru/fz/tr$image,domain=searchengines.guru,redirect=1x1-transparent.gif
 ||searchengines.guru/fz/core.js^$script,domain=searchengines.guru
-||static.inopressa.ru/img/b.gif^$image,domain=inopressa.ru,redirect=1x1-transparent.gif
+||static.inopressa.ru/img/b.gif^$image,domain=inopressa.ru
 ||static.inopressa.ru/img/fb.gif^$image,domain=inopressa.ru
 ||static.inopressa.ru/img/lj.gif^$image,domain=inopressa.ru
 ||counter.people.cn^$important
@@ -3717,7 +3536,7 @@ $cookie=trackingToken
 ||tracking.serverguard.pro^$important
 ||candy.systems^*/api/v*/event
 ||cloudparser.ru/widget/$third-party
-/yandex/metrika.js$script,redirect=metrika-yandex-tag
+/yandex/metrika.js$script
 ||podiumgul.ru/upload/CMax/8b5/tfsecwtmgzd36g7bsfm6u8vet3zcea64.png^$image,domain=podiumgul.ru
 ||desport.ru/product/*?__bh_beacon=$ping,domain=desport.ru
 /funnysnowandball.js
@@ -3736,7 +3555,7 @@ $cookie=trackingToken
 ||sentry.baseomni.ru^$important
 /minify.php
 ||PTR-*.intel-port.ru^
-||176.100.243.243^
+176.100.243.243^
 ||damspravku.ru/csp-report$domain=amspravku.ru
 ||lamoda.ru/api/v*/address/ipsearch$domain=lamoda.ru
 /x-api/data/trace/$domain=bybit.com|bybitglobal.com
@@ -3762,9 +3581,8 @@ $cookie=referer_referer
 ||mod.gudok.tel^$third-party
 ||gov.spb.ru/sites/*?callback=
 ||l-stat.livejournal.net/js/*/dist/perfAnalytics.js$script,domain=livejournal.com|*.livejournal.com,redirect=noopjs
-/jw_sigpro/jw_sigpro/includes/images/transparent.gif^$image,redirect=1x1-transparent.gif
+/jw_sigpro/jw_sigpro/includes/images/transparent.gif^$image
 ||culture.ru/api-next/views
-||culture.ru/api-next/personalizations
 ||sentry.astonio.com^$important
 ||rusnka.ru/wp-content/uploads/2024/07/vk.jpg^$image,domain=rusnka.ru
 /csprep.php
@@ -3784,7 +3602,7 @@ $cookie=_shopify_s
 ||monorail-edge.shopifysvc.com^$important
 ||live-events.workers.bsky.app^
 ||ko-fi.com/api/frontend-monitoring/
-$removeparam=amp
+$document,removeparam=amp
 /amp-analytics-$script
 $cookie=mopenpopup
 ||wiki-faces.com/images/logo.png^$image,domain=wiki-faces.com
@@ -3812,7 +3630,6 @@ $cookie=ipzone
 ||cdn.qform.io^
 ||gov.by/scripts/share.js^$script
 /0.png^$image
-||widgets.donation.ru/scripts/platformRedirector/platformRedirector.js$script,domain=golfstreamfond.ru
 ||widgets.donation.ru/scripts/platformRedirector/platformRedirector.js$script
 ||static.att.by/js/watch.js^$script
 ||spb.ru/static/_g/img/banner-$image,domain=spb.ru
@@ -3886,7 +3703,6 @@ $cookie=/_posthog/
 ||hdslb.com/bfs/seed/jinkela/short/reporter-pb/index.js
 /privacy-banner/storefront-banner.js
 ||news.mediametrics.ru^$important,third-party
-! /bitrix/js/main/popup/dist/
 ||*.p.avito.ru^
 ||track.onef.pro^
 ||maam.ru/templates/detskiy-sad/js/counterr.js^$script,domain=maam.ru
@@ -3940,7 +3756,7 @@ $cookie=RBPCS
 /behavior-check.js$script,redirect=noopjs
 /crypto-check.js$script,redirect=noopjs
 ||api.pulscen.apress-barmen.ru/v*/share/banners/?
-||cdn.stpulscen.ru/assets/px-$image,domain=pulscen.ru,redirect=1x1-transparent.gif
+||cdn.stpulscen.ru/assets/px-$image,domain=pulscen.ru
 $cookie=ab__device
 $cookie=ab__ab_ib
 ||instrumentgrad.ru/index.php?dispatch=personal_data.subscribe_policy$xhr,domain=instrumentgrad.ru
@@ -4068,8 +3884,6 @@ $cookie=sf-prs-ss
 ://rok.mail.ru^
 ! -Soon..-
 ! -Soon..-
-! -Soon..-
-! -Soon..-
 ||counter.megagroup.ru^$important
 ||simbadexchange.ru^
 ||libraweb*.tiktok.com/service/*/abtest_config/
@@ -4087,7 +3901,7 @@ $cookie=sf-prs-ss
 $cookie=csm-hit,domain=amazon.com|amazon.co.uk|amazon.de|amazon.co.jp|amazon.ae|amazon.com.au|amazon.com.*|amazon.*
 ||aboutamazon.com/web-push/$script,domain=aboutamazon.com,redirect=noopjs
 ||aboutamazon.com/gca_api/track
-$removeparam=ref_,domain=amazon.com|amazon.co.uk|amazon.de|amazon.co.jp|amazon.ae|amazon.com.au|amazon.com.*|amazon.*
+$document,removeparam=ref_,domain=amazon.com|amazon.co.uk|amazon.de|amazon.co.jp|amazon.ae|amazon.com.au|amazon.com.*|amazon.*
 ||ad-delivery.net^$important
 ||iubenda.com^
 ||tp-em.com^
@@ -4149,7 +3963,7 @@ $cookie=uui
 ||media.net^
 ||dummyimage.com^
 ! - $removeparam=from
-/metrika/script.$script,redirect=metrika-yandex-tag
+/metrika/script.$script
 /api/v*/utm/
 ||anti-malware.ru/sites/all/modules/custom/mobile_banner_ad/$image,domain=anti-malware.ru
 ||anti-malware.ru/files/adm/*.png$image,domain=anti-malware.ru
@@ -4186,8 +4000,8 @@ $cookie=uui
 ||cloudfam.io/api/cf_adflow_pub_data_collector.php$domain=cloudfam.io
 ||cloudfam.io/adflow_visitor_telemetry.php$domain=cloudfam.io
 ||lumberjack.razorpay.com^$important
-$removeparam=ref_url
-$removeparam=ref_domain
+! $document,removeparam=ref_url,domain=~zdrive.to
+! $document,removeparam=ref_domain,domain=~zdrive.to
 ||fp.f6.security^
 ||vtb.ru/projects/vtbfl/files/leopard/leopard1centr.gif^$image,domain=online.vtb.ru
 ||vtb.ru/projects/vtbfl/files/leopard/leopard2centr.gif^$image,domain=online.vtb.ru
@@ -4220,26 +4034,26 @@ $cookie=APP_REFERER
 /cms-cookie-bubble.css
 ||gshdw.cyou^
 ||106.11.25.175^
-||106.11.25.175$network
+106.11.25.175$network
 ||kingdata.ksyun.com^
 ||203.107.1.34^
-||203.107.1.34$network
+203.107.1.34$network
 ||203.119.204.226^
-||203.119.204.226$network
+203.119.204.226$network
 ||203.119.238.240^
 ||203.119.238.240$network
 ||203.107.1.97^
-||203.107.1.97$network
+203.107.1.97$network
 ||203.107.1.1^
-||203.107.1.1$network
+203.107.1.1$network
 ||tmfsdk.m.qq.com^
 ||tmfsdk*.m.qq.com^
-||[240d:c000:2010:1807:6:4969:2ec3:4d1f]$network
+[240d:c000:2010:1807:6:4969:2ec3:4d1f]$network
 ||[240d:c000:2010:1807:6:4969:2ec3:4d1f]^
-||[240d:c000:2010:1807:6:4969:2dfd:b717]$network
+[240d:c000:2010:1807:6:4969:2dfd:b717]$network
 ||[240d:c000:2010:1807:6:4969:2dfd:b717]^
-||43.163.179.38$network
-||43.129.105.3$network
+43.163.179.38$network
+43.129.105.3$network
 ||ccc.sys.miui.com^
 ||installer.xiaomi.com^
 /wp-content/plugins/perfecty-push-notifications/
@@ -4254,7 +4068,7 @@ $cookie=APP_REFERER
 ||tenchat.ru/static/tenchat-ads/
 ||tenchat.ru/tenchat-ads/
 $cookie=KC_TRACE_ID,domain=x5.ru|5ka.ru|perekrestok.ru|vprok.ru
-/yandex_metrika.js$script,redirect=metrica-yandex-watch-tag
+/yandex_metrika.js$script
 /otm-ru-$script
 /otm-com-$script
 /common/*/js/bizone-rsa.js^$script,domain=sberbank.ru|sberbank.com|sber.ru,redirect=noopjs
@@ -4343,7 +4157,7 @@ $cookie=/*_BANNERS/
 ||bnb.by/sse_event
 ||cdn.corpowid.com/assets/icon/cursor.svg$image
 ||ynuf.aliapp.org^
-||aliexpress.$removeparam=spm
+||aliexpress.$document,removeparam=spm
 ||new-retail.ru/upload/iblock/*/*.gif^$image,domain=new-retail.ru
 ||new-retail.ru/upload/iblock/*/*.png.pagespeed.*.webp^$image,domain=new-retail.ru
 ||g.alicdn.com/xtracker/xtracker/
@@ -4376,7 +4190,7 @@ $cookie=refer
 ||data.kill-bot.net^
 ||rtk.promo/api/v*/analytics/
 ||rtk.promo/ws$websocket
-/ya_tag.js$script,redirect=metrika-yandex-tag
+/ya_tag.js$script
 $cookie=HTTP_REFERER
 $cookie=HTTP_USER_AGENT
 /pushNotification/push.js$script
@@ -4388,8 +4202,8 @@ $cookie=sph_s_referer_url
 $cookie=sph_order_referer
 ||dodopizza.ru/api/v*/stories/
 ||car72.ru/design/js/*/push.js^$script,domain=car72.ru
-||analytics.telegram.org^
-||ads.telegram.org^
+! - analytics.telegram.org^
+! - ads.telegram.org^
 ||webcaster.pro/sentry.$script,redirect=noopjs
 ||kontur.ru/*/entity/free_banner/
 $cookie=static.hosting.sticky
@@ -4543,40 +4357,40 @@ $document,removeparam=uuid,domain=dzen.ru
 ||dyf08yha87tii.cloudfront.net^
 ://evenyippee.com^
 ||myinstants.com/analytics/
-||soundboardguys.com/js/reward-ad.js^$script
+||soundboardguys.com/js/reward-ad.js^$script,domain=soundboardguys.com
 ||mega4upload.net/images/p/$image,domain=mega4upload.net
 ||mega4upload.net/js/advertisement.js^$script,domain=mega4upload.net,redirect=noopjs
 ||leadsy.ai^
 /~api/analytics
-||b2bhint.com/api/ads/
-||b2bhint.com/api/anon-view/
-||b2bhint.com/_next/image?url=%2Ficons%2Fadblock%2$image
+||b2bhint.com/api/ads/$domain=b2b-center.ru
+||b2bhint.com/api/anon-view/$domain=b2b-center.ru
+||b2bhint.com/_next/image?url=%2Ficons%2Fadblock%2$image,domain=b2b-center.ru
 ||b2bhint.com/_next/static/chunks/4930-8c93975fb7e6fde2.js^$script,domain=b2bhint.com,redirect=noopjs
 /asp/cntview.asp
-/static/opus-decoder-wasm.$script,domain=deepseek.com,redirect=noopjs
+! - /static/opus-decoder-wasm.$script,domain=deepseek.com,redirect=noopjs
 ||services.fandom.com/user-notifications/notifications/placement/
 ||pubmatic.com^$important
 ||photopea.com/img/war_wide.png^$image,domain=photopea.com
 ||imgsmail.ru/js/promisified-dom-events/$script,redirect=noopjs
 ||d2gma3rgtloi6d.cloudfront.net/*/js/lib/crowdin/tagmanager/
 ||awswaf.com^*/telemetry$xhr
-||b2b-center.ru/service/provider/tracking/
+||b2b-center.ru/service/provider/tracking/$domain=b2b-center.ru
 ||b2b-center.ru/banners.js^$script,domain=b2b-center.ru
-||b2b-center.ru/service/provider/banner/
-||b2b-center.ru/service/provider/user_warning/
+||b2b-center.ru/service/provider/banner/$domain=b2b-center.ru
+||b2b-center.ru/service/provider/user_warning/#domain=b2b-center.ru
 -st-expc.vivo.com^
-||business-gazeta.ru/yandex-manifest.json
-||business-gazeta.ru/js/components/rightArticleBanner.js
+||business-gazeta.ru/yandex-manifest.json$domain=business-gazeta.ru
+||business-gazeta.ru/js/components/rightArticleBanner.js$domain=business-gazeta.ru
 ||business-gazeta.ru/js/components/has-cookie.js$script,redirect=noopjs
 ||weirdgloop.org/ai-scrapers-suck
 ||vito.sber.ru^
-||sberbank.ru/TSbd/$script,redirect=noopjs
+/TSbd/$script,domain=sberbank.ru|sberbank.com|sber.ru,redirect=noopjs
 ||threads.com/ajax/qm/
 ||threads.com/ajax/bz
 ||assets.tumblr.com/*/js/*/error-reporter-$script,redirect=noopjs
 ||microsoft.com/clarity.js
 ||oborot.ru/wp-content/themes/oborot_theme-child/js/responsive_banner_zones.js$script,domain=oborot.ru
-$removeparam=cdwuid_attempt,domain=t-j.ru
+$document,removeparam=cdwuid_attempt,domain=t-j.ru
 ||dwt.soundcloud.com^
 /bitrix/images/dbogdanoff.cookie/
 ||*.*/api/event/collect^
@@ -4766,6 +4580,7 @@ $cookie=TRKvisitorID
 $cookie=TRKrefer
 $cookie=url-referer
 ||lz.artplanet.ru/server.php?rqst=track&*$domain=artplanet.ru
+/server.php?rqst=track&*
 ||techora.ru/api/display/offer?$domain=techora.ru
 ||techora.ru/api/display/event^$domain=techora.ru
 ||techora.ru/images/hydra-display/v*/catalogcompany.*.html$domain=techora.ru
@@ -4776,11 +4591,42 @@ $cookie=JS_AFTER_MINDBOX_INIT
 ||blen.skb-44.ru^$third-party
 /wwwroot/adrum/$script
 ||appd.partner.co.il^$important
+||ofitrade.ru/ajax/form.php?type=marketing&id=*&iblock_id=*&*&template=*&
 ||chipdip.ru/cookienotification^$domain=chipdip.ru
 ||chipdip.ru/statcounter^$domain=chipdip.ru
 ||cactus-russia.ru/js/counters.js$script,domain=cactus-russia.ru
 ||clients.arigami.io^$third-party
 /templates/yootheme/assets/site/js/consent.js
+||pta.ramfy.ru^
+||fix-price.com/img/CookieInformer/$image,domain=fix-price.com
+||rocket*.ivi.ru^$important
+||sentry.web-prod.yc.mvideo.ru^$important
+kind-lime-moth.dmses.ru$image
+||life.ru/img/max/$image,domain=life.ru
+||wntsetup.ru/_gx$domain=wntsetup.ru
+||wntsetup.ru/wp-content/themes/reyl-lite/js/pace.js^$script,domain=wntsetup.ru
+||deepseek.com/api/*/client/settings/report
+/share-buttons/*$~css
+/wp-content/plugins/akismet/*/akismet-frontend.js
+||cdn.trust-id.ru^
+||cloudfam.io/assets/px/$script,domain=cloudfam.io,redirect=noopjs
+||cloudfam.io/assets/px/$image,domain=cloudfam.io,redirect=1x1-transparent.gif
+||cloudfam.io/assets/px/$xhr,domain=cloudfam.io
+||cloudfam.io/assets/px/$css,domain=cloudfam.io,redirect=noopcss
+||cloudfam-analytics.*.workers.dev^
+||client.ttrup.marketing^
+/js/share.js
+||katfile.com/cdn-cgi/trace
+||katfile.com/cgi-bin/stats.fcgi
+||cdn.prod.website-files.com/6257adef93867e50d84d30e2/675ffeb5a6186e4df254881b_Coin.webp^$image,domain=discord.com
+/oneTrust/*$script,domain=discord.com,redirect=noopjs
+/dist/assets/CookieWindow-$script,redirect=noopjs
+/dist/assets/CookieWindow-$css,redirect=noopcss
+||api.numshield.ru/api/widget/telemetry
+||api.numshield.ru/api/widget/track
+||widget.iflat.io^$third-party
+||crash-stats.mozilla.org^
+||pi.reddit.com^
 !
 !
 !
@@ -4994,6 +4840,7 @@ $cookie=JS_AFTER_MINDBOX_INIT
 /vol*/site/*/MetricDataFactory.$script,domain=wildberries.ru,redirect=noopjs
 /antibot/statics/behavior-tracker_$script,domain=wildberries.ru|wb.ru,redirect=noopjs
 /vol*/site/*/FullscreenBannerOnboardingViewModel.$script,domain=wildberries.ru,redirect=noopjs
+||fin-person-installment.wildberries.ru^
 !
 !
 ! Блокировка загрузки рекламы лотереи (+ лого рекламы) на странице Личного Кабинета (Российская версия).
@@ -5228,6 +5075,8 @@ ozon.ru##a[id="35659"]
 ozon.ru##a[id="6000"]
 !
 !
+[$path=/gocheckout]ozon.ru###layoutPage > div.b6:first-child > div.checkout_ma5:nth-child(3)
+[$path=/geo]ozon.ru###layoutPage > div.b6:first-child > div.container.c:nth-child(3) > div.checkout_cb5:first-child
 !
 !
 ! ===
@@ -5241,7 +5090,7 @@ ozon.ru##a[id="6000"]
 ||irecommend.ru/ss_t/collect^$xhr,domain=irecommend.ru,important
 ! irecommend.ru^*stickblocks.
 ||irecommend.ru/injector/reklamko.js^$script,domain=irecommend.ru,important,redirect=noopjs
-||irecommend.ru/injector/metrika-config.js^$script,domain=irecommend.ru,important,redirect=metrica-yandex-watch
+||irecommend.ru/injector/metrika-config.js^$script,domain=irecommend.ru,important
 ||irecommend.ru/injector/gpu.js^$script,domain=irecommend.ru,important,redirect=noopjs
 ||irecommend.ru^$cookie=ab_var
 ||irecommend.ru^$cookie=v
@@ -5673,9 +5522,9 @@ ximitime.com##a[class^="our_app"]
 sportmaster.ru##div[class^="sm-cookie-agreement-old"]
 sportmaster.ru##a[class^="sm-plate sm-plate--target"]
 demix.ru##div[class^="product-bnpl product-page__bnpl"]
-116.ru,14.ru,161.ru,164.ru,173.ru,26.ru,29.ru,35.ru,43.ru,45.ru,48.ru,51.ru,53.ru,56.ru,59.ru,60.ru,63.ru,68.ru,71.ru,72.ru,74.ru,76.ru,86.ru,89.ru,93.ru,chita.ru,e1.ru,fontanka.ru,ircity.ru,izh1.ru,mgorsk.ru,msk1.ru,ngs.ru,ngs22.ru,ngs24.ru,ngs42.ru,ngs55.ru,ngs70.ru,nn.ru,sochi1.ru,sterlitamak1.ru,tolyatty.ru,ufa1.ru,v1.ru,vladivostok1.ru,voronezh1.ru,ya62.ru##div[class^="ml-5"]
-116.ru,14.ru,161.ru,164.ru,173.ru,26.ru,29.ru,35.ru,43.ru,45.ru,48.ru,51.ru,53.ru,56.ru,59.ru,60.ru,63.ru,68.ru,71.ru,72.ru,74.ru,76.ru,86.ru,89.ru,93.ru,chita.ru,e1.ru,fontanka.ru,ircity.ru,izh1.ru,mgorsk.ru,msk1.ru,ngs.ru,ngs22.ru,ngs24.ru,ngs42.ru,ngs55.ru,ngs70.ru,nn.ru,sochi1.ru,sterlitamak1.ru,tolyatty.ru,ufa1.ru,v1.ru,vladivostok1.ru,voronezh1.ru,ya62.ru##div[data-adv-mark-informer]
-116.ru,14.ru,161.ru,164.ru,173.ru,26.ru,29.ru,35.ru,43.ru,45.ru,48.ru,51.ru,53.ru,56.ru,59.ru,60.ru,63.ru,68.ru,71.ru,72.ru,74.ru,76.ru,86.ru,89.ru,93.ru,chita.ru,e1.ru,fontanka.ru,ircity.ru,izh1.ru,mgorsk.ru,msk1.ru,ngs.ru,ngs22.ru,ngs24.ru,ngs42.ru,ngs55.ru,ngs70.ru,nn.ru,sochi1.ru,sterlitamak1.ru,tolyatty.ru,ufa1.ru,v1.ru,vladivostok1.ru,voronezh1.ru,ya62.ru##div[class^="py-4 px-6 uiArticleBlockLinks_yf3eW hasTopBottomLines_yf3eW hasBackground_yf3eW block_fefJj"]
+116.ru,14.ru,161.ru,164.ru,173.ru,26.ru,29.ru,35.ru,43.ru,45.ru,48.ru,51.ru,53.ru,56.ru,59.ru,60.ru,63.ru,68.ru,71.ru,72.ru,74.ru,76.ru,86.ru,89.ru,93.ru,chita.ru,e1.ru,fontanka.ru,ircity.ru,izh1.ru,mgorsk.ru,msk1.ru,ngs.ru,ngs22.ru,ngs24.ru,ngs42.ru,ngs55.ru,ngs70.ru,nn.ru,sochi1.ru,sterlitamak1.ru,tolyatty.ru,ufa1.ru,v1.ru,vladivostok1.ru,voronezh1.ru,ya62.ru,172.ru##div[class^="ml-5"]
+116.ru,14.ru,161.ru,164.ru,173.ru,26.ru,29.ru,35.ru,43.ru,45.ru,48.ru,51.ru,53.ru,56.ru,59.ru,60.ru,63.ru,68.ru,71.ru,72.ru,74.ru,76.ru,86.ru,89.ru,93.ru,chita.ru,e1.ru,fontanka.ru,ircity.ru,izh1.ru,mgorsk.ru,msk1.ru,ngs.ru,ngs22.ru,ngs24.ru,ngs42.ru,ngs55.ru,ngs70.ru,nn.ru,sochi1.ru,sterlitamak1.ru,tolyatty.ru,ufa1.ru,v1.ru,vladivostok1.ru,voronezh1.ru,ya62.ru,172.ru##div[data-adv-mark-informer]
+116.ru,14.ru,161.ru,164.ru,173.ru,26.ru,29.ru,35.ru,43.ru,45.ru,48.ru,51.ru,53.ru,56.ru,59.ru,60.ru,63.ru,68.ru,71.ru,72.ru,74.ru,76.ru,86.ru,89.ru,93.ru,chita.ru,e1.ru,fontanka.ru,ircity.ru,izh1.ru,mgorsk.ru,msk1.ru,ngs.ru,ngs22.ru,ngs24.ru,ngs42.ru,ngs55.ru,ngs70.ru,nn.ru,sochi1.ru,sterlitamak1.ru,tolyatty.ru,ufa1.ru,v1.ru,vladivostok1.ru,voronezh1.ru,ya62.ru,172.ru##div[class^="py-4 px-6 uiArticleBlockLinks_yf3eW hasTopBottomLines_yf3eW hasBackground_yf3eW block_fefJj"]
 trial-sport.ru##div[style^="border-top: 1px solid #d7d7d7; margin-top: 37px; padding-top: 37px; position: relative; z-index: 1;"]
 trial-sport.ru##div[class^="col_right"]
 desport.ru##div[class^="PopupAppDesktop_PopupAppDesktop__v6Jyd PopupAppDesktop_PopupAppDesktopExpanded__qZHxe"]
@@ -5726,7 +5575,7 @@ unixtimestamp.com##div[class^="ad-rail-top"]
 tmonitoring.com##div[class^="upgrade pull-right"]
 tmonitoring.com##a[id*="btn--t-launcher"]
 richfamily.ru##div[class^="q-carousel q-panel-parent q-carousel--without-padding"]
-flysat.com##a[href^="://www.flysat-live.com/]
+! flysat.com##a[href^="://www.flysat-live.com/] RIP Flysat
 blog.getproff.ru##div[class^="wp-block-group"]
 wondershare.com.ru,wondershare.com,wondershare.com.*##div[class^="ws-ad-new-container"]
 wondershare.com.ru,wondershare.com,wondershare.com.*##div[class^="border-radius pt-4 h-100"]
@@ -5842,7 +5691,7 @@ tvrus.eu###penci_advanced_carousel__50316993 > div.penci-advanced_carousel-inner
 acetone.ai###q-notify > div.q-notifications > div.q-notifications__list.q-notifications__list--bottom.fixed.column.no-wrap.items-center:nth-child(6) > div.q-notification.row.items-stretch.q-notification--standard.bg-red-4.text-black
 cutout.pro###app > div.v-application--wrap > div:first-child > div > div.fixed-header:first-child > div.promeRec.interiorDesign:first-child
 sputniknews.ru,*.sputniknews.ru##a[href*="t.me/sputniknews"]
-116.ru,14.ru,161.ru,164.ru,173.ru,26.ru,29.ru,35.ru,43.ru,45.ru,48.ru,51.ru,53.ru,56.ru,59.ru,60.ru,63.ru,68.ru,71.ru,72.ru,74.ru,76.ru,86.ru,89.ru,93.ru,chita.ru,e1.ru,fontanka.ru,ircity.ru,izh1.ru,mgorsk.ru,msk1.ru,ngs.ru,ngs22.ru,ngs24.ru,ngs42.ru,ngs55.ru,ngs70.ru,nn.ru,sochi1.ru,sterlitamak1.ru,tolyatty.ru,ufa1.ru,v1.ru,vladivostok1.ru,voronezh1.ru,ya62.ru###app > div:first-child > div.layout-notifications:last-child > div.wrapper_bAXuV > div.content_bAXuV
+116.ru,14.ru,161.ru,164.ru,173.ru,26.ru,29.ru,35.ru,43.ru,45.ru,48.ru,51.ru,53.ru,56.ru,59.ru,60.ru,63.ru,68.ru,71.ru,72.ru,74.ru,76.ru,86.ru,89.ru,93.ru,chita.ru,e1.ru,fontanka.ru,ircity.ru,izh1.ru,mgorsk.ru,msk1.ru,ngs.ru,ngs22.ru,ngs24.ru,ngs42.ru,ngs55.ru,ngs70.ru,nn.ru,sochi1.ru,sterlitamak1.ru,tolyatty.ru,ufa1.ru,v1.ru,vladivostok1.ru,voronezh1.ru,ya62.ru,172.ru###app > div:first-child > div.layout-notifications:last-child > div.wrapper_bAXuV > div.content_bAXuV
 ip.osnova.news,ips.osnova.news##a[href*="hosting.html"]
 outsidethebox.ms##div.site-container:first-child > div.footer-widgets:nth-child(3) > div.wrap > div.footer-widgets-3.widget-area:last-child
 moobl.ru###people
@@ -5950,7 +5799,7 @@ comedy-radio.ru,energyfm.ru,relax-fm.ru##section.cookies__section:last-child
 comedy-radio.ru##div.container:nth-child(2)
 europaplus.ru###app > div.default-layout:last-child > div.cookie-modal:last-child
 europaplus.ru###app > div.default-layout:last-child > div.ticker:nth-child(3)
-116.ru,14.ru,161.ru,164.ru,173.ru,26.ru,29.ru,35.ru,43.ru,45.ru,48.ru,51.ru,53.ru,56.ru,59.ru,60.ru,63.ru,68.ru,71.ru,72.ru,74.ru,76.ru,86.ru,89.ru,93.ru,chita.ru,e1.ru,fontanka.ru,ircity.ru,izh1.ru,mgorsk.ru,msk1.ru,ngs.ru,ngs22.ru,ngs24.ru,ngs42.ru,ngs55.ru,ngs70.ru,nn.ru,sochi1.ru,sterlitamak1.ru,tolyatty.ru,ufa1.ru,v1.ru,vladivostok1.ru,voronezh1.ru,ya62.ru##div[class^="notify-messages-popups"]
+116.ru,14.ru,161.ru,164.ru,173.ru,26.ru,29.ru,35.ru,43.ru,45.ru,48.ru,51.ru,53.ru,56.ru,59.ru,60.ru,63.ru,68.ru,71.ru,72.ru,74.ru,76.ru,86.ru,89.ru,93.ru,chita.ru,e1.ru,fontanka.ru,ircity.ru,izh1.ru,mgorsk.ru,msk1.ru,ngs.ru,ngs22.ru,ngs24.ru,ngs42.ru,ngs55.ru,ngs70.ru,nn.ru,sochi1.ru,sterlitamak1.ru,tolyatty.ru,ufa1.ru,v1.ru,vladivostok1.ru,voronezh1.ru,ya62.ru,172.ru##div[class^="notify-messages-popups"]
 leto-leto.com##div[class^="marcial-main-banner__video-inner"]
 leto-leto.com##div.page-wrapper:nth-child(2) > footer.footer.footer--width-center-wave:last-child > div.content-container.footer__container:last-child > div.footer__top:first-child > div.footer-auth-panel
 leto-leto.com##div[class^="footer__top"]
@@ -5987,9 +5836,9 @@ hh.ru##div[class^="footer-counters"]
 hh.ru##div[class^="supernova-dashboard-footer supernova-dashboard-footer_with-big-promo"]
 vcfm.ru##div[id^="counter"]
 lenta.ru##div[class^="yandex-games"]
-72.ru#?#div:has(> span:contains(/— в телеграм-канале /))
-72.ru##li[class$="listItem_mXGkD text-style-body-1"] > a[rel="nofollow"]
-72.ru##div[class^="py-4 px-6 uiArticleBlockLinks_mXGkD hasTopBottomLines_mXGkD hasBackground_mXGkD block_0DdLJ"]
+72.ru,172.ru#?#div:has(> span:contains(/— в телеграм-канале /))
+72.ru,172.ru##li[class$="listItem_mXGkD text-style-body-1"] > a[rel="nofollow"]
+72.ru,172.ru##div[class^="py-4 px-6 uiArticleBlockLinks_mXGkD hasTopBottomLines_mXGkD hasBackground_mXGkD block_0DdLJ"]
 sportrbc.ru,rbc.ru##header.topline__wrapper.js-topline-wrapper.topline__wrapper_min:nth-child(7) > div.topline.l-window.js-topline.js-filter-lock-block > div.topline__inner.l-row.js-topline:first-child > div.topline__left.js-topline-left:first-child > div.topline__projects-wrap.js-topline-first:last-child > nav.topline__items-container.js-topline-dropdown-container:first-child > ul.topline__projects > li.topline__item-block.js-topline-item:nth-child(2) > a.topline__item.js-yandex-counter > span.topline__item__image-block
 autonews.ru##div.topline.l-window.js-topline.js-filter-lock-block:nth-child(7) > div.topline__inner.l-row.js-topline:first-child > div.topline__left.js-topline-left:first-child > div.topline__projects-wrap.js-topline-first:last-child > nav.topline__items-container.js-topline-dropdown-container:first-child > ul.topline__projects > div.topline__item-block.js-topline-item:nth-child(2) > a.topline__item.js-yandex-counter > span.topline__item__image-block
 videobel.by##.cookie-alertcomponent__Holder-sc-b564p5-0.ihfWGK
@@ -7238,7 +7087,7 @@ car72.ru##div.fixed-ya-bn:nth-child(6)
 klipy.com##div.relative.bg-primary-purple:nth-child(8) > section.container.pt-\[70px\].md\:pt-2.relative.z-30:first-child > div.lg\:mb-10.mb-8:first-child
 klipy.com##div.relative.bg-primary-purple:nth-child(8) > div.flex-col.px-6.pt-4.pb-6.gap-3.w-auto.bg-primary-purple.border-secondary-purple.border-2.rounded-2xl.hidden.lg\:flex.fixed.z-\[60\].right-5.bottom-20:nth-child(7)
 klipy.com##div.fixed.bottom-0.lg\:bottom-2.left-0.right-0.z-\[50\].flex.items-center.justify-center:nth-child(5)
-72.ru###app > div:first-child > div.container_YXfHd.grid_YXfHd:nth-child(3) > main.gridContent_YXfHd:last-child > div.gridContainer:last-child > div.w-100.gridFullMobile.gridTwoThirdLaptop:nth-child(30)
+72.ru,172.ru###app > div:first-child > div.container_YXfHd.grid_YXfHd:nth-child(3) > main.gridContent_YXfHd:last-child > div.gridContainer:last-child > div.w-100.gridFullMobile.gridTwoThirdLaptop:nth-child(30)
 iphones.ru##div.header__menu-project-cont:nth-child(2) > div.container
 iphones.ru##div.container.iph_container:nth-child(11) > div.content-wrap:nth-child(6) > div.sidebar:last-child > div.sidebar__inner_1 > div.sidebar__block.sidebar__block--af.sidebar__block--sticky-1:nth-child(3)
 iphones.ru##div[class^="content-wrap content-wrap_post content-wrap-mod"] > div[class^="sidebar"]
@@ -7662,6 +7511,27 @@ techora.ru##iframe[src^="/images/hydra-display/v*/][src$="/catalogcompany."]
 t1-cloud.ru##.cookiesstyles__CookiesBox-cookies__sc-3kx9kx-0
 ofitrade.ru##.marketing-popup
 cactus-russia.ru###policyBlockForFirstVisit
+ttc.kz###notification
+hmnapp.com##.to-top-arr
+eldorado.ru##._bannerContainer_edb1u_43
+tiny11.net##.header-top-ad-wrap
+tiny11.net##.tiny11-video-ad-section
+tiny11.net##.tiny11-ad-wrap
+[$path=/stati]wntsetup.ru###main > article.post.type-post.status-publish.format-standard.hentry:nth-child(2) > div.post-content > div.entry-content:nth-child(2) > p:last-child
+wntsetup.ru##a[href*="://zoomacasino-skg.online/"]
+172.ru###app > div:first-child > header.pageHeaderTemplate_ELqbW.d-flex.align-items-c.justify-content-c.w-100:first-child > div.w-100:first-child
+euroview.media##.cs-custom-content-author-before
+360.ru##._1lm4gq60
+katfile.com###kfBf
+katfile.com##.n1-prem
+katfile.com###kfDl2Card > a.kf-dl2-premium:nth-child(8)
+zdrive.to###main > section.vb-overlap.pb-16.md\:pb-24:last-child > div.vb-container.space-y-6 > div.vb-card.vb-card-raised.p-5.md\:p-8 > div.mx-auto.mt-8.max-w-xl:nth-child(3) > div.grid.grid-cols-1.gap-3.sm\:grid-cols-2:last-child > a.vb-btn.vb-btn-warning.vb-btn-lg.vb-btn-block:last-child
+forum.nag.ru,nag.ru###consent-widget-root
+xn--31-dlci3c0b2b.xn--p1ai,выход31.рф##.cookie-window
+zdrive.to###main > section.vb-overlap.download-section.pb-16.md\:pb-24:nth-child(2) > div.vb-container.space-y-6 > aside.vb-card.vb-card-raised.vb-premium-cta:nth-child(2)
+upfilesgo.com##section.form-main.file-main:nth-child(4) > div.container > div.download-options.my-4:last-child > div.download-option.premium:last-child
+whoer.net###wrapper > header.header:first-child > div.header__background:first-child > div.header__wrapper > div.header__right:last-child > nav.header__nav:last-child > a.header__button.button:last-child
+whoer.net###content > section.vpn-promo:nth-child(5) > div.vpn-promo__in
 !
 !
 ! - Scripts -
@@ -8218,7 +8088,7 @@ sberbank.ru,sberbank.com,sber.ru#%#//scriptlet('set-session-storage-item', 'ioAn
 ||http-check-headers.yandex.*^$important
 ||yandex.*/messenger/api/$xhr,important
 ||*extmaps-api.yandex.net^$important
-||metrika.yandex.*^$important,redirect=metrika-yandex-watch
+||metrika.yandex.*^$important
 ||offerwall.yandex.net^$important
 /s3/liza/*/promo-*.css^$css,redirect=noopcss,domain=mail.yandex.by|mail.yandex.kz|mail.yandex.ru|mail.yandex.com|mail.yandex.com.tr|mail.yandex.*
 /s3/liza/*/*ad-message.ogg^$media,redirect=noopmp3-0.1s,domain=mail.yandex.by|mail.yandex.kz|mail.yandex.ru|mail.yandex.com|mail.yandex.com.tr|mail.yandex.*
@@ -8271,7 +8141,7 @@ sberbank.ru,sberbank.com,sber.ru#%#//scriptlet('set-session-storage-item', 'ioAn
 ||mc.yandex.*^$important
 ||clck.yandex.*^$~other,important
 $cookie=/^_ym/,important
-||yandex.*/metrika/$important,redirect=metrika-yandex-watch,domain=~mc.yandex.*|~metrika.yandex.*|~ms.yandex.*
+||yandex.*/metrika/$important,domain=~mc.yandex.*|~metrika.yandex.*|~ms.yandex.*
 ||yastatic.net/browser-updater/
 ||auto.ru/static/yafp.html
 ||eda.yandex.ru/web-api/custom-logs
@@ -8294,7 +8164,7 @@ $cookie=/^_ym/,important
 ||trust.yandex.*/*/otlp/spans/collect$ping,important
 -authproxy.taxi.yandex.ru/*/routestats$xhr,domain=taxi.yandex.ru
 -authproxy.taxi.yandex.ru/*/inapp-communications/promos-on-summary$xhr,domain=taxi.yandex.ru
-||mc.yandex.*/metrika/advert.gif^$image,redirect=1x1-transparent.gif
+||mc.yandex.*/metrika/advert.gif^$image
 ||abo.market.yandex.ru^$important
 ||ad.maps.yandex.*^$important
 ||ads-captcha.yandex.*^$important
@@ -8523,6 +8393,11 @@ $document,removeparam=ysclid
 ||bank.yandex.ru/web-sdk/payCardDashboard$document,removeparam=merchHost
 ||bank.yandex.ru/web-sdk/payCardDashboard$document,removeparam=metrikaSessionId
 ||bank.yandex.ru/web-sdk/payCardDashboard$document,removeparam=utmSource
+||plus.yandex.ru$document,removeparam=widgetServiceName
+||plus.yandex.*$document,removeparam=widgetServiceName
+||plus.yandex.ru$document,removeparam=clientSource
+||plus.yandex.*$document,removeparam=clientSource
+||translate.yandex.ru/_crpd/*/*/*|$script
 !
 !
 ! =Block ads in Yandex Weather app. (15.02.26)=
@@ -8642,6 +8517,8 @@ ya.ru##.RequestMeta-Level, .RequestMeta-Level_type_nuc
 [$path=/pogoda|hava/]yandex.ru###dialog-scroll-content > div.AppSettingsClientModal_content__AFYNq > ul.AppSettingsClientModal_content__list__K_0Ih.AppSettingsClientModal_content__list_rounded__B4H7H:last-child > li.AppSettingsClientModal_content__item__W2NI3:last-child > a
 [$path=/pogoda|hava/]yandex.ru##div.AppLayoutCommon_overlay__h5IHD:nth-child(14) > div.AppLayoutTypeMain_contentWrapper__mZQ3q:nth-child(2) > aside.AppLayoutTypeMain_left__fUvzq.AppLayout_aside-base__SC9ps:last-child > div:last-child
 [$path=/reviews]market.yandex.ru##._1NhVz
+translate.yandex.ru###doBMYyCe34wZPc70DT3g
+plus.yandex.ru###__next > div.aIHYra_themeScope.plusui_theme_color_plus-light.plusui_theme_effects_plus-light.plusui_theme_radius-spacing_plus.plusui_theme_typography_ys-text.adtechui_theme_color_light.adtechui_theme_effects_plus-light.adtechui_theme_radius-spacing_plus.adtechui_theme_typography_ys-text.app_theme_plus-light > div.ABE9zG_base-layout.base-layout.base-layout_styles-1 > main.ABE9zG_base-layout__content:nth-child(2) > div.landing-layout-outer:first-child > div.landing-layout > div.landing-layout__main > div.sections-groups-column.sections-groups-column_nba > div.sections-group:nth-child(2) > div:last-child
 !
 !
 ! =
@@ -8672,9 +8549,6 @@ ya.ru##.RequestMeta-Level, .RequestMeta-Level_type_nuc
 ! ↑ рекламный домен
 ||jnn-pa.googleapis.com/*/Create^$xhr,other
 ||ssl.gstatic.com/*/blank_1x.png^$image
-! accounts.google.com/_/IdpIFrameHttp/cspreport$xhr,other (06.12.24: не работает правило, 07.12.24: для безопасности разблокирован (включён))
-! accounts.*.com/RotateCookies^$xhr,document,subdocument,important
-! gvt1.com^
 ||mail-ads.google.com^$important
 ! ↑ реклама в почте Gmail
 ||imasdk.googleapis.com^$important,redirect=google-ima3
@@ -9201,7 +9075,7 @@ ya.ru##.RequestMeta-Level, .RequestMeta-Level_type_nuc
 ||events.character.ai^$important
 ||bi-events-collector.spot.im^
 ||singular.net^
-||rumstat.cdnvideo.ru^important
+||rumstat.cdnvideo.ru^$important
 ||st.hbrd.io^$important
 ||adx.com.ru^
 ||weborama.fr^
@@ -9267,7 +9141,7 @@ aliexpress.ru#@$#body { overflow: auto!important; padding-right: 0!important; }
 @@||smartcaptcha.yandexcloud.net
 @@||mega.nz^$ghide
 @@||kinopoisk.ru/install?
-@@||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/*Sticky*Adv*.$script,css,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru
+@@||cdn.hsmedia.ru/ump-webapp-public/dist/client/assets/*Sticky*Adv*.$script,css,domain=116.ru|14.ru|161.ru|164.ru|173.ru|26.ru|29.ru|35.ru|43.ru|45.ru|48.ru|51.ru|53.ru|56.ru|59.ru|60.ru|63.ru|68.ru|71.ru|72.ru|74.ru|76.ru|86.ru|89.ru|93.ru|chita.ru|e1.ru|fontanka.ru|ircity.ru|izh1.ru|mgorsk.ru|msk1.ru|ngs.ru|ngs22.ru|ngs24.ru|ngs42.ru|ngs55.ru|ngs70.ru|nn.ru|sochi1.ru|sterlitamak1.ru|tolyatty.ru|ufa1.ru|v1.ru|vladivostok1.ru|voronezh1.ru|ya62.ru|172.ru
 @@||support.avito.ru^
 mi.com#@$#body { overflow: visible !important; }
 @@||github.com^$cookie,~third-party
@@ -10339,6 +10213,8 @@ ozon.ru#@$#body { overflow: visible!important; }
 ||193.23.118.155^
 ||208.64.33.90^
 ||208.94.246.53^
+||syslog.sbs$reason=malicious
+||135.126.63.96^$reason=malicious
 !
 !
 !
