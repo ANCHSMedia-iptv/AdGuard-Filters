@@ -161,7 +161,7 @@ shopifycloud/consent-tracking-api/v*/consent-tracking-api.js^$script,important
 ||img*.russianfood.com/images/common/bottom_line_bg.gif^$image,domain=russianfood.com
 ||stat*.russianfood.com/tapi^$xhr,domain=russianfood.com,important
 ||russianfood.com/images/blg.png^$image,domain=russianfood.com,important
-/v*/geoinfo/by-ip/$domain=rbc.ru|rbclifemedia.ru|autonews.ru|sportrbc.ru|sportrbc.ru
+/v*/geoinfo/by-ip/$domain=rbc.ru|rbclifemedia.ru|autonews.ru|sportrbc.ru
 ||player.twitch.tv/js/embed/$script,domain=~twitch.tv,important
 ||cdn.gamestatic.net/files/pictures/promo_game_week_*.gif^$image,domain=rbkgames.com,important
 ||cdn.gamestatic.net/files/pictures/promo_banner_*.png^$image,domain=rbkgames.com,important
