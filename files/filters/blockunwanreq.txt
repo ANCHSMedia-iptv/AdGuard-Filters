@@ -1,7 +1,7 @@
 ! Title: Block unwanted connections
 ! Description: Блокировка нежелательных запросов: аналитика, реклама, скрипты и т.д., удаление/блокировка ненужного мусора, элементов и прочего.
-! Version: 6.0.4
-! TimeUpdated: 2026-12-21T04:30:50+00:00
+! Version: 6.0.5
+! TimeUpdated: 2026-12-26T04:30:50+00:00
 ! Expires: 72 hours (updated almost every day)
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
 !
@@ -4348,7 +4348,7 @@ $cookie=pg_device
 ||qyvir.com^
 ||csp-reporting.cloudflare.com^
 $document,removeparam=sso_failed,domain=dzen.ru
-$document,removeparam=uuid,domain=dzen.ru
+! $document,removeparam=uuid,domain=dzen.ru
 ||dzen.ru/api/auth/*/autologin-vk-log-only?
 ||suggest.sso.dzen.ru^
 ||dzen.ru/portal/front/reports/
@@ -4627,6 +4627,30 @@ kind-lime-moth.dmses.ru$image
 ||widget.iflat.io^$third-party
 ||crash-stats.mozilla.org^
 ||pi.reddit.com^
+||senoval-master.cdn.sports.ru^
+||senoval.cdn.sports.ru/star/*-teaser.*.css$css,domain=cyber.sports.ru|sports.ru
+||senoval.cdn.sports.ru/cross-recommender/iframe.mjs$domain=cyber.sports.ru|sports.ru
+||cdn.sports.ru/configs/promo-post-config.json$domain=cyber.sports.ru|sports.ru
+||cdn.sports.ru/*/2b6e52a3d705646b58ef7fffde62b.js$script,domain=cyber.sports.ru|sports.ru
+||s5o.ru^$important
+||5ka.ru/api/authV*/_log
+||sentry-emp.x5.ru^$important
+||restaurantguru.ru/js/sofia_context.js$script,domain=restaurantguru.ru
+||restaurantguru.ru/*/sofia_widget.$script,css,domain=restaurantguru.ru
+||restaurantguru.com/media/sofia-camilla-launcher.webp$image,domain=restaurantguru.ru
+||restaurantguru.ru/op/$script,domain=restaurantguru.ru,redirect=noopjs
+||*.*/op/api/track
+||*.*/ajax/logDP
+/s.php?s_proj=
+||kameleoon-russia.com^
+://ad-tv.mail.ru^
+://mradx.mail.ru^
+||sentry.boomchat.ru^$important
+://ad-api.mail.ru^
+://ad-vkfeed.mail.ru^
+||pulse.mail.ru/*/pulse-lenta.*.js$script,domain=mail.ru,redirect=noopjs
+://tracker-api.my.com^
+||sentry.infra.mokka.tech^$important
 !
 !
 !
@@ -5301,6 +5325,8 @@ dom.ru,*.dom.ru##div[class^="sc-6e31cbc2-0 kKbgFL"]
 ||favicon.yandex.net^$domain=ok.ru
 ||st.okcdn.ru/static/game-promo-image/$image,domain=ok.ru
 /res/js/BookmarkEventBuses-$domain=ok.ru
+||st-ok.cdn-vk.ru/res/js/tracerPerformance_$script,redirect=noopjs
+||ok.ru/web-api/pms?name=tracerConfiguration
 ! В скриптах полная жесть.. куча метрики и всякого «мусора», причём зависимые - заблокируешь запрос, сломается сайт. (29.04.26: UPD: Вроде проблема решена.)
 !
 ! ==
@@ -7532,6 +7558,11 @@ zdrive.to###main > section.vb-overlap.download-section.pb-16.md\:pb-24:nth-child
 upfilesgo.com##section.form-main.file-main:nth-child(4) > div.container > div.download-options.my-4:last-child > div.download-option.premium:last-child
 whoer.net###wrapper > header.header:first-child > div.header__background:first-child > div.header__wrapper > div.header__right:last-child > nav.header__nav:last-child > a.header__button.button:last-child
 whoer.net###content > section.vpn-promo:nth-child(5) > div.vpn-promo__in
+sports.ru##iframe[src*="://senoval.cdn.sports.ru/cross-recommender/iframe.html"]
+sports.ru##.navigation-cookie-banner
+restaurantguru.ru###sofia-widget
+mail.ru,ok.ru,vk.*##iframe[class^="rb-frame"][src*="mradx.net/"]
+mail.ru,ok.ru,vk.*##iframe[src*="mradx.net/"]
 !
 !
 ! - Scripts -
@@ -8398,6 +8429,7 @@ $document,removeparam=ysclid
 ||plus.yandex.ru$document,removeparam=clientSource
 ||plus.yandex.*$document,removeparam=clientSource
 ||translate.yandex.ru/_crpd/*/*/*|$script
+! - ||maps.yastatic.net/s3/front-maps-static/maps-front-maps/build/client/*/chunks/advert/$script,css
 !
 !
 ! =Block ads in Yandex Weather app. (15.02.26)=
@@ -8406,7 +8438,6 @@ $document,removeparam=ysclid
 ||yandex.com^$app=ru.yandex.weatherplugin
 ||cloud-api.yandex.net^$app=ru.yandex.weatherplugin
 ||favicon.yandex.net^$app=ru.yandex.weatherplugin
-! avatars.mds.yandex.net^$app=ru.yandex.weatherplugin
 ||strm.yandex.*^$app=ru.yandex.weatherplugin
 ||strm.yandex.net^$app=ru.yandex.weatherplugin
 ://api.browser.yandex.ru^$app=ru.yandex.weatherplugin
@@ -8423,7 +8454,7 @@ $document,removeparam=ysclid
 @@||login.yandex.ru^$app=ru.yandex.weatherplugin
 @@||passport.yandex.ru^$app=ru.yandex.weatherplugin
 @@||alice.yandex.ru^$app=ru.yandex.weatherplugin
-@@||avatars.mds.yandex.net^$app=ru.yandex.weatherplugin
+@@||mds.yandex.net^$app=ru.yandex.weatherplugin
 ! -
 ! =
 !
@@ -8433,7 +8464,7 @@ $document,removeparam=ysclid
 ://yandex.ru^$app=ru.yandex.music
 !
 @@||vh.yandex.ru^$app=ru.yandex.music
-@@||iot.quasar.yandex.ru^$app=ru.yandex.music
+@@||quasar.yandex.ru^$app=ru.yandex.music
 @@||mediabilling.yandex.ru^$app=ru.yandex.music
 @@||api.browser.yandex.ru^$app=ru.yandex.music
 @@||plus.yandex.ru^$app=ru.yandex.music
@@ -8519,6 +8550,8 @@ ya.ru##.RequestMeta-Level, .RequestMeta-Level_type_nuc
 [$path=/reviews]market.yandex.ru##._1NhVz
 translate.yandex.ru###doBMYyCe34wZPc70DT3g
 plus.yandex.ru###__next > div.aIHYra_themeScope.plusui_theme_color_plus-light.plusui_theme_effects_plus-light.plusui_theme_radius-spacing_plus.plusui_theme_typography_ys-text.adtechui_theme_color_light.adtechui_theme_effects_plus-light.adtechui_theme_radius-spacing_plus.adtechui_theme_typography_ys-text.app_theme_plus-light > div.ABE9zG_base-layout.base-layout.base-layout_styles-1 > main.ABE9zG_base-layout__content:nth-child(2) > div.landing-layout-outer:first-child > div.landing-layout > div.landing-layout__main > div.sections-groups-column.sections-groups-column_nba > div.sections-group:nth-child(2) > div:last-child
+[$path=/search]yandex.ru,ya.ru##.FuturisAdvSearchSnippet-Description
+[$path=/search]yandex.ru,ya.ru##.FuturisAdvTransactionSnippet
 !
 !
 ! =
