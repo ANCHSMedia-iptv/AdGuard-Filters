@@ -845,7 +845,7 @@
 ||dwxjayoxbnyrr.cloudfront.net^$important
 ||applifier.com^$dnsrewrite=NXDOMAIN,important
 ||live.chartboost.com^$important
-||my.com^$important
+! my.com^$important
 ||inmobicdn.net^$important
 ||analytics.localytics.com^$important
 ||taboola*fastly.net^$important
@@ -877,18 +877,15 @@
 ||appsdt.com^$important
 ||admost.com^$important
 ||appnext.com^$important
-! ||*moatads*^$important
 ||adsafeprotected.com^$important
 ||adcolony.com^$important
 ||appnext.hs^$important
 ||supersonicads.com^$important
 ||startappservice.com^$dnsrewrite=ad-block.dns.adguard.com,important
 ||adz.wattpad.com^$important
-! ||ad.api.kaffnet.com^$important (Waiting for adding..)
 ||batmobil.net^$important
 ||eqmob.com^$important
 ! ||duapps.com^$important
-!
 ||tapas.net^$dnsrewrite=0.0.0.0,important
 ||tapjoyads.com^$dnsrewrite=0.0.0.0,important
 ||tapjoy.com^$dnsrewrite=0.0.0.0,important
@@ -897,15 +894,12 @@
 ||burp^$dnsrewrite=NXDOMAIN,important
 ||*.rt.avito.ru^
 ||acs.m.taobao.com^$important
-! ||*adc3-launch*^$important
 ||applvn.com^$important
 ||freeman42.ru^
 ||tealiumiq.com^$important
 ||confiant-integrations.global.ssl.fastly.net^
 ||wsd-fingerprint.kontur.ru^$important
 ||provision.app.devapps.ru^$important
-! graphql*^
-! ——
 ||adad.ir^$dnsrewrite=0.0.0.0,important
 ||dgad.ir^$dnsrewrite=0.0.0.0,important
 ||cs*.trafmag.com^$dnsrewrite=NXDOMAIN,important
@@ -924,7 +918,6 @@
 ||internet-inspection.com^$dnsrewrite=NXDOMAIN,important
 ||ads.pacific.net.sg^$dnsrewrite=NXDOMAIN,important
 ||smartadserver.com^$dnsrewrite=NXDOMAIN,important
-!
 ||lkqd.net^
 ||lnkxfer8.com^
 ||looktest.win^$dnsrewrite=NXDOMAIN,important
@@ -944,7 +937,6 @@
 ||gothailand.xyz^$dnsrewrite=NXDOMAIN,important
 ||exosrv.com^$important,dnsrewrite=ad-block.dns.adguard.com
 ||qywfe.com^
-!
 ||exoclick.com^$important,dnsrewrite=ad-block.dns.adguard.com
 ||metricswpsh.com^$important,dnsrewrite=ad-block.dns.adguard.com
 ||nereserv.com^$important,dnsrewrite=ad-block.dns.adguard.com
@@ -957,7 +949,6 @@
 ||olopruy.com^$important,dnsrewrite=ad-block.dns.adguard.com
 ||yomeno.xyz^$important,dnsrewrite=ad-block.dns.adguard.com
 ||vstserv.com^$important,dnsrewrite=ad-block.dns.adguard.com
-! ——
 ||sentry.ozon.ru^$important
 ||browser.sentry-cdn.com^$important
 ||event-stream-api.magnit.ru^$important
@@ -1014,7 +1005,6 @@
 ||gtm-server.healthline.com^$important
 ||adspsp.com^$important,dnsrewrite=ad-block.dns.adguard.com
 ||doubleverify.com^$important
-! adobedtm.com^
 ||cdn-fc.com^$important,dnsrewrite=ad-block.dns.adguard.com
 ||camconnections.live^$important,dnsrewrite=ad-block.dns.adguard.com
 ||flepquix.com^$important,dnsrewrite=ad-block.dns.adguard.com
@@ -2640,7 +2630,6 @@
 ||sentry.boomchat.ru^
 ||ad-api.mail.ru^
 ||ad-vkfeed.mail.ru^
-||tracker-api.my.com^$important
 ||sentry.infra.mokka.tech^
 ||analytics.biggeek.ru^
 ||sentry.regard.ru^

@@ -752,7 +752,7 @@ $cookie=/pc|sc|tc|uid/,domain=ligaudio.ru|lightaudio.ru,important
 ||dwxjayoxbnyrr.cloudfront.net^$important
 ||applifier.com^$important
 ||live.chartboost.com^$important
-||my.com^$important
+! my.com^$important
 ||s3.amazonaws.com/appodeal$important
 ||inmobicdn.net^$important
 ||analytics.localytics.com^$important
@@ -4668,6 +4668,7 @@ kind-lime-moth.dmses.ru$image
 /*/antibot/api/v*/report$important,domain=wibes.ru
 ||player.ex.co^$important
 ||site-config.com^$important
+||ipcheck.ing/pulse/beacon
 !
 !
 !
