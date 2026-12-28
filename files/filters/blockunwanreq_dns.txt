@@ -1,9 +1,9 @@
 ! Title: Block unwanted connections (DNS)
 ! Description: Блокировка нежелательных запросов: аналитика, реклама и т.д. и лишнего мусора на уровне DNS.
-! Version: 5.2.4
+! Version: 5.2.5
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
 ! Expires: 72 hours (updated almost every day)
-! TimeUpdated: 2026-12-26T04:30:40+00:00
+! TimeUpdated: 2026-12-28T18:30:40+00:00
 ! 
 !
 !
@@ -11,7 +11,7 @@
 ! Title: Block unwanted connections (DNS)
 ! Description: Блокировка нежелательных запросов: аналитика, реклама и т.д. и лишнего мусора на уровне DNS.
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
-! Last Modified: 26.12.2026 04:30 UTC
+! Last Modified: 28.12.2026 18:30 UTC
 !
 !
 ! English Description: Blocking unwanted requests: analytics, advertising, etc. at the DNS level.
@@ -1337,7 +1337,7 @@
 ||a.sputniknews.com^
 ||a.apkpure.net^$important
 ||udbdf.apkpure.net^
-||api.s.mindbox.ru^$important
+||api.*.mindbox.ru^$important
 ||sentry.hcaptcha.com^$important
 ||metrics.mzstatic.com^
 ||analytics-api.samsunghealthcn.com^
@@ -2640,8 +2640,10 @@
 ||sentry.boomchat.ru^
 ||ad-api.mail.ru^
 ||ad-vkfeed.mail.ru^
-||tracker-api.my.com^
+||tracker-api.my.com^$important
 ||sentry.infra.mokka.tech^
+||analytics.biggeek.ru^
+||sentry.regard.ru^
 !
 !
 !

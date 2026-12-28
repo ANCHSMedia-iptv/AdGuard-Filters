@@ -1,7 +1,7 @@
 ! Title: Block unwanted connections
 ! Description: Блокировка нежелательных запросов: аналитика, реклама, скрипты и т.д., удаление/блокировка ненужного мусора, элементов и прочего.
-! Version: 6.0.5
-! TimeUpdated: 2026-12-26T04:30:50+00:00
+! Version: 6.0.6
+! TimeUpdated: 2026-12-28T18:30:50+00:00
 ! Expires: 72 hours (updated almost every day)
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
 !
@@ -98,7 +98,7 @@
 ||stats.habr.com^$important
 ||clck.dzen.ru^$important
 !
-! GitHub Analytics (блокировка мешает нормальной работаспособности сайта, разблокированы)
+! GitHub Analytics
 ||api.github.com/_private/browser/$xhr,important
 ||collector.github.com^$important
 !
@@ -1636,10 +1636,9 @@ $cookie=MicexTrackID,important
 ! tyumen-city.ru/c$xhr,domain=tyumen-city.ru (04.03.26: Temp disabled)
 -sentry.k.avito.ru^$important
 ||sntr.avito.ru^$important
-||cs.avito.ru/clickstream/$domain=avito.ru,redirect=noopjs,important
-! avito.st/dstatic/build/client/*/clickstream.$script,redirect=noopjs,domain=avito.ru
-||avito.st/dstatic/j/dfp/px.js^$script,domain=avito.ru,redirect=noopjs,important
-||avito.st/static/ims/*_alfa_promo_main_*_banner_light_*.png^$image,domain=avito.ru
+||cs.avito.ru^$important
+/dstatic/j/dfp/px.js^$script,domain=avito.ru,redirect=noopjs,important
+/static/ims/*_alfa_promo_main_*_banner_*_*.png^$image,domain=avito.ru
 ||satkurier.pl/getRandomBanner_$xhr,domain=satkurier.pl,important
 ||satkurier.pl/getRandomBannerNewsTop_$xhr,domain=satkurier.pl,important
 ||satkurier.pl/images/ODBLOKUJ-REKLAMY.jpg$image,domain=satkurier.pl
@@ -2217,7 +2216,7 @@ $document,removeparam=is_autologin_ya
 /api/articles?filter[is_super_promotion]=1&$xhr,domain=oren1.ru|gorodkirov.ru|navigator-kirov.ru|pg11.ru|pg12.ru|pg13.ru|pg21.ru|prochepetsk.ru|prodzer.ru|progorod33.ru|progorod43.ru|progorod58.ru|progorod59.ru|progorod62.ru|progorod76.ru|progorodnn.ru|progorodnsk.ru|progorodsamara.ru|progoroduhta.ru|pgn21.ru
 /bs/sm^$xhr,domain=oren1.ru|pgn21.ru|gorodkirov.ru|navigator-kirov.ru|pg11.ru|pg12.ru|pg13.ru|pg21.ru|prochepetsk.ru|prodzer.ru|progorod33.ru|progorod43.ru|progorod58.ru|progorod59.ru|progorod62.ru|progorod76.ru|progorodnn.ru|progorodnsk.ru|progorodsamara.ru|progoroduhta.ru
 ||resources.blogblog.com/img/blank.gif^$image
-||api.s.mindbox.ru^$important,domain=~mindbox.ru,third-party
+||api.*.mindbox.ru^$important,domain=~mindbox.ru,third-party
 ||stat.tildaapi.com^$important
 ||ipcheck.ing/res/thordata/$image,domain=ipcheck.ing
 ||ipregistry.co/assets/noticeable-ads.png^$domain=ipregistry.co
@@ -4300,6 +4299,7 @@ $cookie=unisourcedetector
 ||techora.ru/api/ui/t^$domain=techora.ru
 ||techora.ru/api/ui/a^$domain=techora.ru
 ||playground.ru/api/tzr.show^$domain=playground.ru
+||playground.ru/api/tzr.get_float_teasers$domain=playground.ru
 $cookie=pg_device
 ||img.playground.ru/moevideo_$domain=playground.ru
 ||unpkg.com/*vkid/*/dist-sdk/
@@ -4401,7 +4401,7 @@ $document,removeparam=cdwuid_attempt,domain=t-j.ru
 ||csp.otvet.mail.ru^
 ||otvet-front.cdn-vk.net/*/_nuxt/DzenSpace.$css,domain=otvet.mail.ru,redirect=noopcss
 ! 2.12
-/matomo.php?
+/matomo.php?$important
 $cookie=BITRIX_SM_BANNERS
 ||gosuslugi.ru/resources/js/af_fl.js^$script,redirect=noopjs
 ||sentry.ggsel.org^$important
@@ -4649,8 +4649,23 @@ kind-lime-moth.dmses.ru$image
 ://ad-api.mail.ru^
 ://ad-vkfeed.mail.ru^
 ||pulse.mail.ru/*/pulse-lenta.*.js$script,domain=mail.ru,redirect=noopjs
-://tracker-api.my.com^
+://tracker-api.my.com^$important
 ||sentry.infra.mokka.tech^$important
+||rsload.net/templates/*/js/rs_events_cfg.json$domain=rsload.net
+||rsload.net/engine/ajax/rs_events.php$domain=rsload.net
+||api.ok.ru^$app=ru.oneme.app
+||zhivika.ru/_api/promo/notifications/$domain=zhivika.ru
+||pochta.ru/assets/ym_js_custom_event_main_$script,domain=pochta.ru
+||pochta.ru/runtime-config.js^$script,domain=pochta.ru,redirect=noopjs
+||pochta.ru/api/logs
+||onlinetrade.ru/admin/img/*.png?$image,removeparam=utm_referrer
+||pastes.io/api/analytics
+||pastes.io/promo/$image,domain=pastes.io
+||pastes.io/*/assets/PromotionalSection.$css,domain=pastes.io,domain=noopcss
+||paste.sh/csp
+||analytics.biggeek.ru^$important
+||sentry.regard.ru^$important
+/*/antibot/api/v*/report$important,domain=wibes.ru
 !
 !
 !
@@ -4865,6 +4880,11 @@ kind-lime-moth.dmses.ru$image
 /antibot/statics/behavior-tracker_$script,domain=wildberries.ru|wb.ru,redirect=noopjs
 /vol*/site/*/FullscreenBannerOnboardingViewModel.$script,domain=wildberries.ru,redirect=noopjs
 ||fin-person-installment.wildberries.ru^
+/vol*/crm-bnrs/bnnrsdmn/$image,domain=wildberries.ru
+/vol*/crm-bnrs/self_service_media/$image,domain=wildberries.ru
+/vol*/media-html-embedder/v*/static.html?src=*/vol*/crm-bnrs/self_service_media/*$domain=wildberries.ru
+/vol*/media-html-embedder/v*/assets/wba-event-$script,domain=wildberries.ru
+/vol*/site/*/startRequestStat.$script,domain=wildberries.ru
 !
 !
 ! Блокировка загрузки рекламы лотереи (+ лого рекламы) на странице Личного Кабинета (Российская версия).
@@ -4974,6 +4994,8 @@ wildberries.ru##li[data-menu-id="1257"]
 !
 !
 !
+wildberries.ru##iframe[src*="?src=/crm-bnrs/self_service_media/"]
+wildberries.ru##iframe[src*="?src=/crm-bnrs/bnnrsdmn/"]
 !
 !
 !
@@ -7563,6 +7585,14 @@ sports.ru##.navigation-cookie-banner
 restaurantguru.ru###sofia-widget
 mail.ru,ok.ru,vk.*##iframe[class^="rb-frame"][src*="mradx.net/"]
 mail.ru,ok.ru,vk.*##iframe[src*="mradx.net/"]
+zhivika.ru##.bottom-promo-block-wrapper
+zhivika.ru##.zh-to-top
+pochta.ru###csi1
+###pub_300x250
+pastes.io##.col-md-3
+pastes.io###browser-extensions
+pastes.io##div:nth-child(2) > footer.page-footer.site-footer.svelte-jz8lnl:nth-child(5) > div.footer-main.svelte-jz8lnl:first-child > section.footer-capture.svelte-jz8lnl:nth-child(2)
+wibes.ru##.jtnB0a_root
 !
 !
 ! - Scripts -
@@ -8430,6 +8460,7 @@ $document,removeparam=ysclid
 ||plus.yandex.*$document,removeparam=clientSource
 ||translate.yandex.ru/_crpd/*/*/*|$script
 ! - ||maps.yastatic.net/s3/front-maps-static/maps-front-maps/build/client/*/chunks/advert/$script,css
+||yandex.ru/retail/$script
 !
 !
 ! =Block ads in Yandex Weather app. (15.02.26)=
@@ -9945,6 +9976,7 @@ ozon.ru#@$#body { overflow: visible!important; }
 @@||yastatic.net/s3/web4static/*/static/App-FootScript_advRsya.$script,important
 @@||crl.harica.gr^
 @@||crt.harica.gr^
+@@$cookie=color_scheme
 !
 !
 ! -
