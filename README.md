@@ -1,14 +1,15 @@
 Repository for my AdGuard filters.
 
+Happy New Year 2027 and Christmas!
 
 Filters:
 - Removing unwanted parameters [Support temporarily stopped];
 - Block unwanted connections (Default + DNS + Experimental) [Supported].
 - Branching from BUC: F Unwanted Sites.
 
-Updated 26.12.26
-- BUC: 26.12
-- BUC DNS: 26.12
+Updated 28.12.26
+- BUC: 28.12
+- BUC DNS: 28.12
 - FUS: The filter will not be updated after uploading to the repository after 29.03.25.
 
 Started 22.09.2024
