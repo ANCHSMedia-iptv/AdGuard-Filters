@@ -4666,6 +4666,8 @@ kind-lime-moth.dmses.ru$image
 ||analytics.biggeek.ru^$important
 ||sentry.regard.ru^$important
 /*/antibot/api/v*/report$important,domain=wibes.ru
+||player.ex.co^$important
+||site-config.com^$important
 !
 !
 !

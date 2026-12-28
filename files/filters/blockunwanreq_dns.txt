@@ -2644,6 +2644,8 @@
 ||sentry.infra.mokka.tech^
 ||analytics.biggeek.ru^
 ||sentry.regard.ru^
+||player.ex.co^
+||site-config.com^
 !
 !
 !
