@@ -1,7 +1,7 @@
 ! Title: Block unwanted connections
 ! Description: Блокировка нежелательных запросов: аналитика, реклама, скрипты и т.д., удаление/блокировка ненужного мусора, элементов и прочего.
 ! Version: 6.0.6
-! TimeUpdated: 2026-12-28T18:30:50+00:00
+! TimeUpdated: 2026-12-29T18:30:50+00:00
 ! Expires: 72 hours (updated almost every day)
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
 !
@@ -883,8 +883,9 @@ $cookie=/pc|sc|tc|uid/,domain=ligaudio.ru|lightaudio.ru,important
 ||radio_vgtrk.hb.ru-msk.vkcs.cloud/prod/*/promoblock.json^$app=mobi.mpk.vestifm|mobi.mpk.radiorus
 /:\/\/yandex\.(ru|com)/$app=com.vgtrk.smotrim|ru.tander.magnit|ru.rt.video.app.mobile|com.octopod.russianpost.client.android|ru.pyaterochka.app.browser|com.radioapp.mayakradio|com.radioapp.solovievfm|com.indygomobi.relaxfm|ru.ideast.ru101.rustore|com.ertelecom.domrutv|com.free.tiptop.vpn.proxy|com.infolink.limeiptv|limehd.ru.ctv|com.parizene.netmonitor|ru.cardsmobile.mw3|ru.vk.store|com.gpn.azs|com.gpn.azs.kg|com.gpn.azs.tj|com.gpn.azs.kz|ru.gazprombank.broker|ru.gazprombank.invest|ru.gazprombank.mobile.gpbbusiness|ru.gpbmbile.lk|ru.gazprombank.android.mobilebank.app|ru.gazprompay.android|ru.ogon.app|ru.biz_it.mp.regiongaz|ru.gazpromneft.keyservice|cpm.gpncard.gpnkps|com.gpn.gman.stable|ru.ok.android|ru.ok.dating|ru.oneme.app|com.now.vpn|com.pengyou.cloneapp|jp.ne.ibis.ibispaintxapp|com.allgoritm.youla|ru.sports|com.ogonconnect.app|com.pingsecure.client.app|elyx.vpn.client|app.jumpjumpvpn.jumpjumpvpn|com.piplnetwork.piplvpn|com.supervpn.vpn.free.proxy|free.vpn.unblock.proxy.vpn.master.pro|com.hiro.vpn|io.speedtop.app|free.vpn.astro.rus|io.deveem.vpn|com.vsemnetwork.vsemvpn|com.kenguru.app|online.vpnnaruzhu.client.android|con.hotspot.vpn.free.master|com.fkey.master.zip.vpn|free.vpn.unblock.proxy.vpnmaster|com.vpn.app.network.connectivity.client|secure.telegramvpn.mtproto|proxy.vpn.securetelegram|securevpn.mtproto.mtproxy|vpn.youtubebooster.proxy|ru.vk.store|com.santon|com.zero.ping.vpn|com.cybear.vpn.proxy.connect|com.freevpnplanet|com.free.vpn.planet.tv|com.supervpn.supervpnunlimited.superturbo.vpnunlimited.unlimitedvpn.vpn.unlimited.pro.server.provpn.secure.turbo|com.notvpn|com.splitvpn.tv,important
 /^77\.88\.(4|5){2}.(5|8){2}/$network,app=com.vgtrk.smotrim|ru.cardsmobile.mw3|com.avito.android|ru.rt.video.app.mobile|ru.pyaterochka.app.browser|com.radioapp.mayakradio|com.radioapp.solovievfm|com.indygomobi.relaxfm|ru.ideast.ru101.rustore|com.ertelecom.domrutv|com.avito.android|com.infolink.limeiptv|limehd.ru.ctv|com.parizene.netmonitor|ru.cardsmobile.mw3|com.octopod.russianpost.client.android|com.gpn.azs|com.gpn.azs.kg|com.gpn.azs.tj|com.gpn.azs.kz|ru.gazprombank.broker|ru.gazprombank.invest|ru.gazprombank.mobile.gpbbusiness|ru.gpbmbile.lk|ru.gazprombank.android.mobilebank.app|ru.gazprompay.android|ru.ogon.app|ru.biz_it.mp.regiongaz|ru.gazpromneft.keyservice|cpm.gpncard.gpnkps|com.gpn.gman.stable|ru.ok.android|ru.ok.dating|ru.oneme.app|com.now.vpn|com.pengyou.cloneapp|com.allgoritm.youla|ru.sports|com.ogonconnect.app|com.pingsecure.client.app|elyx.vpn.client|app.jumpjumpvpn.jumpjumpvpn|com.piplnetwork.piplvpn|com.supervpn.vpn.free.proxy|free.vpn.unblock.proxy.vpn.master.pro|com.hiro.vpn|io.speedtop.app|free.vpn.astro.rus|io.deveem.vpn|com.vsemnetwork.vsemvpn|com.kenguru.app|online.vpnnaruzhu.client.android|con.hotspot.vpn.free.master|com.fkey.master.zip.vpn|free.vpn.unblock.proxy.vpnmaster|com.vpn.app.network.connectivity.client|secure.telegramvpn.mtproto|proxy.vpn.securetelegram|securevpn.mtproto.mtproxy|vpn.youtubebooster.proxy|ru.vk.store|ru.yandex.weatherplugin|com.zero.ping.vpn|com.cybear.vpn.proxy.connect|com.freevpnplanet|com.free.vpn.planet.tv|com.supervpn.supervpnunlimited.superturbo.vpnunlimited.unlimitedvpn.vpn.unlimited.pro.server.provpn.secure.turbo|com.notvpn|com.splitvpn.tv,important
+[2a02:6b8:a:aa]$network,app=com.vgtrk.smotrim|ru.cardsmobile.mw3|com.avito.android|ru.rt.video.app.mobile|ru.pyaterochka.app.browser|com.radioapp.mayakradio|com.radioapp.solovievfm|com.indygomobi.relaxfm|ru.ideast.ru101.rustore|com.ertelecom.domrutv|com.avito.android|com.infolink.limeiptv|limehd.ru.ctv|com.parizene.netmonitor|ru.cardsmobile.mw3|com.octopod.russianpost.client.android|com.gpn.azs|com.gpn.azs.kg|com.gpn.azs.tj|com.gpn.azs.kz|ru.gazprombank.broker|ru.gazprombank.invest|ru.gazprombank.mobile.gpbbusiness|ru.gpbmbile.lk|ru.gazprombank.android.mobilebank.app|ru.gazprompay.android|ru.ogon.app|ru.biz_it.mp.regiongaz|ru.gazpromneft.keyservice|cpm.gpncard.gpnkps|com.gpn.gman.stable|ru.ok.android|ru.ok.dating|ru.oneme.app|com.now.vpn|com.pengyou.cloneapp|com.allgoritm.youla|ru.sports|com.ogonconnect.app|com.pingsecure.client.app|elyx.vpn.client|app.jumpjumpvpn.jumpjumpvpn|com.piplnetwork.piplvpn|com.supervpn.vpn.free.proxy|free.vpn.unblock.proxy.vpn.master.pro|com.hiro.vpn|io.speedtop.app|free.vpn.astro.rus|io.deveem.vpn|com.vsemnetwork.vsemvpn|com.kenguru.app|online.vpnnaruzhu.client.android|con.hotspot.vpn.free.master|com.fkey.master.zip.vpn|free.vpn.unblock.proxy.vpnmaster|com.vpn.app.network.connectivity.client|secure.telegramvpn.mtproto|proxy.vpn.securetelegram|securevpn.mtproto.mtproxy|vpn.youtubebooster.proxy|ru.vk.store|ru.yandex.weatherplugin|com.zero.ping.vpn|com.cybear.vpn.proxy.connect|com.freevpnplanet|com.free.vpn.planet.tv|com.supervpn.supervpnunlimited.superturbo.vpnunlimited.unlimitedvpn.vpn.unlimited.pro.server.provpn.secure.turbo|com.notvpn|com.splitvpn.tv,important
 ://yastatic.net^$app=com.radioapp.mayakradio|com.avito.android|ru.vk.store|com.allgoritm.youla|ru.sports
-/^5\.255\.255\.77/$network,app=ru.pyaterochka.app.browser|com.avito.android|com.infolink.limeiptv|limehd.ru.ctv|ru.rt.video.app.mobile|com.parizene.netmonitor|ru.cardsmobile.mw3|com.octopod.russianpost.client.android|ru.vk.store|com.gpn.azs|com.gpn.azs.kg|com.gpn.azs.tj|com.gpn.azs.kz|ru.gazprombank.broker|ru.gazprombank.invest|ru.gazprombank.mobile.gpbbusiness|ru.gpbmbile.lk|ru.gazprombank.android.mobilebank.app|ru.gazprompay.android|ru.ogon.app|ru.biz_it.mp.regiongaz|ru.gazpromneft.keyservice|cpm.gpncard.gpnkps|com.gpn.gman.stable|ru.ok.android|ru.ok.dating|ru.oneme.app|com.now.vpn|com.pengyou.cloneapp|com.allgoritm.youla|ru.sports|com.ogonconnect.app|com.pingsecure.client.app|elyx.vpn.client|app.jumpjumpvpn.jumpjumpvpn|com.piplnetwork.piplvpn|com.supervpn.vpn.free.proxy|free.vpn.unblock.proxy.vpn.master.pro|com.hiro.vpn|io.speedtop.app|free.vpn.astro.rus|io.deveem.vpn|com.vsemnetwork.vsemvpn|com.kenguru.app|online.vpnnaruzhu.client.android|con.hotspot.vpn.free.master|com.fkey.master.zip.vpn|free.vpn.unblock.proxy.vpnmaster|com.vpn.app.network.connectivity.client|secure.telegramvpn.mtproto|proxy.vpn.securetelegram|securevpn.mtproto.mtproxy|vpn.youtubebooster.proxy|ru.vk.store|ru.yandex.weatherplugin|com.zero.ping.vpn|com.cybear.vpn.proxy.connect|com.freevpnplanet|com.free.vpn.planet.tv|com.supervpn.supervpnunlimited.superturbo.vpnunlimited.unlimitedvpn.vpn.unlimited.pro.server.provpn.secure.turbo|com.notvpn|com.splitvpn.tv,important
+/^5\.255\.255\.77/$network,app=com.vgtrk.smotrim|ru.pyaterochka.app.browser|com.avito.android|com.infolink.limeiptv|limehd.ru.ctv|ru.rt.video.app.mobile|com.parizene.netmonitor|ru.cardsmobile.mw3|com.octopod.russianpost.client.android|ru.vk.store|com.gpn.azs|com.gpn.azs.kg|com.gpn.azs.tj|com.gpn.azs.kz|ru.gazprombank.broker|ru.gazprombank.invest|ru.gazprombank.mobile.gpbbusiness|ru.gpbmbile.lk|ru.gazprombank.android.mobilebank.app|ru.gazprompay.android|ru.ogon.app|ru.biz_it.mp.regiongaz|ru.gazpromneft.keyservice|cpm.gpncard.gpnkps|com.gpn.gman.stable|ru.ok.android|ru.ok.dating|ru.oneme.app|com.now.vpn|com.pengyou.cloneapp|com.allgoritm.youla|ru.sports|com.ogonconnect.app|com.pingsecure.client.app|elyx.vpn.client|app.jumpjumpvpn.jumpjumpvpn|com.piplnetwork.piplvpn|com.supervpn.vpn.free.proxy|free.vpn.unblock.proxy.vpn.master.pro|com.hiro.vpn|io.speedtop.app|free.vpn.astro.rus|io.deveem.vpn|com.vsemnetwork.vsemvpn|com.kenguru.app|online.vpnnaruzhu.client.android|con.hotspot.vpn.free.master|com.fkey.master.zip.vpn|free.vpn.unblock.proxy.vpnmaster|com.vpn.app.network.connectivity.client|secure.telegramvpn.mtproto|proxy.vpn.securetelegram|securevpn.mtproto.mtproxy|vpn.youtubebooster.proxy|ru.vk.store|ru.yandex.weatherplugin|com.zero.ping.vpn|com.cybear.vpn.proxy.connect|com.freevpnplanet|com.free.vpn.planet.tv|com.supervpn.supervpnunlimited.superturbo.vpnunlimited.unlimitedvpn.vpn.unlimited.pro.server.provpn.secure.turbo|com.notvpn|com.splitvpn.tv,important
 ||relax-fm.ru/prerols_relaxfm$app=com.indygomobi.relaxfm
 ! - s3.amazonaws.com^$app=com.viber.voip
 ||bing.com^$app=com.viber.voip
@@ -1742,7 +1743,7 @@ autoru-frontend/AdminsMarketingPopup_$script,domain=auto.ru,redirect=noopjs
 ||habrastorage.org/webt/qq/ey/pn/qqeypn-py71suynxbusbakjdfjw.png^$image,domain=habr.com
 -script.dotmetrics.net
 /vite/assets/SponsoredScroll/$script,domain=tomshardware.com|pcgamer.com|androidcentral.com|gamesradar.com|livescience.com|space.com|techradar.com|tomsguide.com|windowscentral.com,redirect=noopjs
-||cdn.mos.cms.futurecdn.net/7cUTDmN2PHNRiNBVqbKf56$image,domain=tomshardware.com
+||futurecdn.net/7cUTDmN2PHNRiNBVqbKf56$image,domain=tomshardware.com
 ||pochta.ru/api/promotion/$domain=pochta.ru
 ||ura.news/404^$image,domain=ura.news
 ||track24.ru/js/browser.js^$script,domain=track24.ru,redirect=noopjs
@@ -4669,6 +4670,34 @@ kind-lime-moth.dmses.ru$image
 ||player.ex.co^$important
 ||site-config.com^$important
 ||ipcheck.ing/pulse/beacon
+||mads-media.magnit.ru^
+||magnit.ru/ip
+||c.huawei.com/forward/*/uum/csrfToken/
+||checkroi.ru/wp-json/crx/v*/view$domain=checkroi.ru
+||selcdn.checkroi.ru/wp-content/uploads/*/*-billboard-desktop-*x*-*.webp^$image,domain=checkroi.ru
+||softovik.top/2746639981.js^$script,domain=softovik.top
+/plugins/wp-statistics/*
+||admin.opensystems.ru/images/sliders/cdo-book.gif^$image,domain=osp.ru
+||admin.opensystems.ru/images/bottombar/*_*.png^$image,domain=osp.ru
+||v1.utorrentsoft.ru^
+/index.php?controller=ajax&mod=adminfunction&id=*&action=newsread&*
+||smallel.icu^$important
+||telemetry.mozilla.org^
+/forum/images/amnezia.jpg$domain=nnmclub.to|nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion
+/forum/images/u25b6.gif^$domain=nnmclub.to|nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion
+/forum/images/up1.gif^$domain=nnmclub.to|nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion
+/forum/new_year/$domain=nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion
+/forum/ads/$domain=nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion
+||vectra-pro.net/b/$third-party
+||beacon.viafoura.io^
+||intake-analytics.wikimedia.org^
+||sdk.mrf.io^
+||sse-prod-eks-*.futureplc.engineering^
+||vitals.flyingpress.com^
+||st.top100.ru^
+||sentry.retoucher.online^$important
+||photoroom.com/cdn-cgi/trace
+||amplitude.*.*^
 !
 !
 !
@@ -5183,7 +5212,7 @@ otzovik.com##div[class^="produkt"][class$="sortable"]
 ||aliexpress.ru/aer-jsonapi/bx/web/recommend/just-for-you-new-ru-sell^$xhr,domain=aliexpress.ru
 ||aliexpress.ru^$cookie=_yasc
 ! aliexpress.ru/aer-api/v*/bx/account/v*/web/geo/set-auto-geo-cookie$domain=aliexpress.ru
-||g.alicdn.com/trace/trace/$script,redirect=noopjs
+||g.alicdn.com/trace/$script,redirect=noopjs
 ||st.aestatic.net/mixer-storage/baxia/verificationMetricsV$script,redirect=noopjs
 ||aliexpress.*/*/_____tmd_____/report?x5secdata=$xhr,redirect=nooptext
 ||aliexpress.*/_____tmd_____/report?x5secdata=$xhr,redirect=nooptext
@@ -6112,7 +6141,7 @@ habr.com###app > div.tm-layout__wrapper > div.tm-layout:nth-child(4) > main.tm-l
 tomshardware.com,pcgamer.com###affiliate-disclaimer
 tomshardware.com###article-body > aside.clear-both.pt-3.pb-4.mb-4.border-solid.border-y.border-neutral-300:nth-child(9)
 tomshardware.com##a[href^="://news.google.com/publications/CAAqLAgKIiZDQklTRmdnTWFoSUtFSFJ2YlhOb1lYSmtkMkZ5WlM1amIyMG9BQVAB"]
-tomshardware.com##img[src^="cdn.mos.cms.futurecdn.net/7cUTDmN2PHNRiNBVqbKf56"]
+tomshardware.com##img[src*="futurecdn.net/7cUTDmN2PHNRiNBVqbKf56"]
 miranda-media.ru###mainContent > footer.blockWidth.pt70.ipad-pt41.tab-pt30:last-child
 kinodrom.tv###root > div.raclrnf:nth-child(7) > div.rbzy7g5:last-child > div.p3karoy
 kinodrom.tv###root > div.raclrnf:nth-child(7) > div.rbzy7g5:last-child
@@ -7596,6 +7625,29 @@ pastes.io##.col-md-3
 pastes.io###browser-extensions
 pastes.io##div:nth-child(2) > footer.page-footer.site-footer.svelte-jz8lnl:nth-child(5) > div.footer-main.svelte-jz8lnl:first-child > section.footer-capture.svelte-jz8lnl:nth-child(2)
 wibes.ru##.jtnB0a_root
+livejournal.com##.rb-post__aside
+checkroi.ru##.crx-slot--top-billboard
+checkroi.ru###cr-cookie
+checkroi.ru##.cr-tpk
+checkroi.ru##.cr-tgb
+checkroi.ru##.cr-ccard
+checkroi.ru##.cr-prefsrc
+checkroi.ru##.subscription
+checkroi.ru###cr-totop
+osp.ru##.ads-block-in-article
+dowsoft.ru###kt-scroll-up
+utorrentsoft.ru##a[href*="v1.utorrentsoft.ru/"] > span
+utorrentsoft.ru###right > div.full:nth-child(3) > noindex:nth-child(3)
+utorrentsoft.ru###right > div.full:nth-child(3) > div.txt:nth-child(6) > noindex:last-child
+nnmclub.to,nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion##div.wrap:nth-child(2) > table.tg > tbody > tr:last-child > td > table:first-child > tbody > tr > td > table:nth-child(3) > tbody > tr > td.leftnav:first-child > table.pline:nth-child(11) > tbody > tr:last-child > td.row1 > noindex:nth-child(10)
+nnmclub.to,nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion##a[href^="/forum/viewtopic.php?t=1799676"]
+nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion#$#body > div.wrap { top: 0!important; }
+nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion##td.row2 > table[width="100%"] > tbody > tr > td > center
+nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion##body > div.request
+nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion##a[href$="viewtopic.php?t=1799676"][style="color: green; font-size: 16px; font-weight: bold"]
+nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion##.btTbl > tbody > tr.row1 > td.genmed[align="center"] noindex
+[$path=/forum/viewtopic.php?t=]nnmclub.to,nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion##a[href*="://vectra-pro.net/"][target="_blank"][rel="noopener noreferrer"]
+[$path=/forum/viewtopic.php?t=]nnmclub.to,nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion##div.wrap:nth-child(2) > table.tg > tbody > tr:last-child > td > table:first-child > tbody > tr > td > table.pline:nth-child(3)
 !
 !
 ! - Scripts -
@@ -7756,6 +7808,10 @@ rule34.xxx#%#//scriptlet('prevent-addEventListener', 'register')
 sberbank.ru,sberbank.com,sber.ru#%#//scriptlet('set-local-storage-item', 'loglevel', '')
 sberbank.ru,sberbank.com,sber.ru#%#//scriptlet('set-session-storage-item', 'entryAnalytics', '0000000000000')
 sberbank.ru,sberbank.com,sber.ru#%#//scriptlet('set-session-storage-item', 'ioAnalytics', '0000000000000')
+nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion#%#//scriptlet("abort-on-property-read", "utarget_script")
+nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion#%#//scriptlet("prevent-addEventListener", "click", "_blank")
+nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion#%#//scriptlet("abort-on-property-write", "sc_adv_out")
+nnmclub2vvjqzjne6q4rrozkkkdmlvnrcsyes2bbkm7e5ut2aproy4id.onion#%#//scriptlet('abort-on-property-write', 'v')
 !
 !
 !
@@ -8464,6 +8520,10 @@ $document,removeparam=ysclid
 ||translate.yandex.ru/_crpd/*/*/*|$script
 ! - ||maps.yastatic.net/s3/front-maps-static/maps-front-maps/build/client/*/chunks/advert/$script,css
 ||yandex.ru/retail/$script
+||csp.yandex.net^
+||market-click*.yandex.ru^
+||ya.ru/portal/flagman/flags?
+||ya.ru/suggest/ad-rerequest-ya.cgi?
 !
 !
 ! =Block ads in Yandex Weather app. (15.02.26)=
@@ -8477,6 +8537,8 @@ $document,removeparam=ysclid
 ://api.browser.yandex.ru^$app=ru.yandex.weatherplugin
 ||yastatic.net^$app=ru.yandex.weatherplugin
 ||quasar.yandex.net^$app=ru.yandex.weatherplugin
+||storage.mds.yandex.net^$app=ru.yandex.weatherplugin
+||yandex.com.tr^$app=ru.yandex.weatherplugin
 ! -
 ! -
 ! -
@@ -8488,7 +8550,7 @@ $document,removeparam=ysclid
 @@||login.yandex.ru^$app=ru.yandex.weatherplugin
 @@||passport.yandex.ru^$app=ru.yandex.weatherplugin
 @@||alice.yandex.ru^$app=ru.yandex.weatherplugin
-@@||mds.yandex.net^$app=ru.yandex.weatherplugin
+@@||avatars.mds.yandex.net^$app=ru.yandex.weatherplugin
 ! -
 ! =
 !
@@ -9133,7 +9195,6 @@ plus.yandex.ru###__next > div.aIHYra_themeScope.plusui_theme_color_plus-light.pl
 ||quantserve.com^$important
 ||bumlam.com^
 ||bordeaux.futurecdn.net^
-||champagne.futurecdn.net^
 ||podname.com^
 ||rum.corewebvitals.io^
 ||teraverseapp.com^
@@ -9980,6 +10041,8 @@ ozon.ru#@$#body { overflow: visible!important; }
 @@||crl.harica.gr^
 @@||crt.harica.gr^
 @@$cookie=color_scheme
+@@||openwrt.pool.ntp.org^
+@@/*/graphql/*$domain=walmart.com|walmartimages.com
 !
 !
 ! -

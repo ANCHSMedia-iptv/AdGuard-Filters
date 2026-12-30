@@ -3,7 +3,7 @@
 ! Version: 5.2.5
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
 ! Expires: 72 hours (updated almost every day)
-! TimeUpdated: 2026-12-28T18:30:40+00:00
+! TimeUpdated: 2026-12-29T18:30:40+00:00
 ! 
 !
 !
@@ -11,7 +11,7 @@
 ! Title: Block unwanted connections (DNS)
 ! Description: Блокировка нежелательных запросов: аналитика, реклама и т.д. и лишнего мусора на уровне DNS.
 ! Homepage: https://github.com/ANCHSMedia-iptv/AdGuard-Filters
-! Last Modified: 28.12.2026 18:30 UTC
+! Last Modified: 29.12.2026 18:30 UTC
 !
 !
 ! English Description: Blocking unwanted requests: analytics, advertising, etc. at the DNS level.
@@ -178,6 +178,8 @@
 ||ms.yandex.*^$important
 ||beacon.alice.yandex.ru^
 ||market-baobab.yandex.ru^
+||csp.yandex.net^
+||market-click*.yandex.ru^
 !
 !
 ! ===
@@ -1802,7 +1804,6 @@
 ||evs.icy-lake.kickstarter.com^
 ||featureassets.org^
 ||cdn.siftscience.com^
-||top100.ru^
 ||backend.reshak.ru^
 ||js.sentry-cdn.com^
 ||invitejs.trustpilot.com^
@@ -1867,7 +1868,6 @@
 ||rudderlabs.com^$important
 ||snowplowanalytics.com^
 ||fpjs.io^
-||siftscience.com^
 ||permutive.com^
 ||bluekai.com^
 ||onetag-sys.com^
@@ -2635,6 +2635,22 @@
 ||sentry.regard.ru^
 ||player.ex.co^
 ||site-config.com^
+||mads-media.magnit.ru^
+||cmp.osano.com^
+||t.flickr.com^
+||prft1pub.com^
+||v1.utorrentsoft.ru^
+||smallel.icu^
+||telemetry.mozilla.org^
+||vectra-pro.net^
+||beacon.viafoura.io^
+||intake-analytics.wikimedia.org^
+||sdk.mrf.io^
+||sse-prod-eks-*.futureplc.engineering^
+||vitals.flyingpress.com^
+||*-script.dotmetrics.net^
+||sentry.retoucher.online^
+||amplitude.*.*^
 !
 !
 !
@@ -3163,6 +3179,7 @@
 @@||time1.google.com^
 @@||crl.harica.gr^
 @@||crt.harica.gr^
+@@||openwrt.pool.ntp.org^
 !
 !
 !
